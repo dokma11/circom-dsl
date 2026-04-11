@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fm:featureModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:fm="http://zcu.cz/yafmt/model/fm" name="FeatureModel" version="1.0.0">
+  <rootFeature id="featuremodel" name="Circuit" lower="1" upper="1">
+    <attribute id="a_2087832677" name="Name" type="string"/>
+    <feature id="f_1854872118" name="CircuitFeatures" lower="1" upper="-1">
+      <feature id="f_1870803996" name="Signal" lower="1" upper="-1">
+        <attribute id="a_1391009355" name="Name" type="string"/>
+        <feature id="f_1446979017" name="Direction" lower="1" upper="1">
+          <group lower="1" upper="1">
+            <feature id="f_1600789573" name="Intermediate" lower="0" upper="1"/>
+            <feature id="f_323604692" name="Input" lower="0" upper="1"/>
+            <feature id="f_298374412" name="Output" lower="0" upper="1"/>
+          </group>
+        </feature>
+        <feature id="f_1006735266" name="Visibility" lower="1" upper="1">
+          <group lower="1" upper="1">
+            <feature id="f_440308464" name="Private" lower="0" upper="1"/>
+            <feature id="f_950849240" name="Public" lower="0" upper="1"/>
+          </group>
+        </feature>
+        <feature id="f_1353710642" name="SignalType" lower="1" upper="1">
+          <group lower="1" upper="1">
+            <feature id="f_1120200679" name="Bits(n)" lower="0" upper="1">
+              <attribute id="a_1539379320" name="n" type="integer"/>
+            </feature>
+            <feature id="f_443028210" name="u128" lower="0" upper="1"/>
+            <feature id="f_98284618" name="Field" lower="0" upper="1"/>
+            <feature id="f_301907624" name="u32" description="" lower="0" upper="1"/>
+            <feature id="f_956067826" name="u16" lower="0" upper="1"/>
+            <feature id="f_30463596" name="u8" lower="0" upper="1"/>
+            <feature id="f_724276181" name="Array(T,n)" lower="0" upper="1">
+              <attribute id="a_1325040410" name="n" type="integer"/>
+            </feature>
+            <feature id="f_200242365" name="Boolean" lower="0" upper="1"/>
+            <feature id="f_1232079402" name="u64" lower="0" upper="1"/>
+          </group>
+        </feature>
+      </feature>
+      <feature id="f_197573662" name="Constraint block" lower="1" upper="1">
+        <attribute id="a_800777803" name="Ordered" type="boolean"/>
+        <feature id="f_113217269" name="LetBinding" lower="0" upper="-1">
+          <attribute id="a_1327557936" name="Name" type="string"/>
+          <attribute id="a_823397199" name="Value" type="string"/>
+        </feature>
+        <feature id="f_252392093" name="UnsafeBlock" lower="0" upper="-1">
+          <attribute id="a_284877741" name="Reason" type="string"/>
+        </feature>
+        <feature id="f_1749231588" name="Comparison" lower="0" upper="-1">
+          <attribute id="a_1418402213" name="Lhs" type="string"/>
+          <attribute id="a_501366688" name="Rhs" type="string"/>
+          <group lower="1" upper="1">
+            <feature id="f_1575050012" name="gte" lower="0" upper="1"/>
+            <feature id="f_1784949519" name="lt" lower="0" upper="1"/>
+            <feature id="f_942756744" name="gt" lower="0" upper="1"/>
+            <feature id="f_551279575" name="lte" lower="0" upper="1"/>
+            <feature id="f_1353260103" name="eq" lower="0" upper="1"/>
+          </group>
+        </feature>
+        <feature id="f_1692575075" name="SubCircuitCall" lower="0" upper="-1">
+          <attribute id="a_80679529" name="Target" type="string"/>
+        </feature>
+        <feature id="f_74951288" name="MuxExpression" lower="0" upper="-1">
+          <attribute id="a_1294477124" name="Condition" type="string"/>
+          <attribute id="a_1650854342" name="TrueBranch" type="string"/>
+          <attribute id="a_1762372744" name="FalseBranch" type="string"/>
+        </feature>
+      </feature>
+      <feature id="f_867035003" name="Annotations" lower="0" upper="-1"/>
+    </feature>
+    <feature id="f_1899767677" name="Sub-circuit" lower="0" upper="-1">
+      <attribute id="a_1949711915" name="Name" type="string"/>
+      <comment>Ne mogu da povezem direktno sa CircuitFeatures, zato sam dodao ogranicenje da sub-circuit mora da sadrzi CircuitFeatures.</comment>
+    </feature>
+  </rootFeature>
+  <constraint value="Sub-circuit REQUIRES CircuitFeatures" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
+  <constraint value="(gt OR gte OR lt OR lte) IMPLIES NOT Field" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
+  <constraint value="MuxExpression IMPLIES Boolean" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
+  <constraint value="UnsafeBlock IMPLIES (UnsafeBlock.reason != &quot;&quot;)" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
+  <constraint value="Output IMPLIES Public" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
+  <constraint value="Intermediate IMPLIES Private" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
+  <constraint value="SubCircuitCall IMPLIES SubCircuit" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
+</fm:featureModel>
