@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="ASCII"?>
 <layout:LayoutData xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:layout="http://zcu.cz/yafmt/ui/editors/fm/layout">
-  <mapping value="1423 15 107 49">
+  <mapping value="1299 15 107 49">
     <key href="FeatureModel.yafm#//@root"/>
   </mapping>
   <mapping value="756 274 107 49">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0"/>
   </mapping>
-  <mapping value="2065 274 130 49">
+  <mapping value="2000 274 130 49">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.1"/>
   </mapping>
-  <mapping value="2809 154 107 49">
+  <mapping value="2561 154 107 49">
     <key href="FeatureModel.yafm#//@root/@features.1"/>
   </mapping>
   <mapping value="171 413 90 30">
@@ -43,77 +43,71 @@
   <mapping value="1046 413 97 30">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2"/>
   </mapping>
-  <mapping value="1155 533 90 30">
+  <mapping value="838 533 90 30">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0/@features.2"/>
   </mapping>
-  <mapping value="628 533 90 30">
+  <mapping value="1153 533 90 30">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0/@features.5"/>
   </mapping>
-  <mapping value="1260 533 90 30">
+  <mapping value="1048 533 90 30">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0/@features.4"/>
   </mapping>
-  <mapping value="733 533 90 30">
+  <mapping value="943 533 90 30">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0/@features.3"/>
   </mapping>
   <mapping value="1470 533 90 30">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0/@features.8"/>
   </mapping>
-  <mapping value="1050 533 90 30">
+  <mapping value="733 533 90 30">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0/@features.1"/>
   </mapping>
-  <mapping value="945 533 90 49">
+  <mapping value="628 533 90 49">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0/@features.0"/>
   </mapping>
-  <mapping value="838 533 92 49">
+  <mapping value="1258 533 92 49">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0/@features.6"/>
   </mapping>
   <mapping value="1045 421 45 45"/>
   <mapping value="1598 413 107 64">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.0"/>
   </mapping>
-  <mapping value="1765 421 115 49">
+  <mapping value="1932 413 102 64">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.1"/>
   </mapping>
-  <mapping value="2062 413 102 64">
+  <mapping value="2260 413 115 49">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.2"/>
   </mapping>
-  <mapping value="2348 427 115 49">
-    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.3"/>
-  </mapping>
-  <mapping value="1355 154 121 30">
+  <mapping value="1231 154 121 30">
     <key href="FeatureModel.yafm#//@root/@features.0"/>
   </mapping>
   <mapping value="1103 42 45 45"/>
   <mapping value="1103 42 45 45"/>
-  <mapping value="2683 274 103 30">
-    <key href="FeatureModel.yafm#//@root/@features.0/@features.2"/>
+  <mapping value="2390 413 140 79">
+    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.3"/>
   </mapping>
-  <mapping value="2520 413 140 79">
-    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.4"/>
+  <mapping value="2147 567 90 30">
+    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.1/@groups.0/@features.4"/>
   </mapping>
-  <mapping value="2277 567 90 30">
-    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.2/@groups.0/@features.4"/>
+  <mapping value="1727 567 90 30">
+    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.1/@groups.0/@features.0"/>
   </mapping>
-  <mapping value="1857 567 90 30">
-    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.2/@groups.0/@features.0"/>
+  <mapping value="1832 567 90 30">
+    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.1/@groups.0/@features.1"/>
   </mapping>
-  <mapping value="1962 567 90 30">
-    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.2/@groups.0/@features.1"/>
+  <mapping value="1937 567 90 30">
+    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.1/@groups.0/@features.2"/>
   </mapping>
-  <mapping value="2067 567 90 30">
-    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.2/@groups.0/@features.2"/>
+  <mapping value="2042 567 90 30">
+    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.1/@groups.0/@features.3"/>
   </mapping>
-  <mapping value="2172 567 90 30">
-    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.2/@groups.0/@features.3"/>
-  </mapping>
-  <mapping value="2089 455 45 45">
-    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.2/@groups.0"/>
+  <mapping value="1959 455 45 45">
+    <key href="FeatureModel.yafm#//@root/@features.0/@features.1/@features.1/@groups.0"/>
   </mapping>
   <mapping value="1365 533 90 30">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0/@features.7"/>
   </mapping>
   <mapping value="1093 421 45 45"/>
-  <mapping value="1072 421 45 45">
+  <mapping value="1071 421 45 45">
     <key href="FeatureModel.yafm#//@root/@features.0/@features.0/@features.2/@groups.0"/>
   </mapping>
 </layout:LayoutData>
