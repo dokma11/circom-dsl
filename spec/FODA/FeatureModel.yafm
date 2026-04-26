@@ -42,9 +42,6 @@
           <attribute id="a_1327557936" name="Name" type="string"/>
           <attribute id="a_823397199" name="Value" type="string"/>
         </feature>
-        <feature id="f_252392093" name="UnsafeBlock" lower="0" upper="-1">
-          <attribute id="a_284877741" name="Reason" type="string"/>
-        </feature>
         <feature id="f_1749231588" name="Comparison" lower="0" upper="-1">
           <attribute id="a_1418402213" name="Lhs" type="string"/>
           <attribute id="a_501366688" name="Rhs" type="string"/>
@@ -65,7 +62,6 @@
           <attribute id="a_1762372744" name="FalseBranch" type="string"/>
         </feature>
       </feature>
-      <feature id="f_867035003" name="Annotations" lower="0" upper="-1"/>
     </feature>
     <feature id="f_1899767677" name="Sub-circuit" lower="0" upper="-1">
       <attribute id="a_1949711915" name="Name" type="string"/>
