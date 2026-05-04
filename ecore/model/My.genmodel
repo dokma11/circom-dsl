@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/ecore/src" modelPluginID="ecore" modelName="My"
+    rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" importerID="org.eclipse.emf.importer.ecore"
+    complianceLevel="5.0" copyrightFields="false" operationReflection="true" importOrganizing="true">
+  <foreignModel>../../FeatureModel/metamodel/My.ecore</foreignModel>
+  <genPackages prefix="Model" disposableProviderFactory="true" ecorePackage="My.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="My.ecore#//EVisibility">
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EVisibility/Private"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EVisibility/Public"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="My.ecore#//EDirection">
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EDirection/Input"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EDirection/Output"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EDirection/Intermediate"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="My.ecore#//ESignalType">
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//ESignalType/u8"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//ESignalType/u16"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//ESignalType/u32"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//ESignalType/u64"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//ESignalType/u128"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//ESignalType/Boolean"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//ESignalType/Field"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="My.ecore#//EComparisonOperation">
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EComparisonOperation/eq"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EComparisonOperation/gt"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EComparisonOperation/gte"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EComparisonOperation/lt"/>
+      <genEnumLiterals ecoreEnumLiteral="My.ecore#//EComparisonOperation/lte"/>
+    </genEnums>
+    <genClasses ecoreClass="My.ecore#//Signal">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//Signal/Visibility"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//Signal/Direction"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//Signal/Type"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//Signal/Name"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//Signal/Circuit"/>
+    </genClasses>
+    <genClasses ecoreClass="My.ecore#//Circuit">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//Circuit/Signal"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//Circuit/ConstraintBlock"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//Circuit/Annotation"/>
+    </genClasses>
+    <genClasses ecoreClass="My.ecore#//ConstraintBlock">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//ConstraintBlock/Circuit"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//ConstraintBlock/Ordered"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//ConstraintBlock/Comparison"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//ConstraintBlock/MuxExpression"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//ConstraintBlock/LetBinding"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//ConstraintBlock/UnsafeBlock"/>
+    </genClasses>
+    <genClasses ecoreClass="My.ecore#//Comparison">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//Comparison/Lhs"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//Comparison/Rhs"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//Comparison/Operation"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//Comparison/ConstraintBlock"/>
+    </genClasses>
+    <genClasses ecoreClass="My.ecore#//MuxExpression">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//MuxExpression/Condition"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//MuxExpression/TrueBranch"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//MuxExpression/FalseBranch"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//MuxExpression/ConstraintBlock"/>
+    </genClasses>
+    <genClasses ecoreClass="My.ecore#//LetBinding">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//LetBinding/Name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//LetBinding/Value"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//LetBinding/ConstraintBlock"/>
+    </genClasses>
+    <genClasses ecoreClass="My.ecore#//UnsafeBlock">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//UnsafeBlock/Reason"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//UnsafeBlock/ConstraintBlock"/>
+    </genClasses>
+    <genClasses ecoreClass="My.ecore#//Annotation">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute My.ecore#//Annotation/Text"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference My.ecore#//Annotation/Circuit"/>
+    </genClasses>
+    <genClasses ecoreClass="My.ecore#//SubCircuitCall"/>
+  </genPackages>
+</genmodel:GenModel>
