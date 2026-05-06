@@ -3,3 +3,6 @@
 # CI compile output
 typst-out/
 
+# Local tooling cache
+.cache/
+
