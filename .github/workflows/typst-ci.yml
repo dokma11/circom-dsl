@@ -1,0 +1,56 @@
+name: Typst CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+
+concurrency:
+  group: typst-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: Typst format (typstyle)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: typstyle (check all .typ)
+        uses: typstyle-rs/typstyle-action@main
+        with:
+          opts: --check
+          inputs: .
+
+  build:
+    name: Typst build (all documents)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+
+      - name: Compile all tracked Typst sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p typst-out
+          while IFS= read -r src; do
+            out="typst-out/${src%.*}.pdf"
+            mkdir -p "$(dirname "$out")"
+            echo "Compiling $src -> $out"
+            typst compile --root "${GITHUB_WORKSPACE}" "$src" "$out"
+          done < <(git ls-files '*.typ' '*.TYP')
+
+      - name: Upload PDF artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: typst-pdfs
+          path: typst-out/
