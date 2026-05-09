@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mymm:Circuit
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:mymm="mymetamodel1"
+    xsi:schemaLocation="mymetamodel1 My.ecore"
+    Name="MojeKolo">
+  <Signal Name="Prvi Signal"
+      Circuit="/"
+      BitWidth="8"/>
+  <Signal Name="Drugi Signal"
+      Circuit="/"
+      BitWidth="8"/>
+  <Signal Type="u16"
+      Name="Treci signal"
+      Circuit="/"
+      BitWidth="16"
+      ElementType="u16"/>
+  <Signal Type="Boolean"
+      Name="Za Mux"
+      Circuit="/"
+      ElementType="Boolean"/>
+  <ConstraintBlock
+      Circuit="/">
+    <Comparison
+        Lhs="Prvi Signal"
+        Rhs="Drugi Signal"/>
+    <MuxExpression
+        Condition="Za Mux"
+        TrueBranch="Drugi Signal"
+        FalseBranch="Treci signal"/>
+    <LetBinding
+        Name="Nesto"
+        Value="24"/>
+    <UnsafeBlock
+        Reason="Neki razlog"/>
+    <SubCircuitCall
+        TargetName="Potkolo"/>
+  </ConstraintBlock>
+  <Annotation
+      HashFunction="SHA256"/>
+  <SubCircuit
+      Name="Potkolo">
+    <Signal
+        Name="Potkolo Signal 1"
+        Circuit="//@SubCircuit.0"
+        BitWidth="8"/>
+    <Signal
+        Name="Potkolo signal 2"
+        Circuit="//@SubCircuit.0"
+        BitWidth="8"/>
+    <ConstraintBlock
+        Circuit="//@SubCircuit.0">
+      <Comparison
+          Lhs="Potkolo Signal 1"
+          Rhs="Potkolo signal 2"/>
+      <SubCircuitCall
+          TargetName="Potkolo 2"/>
+    </ConstraintBlock>
+  </SubCircuit>
+  <SubCircuit
+      Name="Potkolo 2">
+    <Signal
+        Name="s1"
+        Circuit="//@SubCircuit.1"
+        BitWidth="8"/>
+    <Signal
+        Name="s2"
+        Circuit="//@SubCircuit.1"
+        BitWidth="8"/>
+    <ConstraintBlock
+        Circuit="//@SubCircuit.1">
+      <Comparison
+          Lhs="s1"
+          Rhs="s2"/>
+    </ConstraintBlock>
+  </SubCircuit>
+</mymm:Circuit>
