@@ -17,6 +17,7 @@ import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.util.Diagnostician;
+import org.eclipse.emf.ecore.xmi.impl.EcoreResourceFactoryImpl;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
 import org.junit.jupiter.api.Test;
 
@@ -35,6 +36,11 @@ public class MetamodelValidationTest {
     Path modelDir = repoRoot.resolve("metamodel/model");
 
     ResourceSet rs = new ResourceSetImpl();
+
+    // Ensure we can load *.ecore and plain XMI (*.xmi).
+    rs.getResourceFactoryRegistry()
+        .getExtensionToFactoryMap()
+        .putIfAbsent("ecore", new EcoreResourceFactoryImpl());
 
     // Ensure we can load plain XMI (*.xmi).
     rs.getResourceFactoryRegistry()

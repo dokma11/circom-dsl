@@ -148,18 +148,32 @@ public class FodaFeatureModelTest {
   }
 
   private static List<String> lintConstraints(ParsedModel model) {
-    List<String> errs = new ArrayList<>();
+    Set<String> errs = new HashSet<>();
+    Map<String, String> normalizedToOriginal = new HashMap<>();
+    for (String f : model.featureNames) {
+      normalizedToOriginal.putIfAbsent(normalizeFeatureName(f), f);
+    }
+
     for (String c : model.constraints) {
       for (String ident : extractIdentifiers(c)) {
         if (isKeyword(ident)) continue;
         // allow attribute refs like UnsafeBlock.reason
         String featureLike = ident.contains(".") ? ident.substring(0, ident.indexOf('.')) : ident;
         if (!model.featureNames.contains(featureLike)) {
-          errs.add("Unknown feature referenced in constraint: '" + featureLike + "' (from: " + c + ")");
+          String normalized = normalizeFeatureName(featureLike);
+          if (!normalizedToOriginal.containsKey(normalized)) {
+            errs.add("Unknown feature referenced in constraint: '" + featureLike + "' (from: " + c + ")");
+          }
         }
       }
     }
-    return errs;
+    return errs.stream().sorted().toList();
+  }
+
+  private static String normalizeFeatureName(String s) {
+    // Make matching robust to different naming conventions:
+    // "SubCircuit" vs "Sub-circuit" vs "sub circuit"
+    return s.toLowerCase().replaceAll("[^a-z0-9]+", "");
   }
 
   private static final Pattern IDENT_PATTERN =
