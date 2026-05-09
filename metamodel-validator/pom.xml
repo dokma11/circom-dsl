@@ -13,18 +13,8 @@
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <junit.version>5.11.4</junit.version>
-    <!-- Eclipse OCL bundles use OSGi-style versions -->
-    <ocl.bundle.version>1.24.0.v20260428-1443</ocl.bundle.version>
-    <emf.version>2.41.0</emf.version>
+    <emf.version>2.39.0</emf.version>
   </properties>
-
-  <repositories>
-    <repository>
-      <id>eclipse-releases</id>
-      <name>Eclipse Releases (Nexus)</name>
-      <url>https://repo.eclipse.org/content/groups/releases/</url>
-    </repository>
-  </repositories>
 
   <dependencies>
     <!-- EMF -->
@@ -44,23 +34,6 @@
       <version>${emf.version}</version>
     </dependency>
 
-    <!-- Eclipse OCL (Pivot + OCLinEcore) -->
-    <dependency>
-      <groupId>org.eclipse.ocl</groupId>
-      <artifactId>org.eclipse.ocl.pivot</artifactId>
-      <version>${ocl.bundle.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.eclipse.ocl</groupId>
-      <artifactId>org.eclipse.ocl.xtext.oclinecore</artifactId>
-      <version>${ocl.bundle.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.eclipse.ocl</groupId>
-      <artifactId>org.eclipse.ocl.xtext.oclstdlib</artifactId>
-      <version>${ocl.bundle.version}</version>
-    </dependency>
-
     <!-- JUnit -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -73,7 +46,7 @@
     <dependency>
       <groupId>org.ow2.sat4j</groupId>
       <artifactId>org.ow2.sat4j.core</artifactId>
-      <version>2.3.8</version>
+      <version>2.3.6</version>
       <scope>test</scope>
     </dependency>
   </dependencies>

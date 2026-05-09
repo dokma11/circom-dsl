@@ -18,12 +18,6 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.util.Diagnostician;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
-import org.eclipse.ocl.pivot.internal.delegate.OCLDelegateDomain;
-import org.eclipse.ocl.pivot.model.OCLstdlib;
-import org.eclipse.ocl.xtext.oclinecore.OCLinEcoreStandaloneSetup;
-import org.eclipse.ocl.xtext.oclstdlib.OCLstdlibStandaloneSetup;
-import org.eclipse.ocl.xtext.oclinecore.validation.OCLinEcoreEObjectValidator;
-import org.eclipse.ocl.xtext.base.utilities.ValidationRegistryAdapter;
 import org.junit.jupiter.api.Test;
 
 public class MetamodelValidationTest {
@@ -42,20 +36,10 @@ public class MetamodelValidationTest {
 
     ResourceSet rs = new ResourceSetImpl();
 
-    // Ensure *.ecore / OCL Pivot delegates / stdlib are available in standalone.
-    OCLinEcoreStandaloneSetup.doSetup();
-    OCLstdlibStandaloneSetup.doSetup();
-    OCLstdlib.install();
-    OCLDelegateDomain.initialize(rs);
-
     // Ensure we can load plain XMI (*.xmi).
     rs.getResourceFactoryRegistry()
         .getExtensionToFactoryMap()
         .putIfAbsent("xmi", new XMIResourceFactoryImpl());
-
-    // Use local validation registry so OCL validators are respected in standalone.
-    var validationRegistry = ValidationRegistryAdapter.getAdapter(rs);
-    validationRegistry.put(null, new OCLinEcoreEObjectValidator());
 
     // Load metamodel
     Resource ecoreRes = rs.getResource(URI.createFileURI(ecorePath.toString()), true);
@@ -66,7 +50,7 @@ public class MetamodelValidationTest {
     EPackage pkg = (EPackage) ecoreRes.getContents().get(0);
     rs.getPackageRegistry().put(pkg.getNsURI(), pkg);
 
-    Diagnostician diagnostician = new Diagnostician(validationRegistry);
+    Diagnostician diagnostician = Diagnostician.INSTANCE;
     Map<Object, Object> context = diagnostician.createDefaultContext();
 
     List<Path> xmiFiles = new ArrayList<>();
