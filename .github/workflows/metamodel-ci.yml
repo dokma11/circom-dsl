@@ -1,4 +1,4 @@
-name: Metamodel CI (EMF + OCL)
+name: Metamodel CI (EMF + FODA)
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate Ecore + OCL constraints
+    name: Validate Ecore instances + FODA constraints
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,6 +28,6 @@ jobs:
           java-version: "17"
           cache: maven
 
-      - name: Run metamodel validator tests
-        run: mvn -f metamodel-validator/pom.xml -q test
+      - name: Run validator test suite (metamodel + FODA)
+        run: mvn -f metamodel-validator/pom.xml --no-transfer-progress test
 
