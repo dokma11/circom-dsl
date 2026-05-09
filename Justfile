@@ -28,4 +28,28 @@ typst-build:
     typst compile --root "$PWD" "$src" "$out"; \
   done < <(git ls-files '*.typ' '*.TYP')
 
-ci: typst-fmt typst-build
+ci: typst-fmt typst-build validate-all
+
+validate-all:
+  if command -v mvn >/dev/null 2>&1; then \
+    mvn -f metamodel-validator/pom.xml -q test; \
+  else \
+    echo "mvn not found. Install Maven (or add mvnw) to run metamodel validation locally."; \
+    exit 1; \
+  fi
+
+metamodel-validate:
+  if command -v mvn >/dev/null 2>&1; then \
+    mvn -f metamodel-validator/pom.xml -q -Dtest=domij.metamodel.MetamodelValidationTest test; \
+  else \
+    echo "mvn not found. Install Maven (or add mvnw) to run metamodel validation locally."; \
+    exit 1; \
+  fi
+
+foda-validate:
+  if command -v mvn >/dev/null 2>&1; then \
+    mvn -f metamodel-validator/pom.xml -q -Dtest=domij.foda.FodaFeatureModelTest test; \
+  else \
+    echo "mvn not found. Install Maven (or add mvnw) to run FODA validation locally."; \
+    exit 1; \
+  fi
