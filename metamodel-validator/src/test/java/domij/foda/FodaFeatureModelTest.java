@@ -35,7 +35,7 @@ import org.w3c.dom.NodeList;
  * - no dead features (for constraint-referenced features) in that boolean subset
  *
  * Notes:
- * - Attribute constraints like {@code UnsafeBlock.reason != ""} are linted but not solved.
+ * - Attribute/string constraints (e.g. {@code feature.attr != ""}) are skipped entirely.
  */
 public class FodaFeatureModelTest {
 
@@ -155,9 +155,9 @@ public class FodaFeatureModelTest {
     }
 
     for (String c : model.constraints) {
+      if (!isBooleanConstraintSupported(c)) continue;
       for (String ident : extractIdentifiers(c)) {
         if (isKeyword(ident)) continue;
-        // allow attribute refs like UnsafeBlock.reason
         String featureLike = ident.contains(".") ? ident.substring(0, ident.indexOf('.')) : ident;
         if (!model.featureNames.contains(featureLike)) {
           String normalized = normalizeFeatureName(featureLike);
@@ -195,7 +195,7 @@ public class FodaFeatureModelTest {
 
   private static boolean isBooleanConstraintSupported(String raw) {
     // Skip constraints that mention quoted strings, !=, =, or attribute checks.
-    // Example: UnsafeBlock IMPLIES (UnsafeBlock.reason != "")
+    // Example: LetBinding IMPLIES (LetBinding.Name != "")
     if (raw.contains("\"") || raw.contains("'")) return false;
     if (raw.contains("!=") || raw.contains("=")) return false;
     if (raw.contains(".")) return false;

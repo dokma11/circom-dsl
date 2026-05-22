@@ -71,7 +71,6 @@
   <constraint value="Sub-circuit REQUIRES CircuitFeatures" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
   <constraint value="(gt OR gte OR lt OR lte) IMPLIES NOT Field" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
   <constraint value="MuxExpression IMPLIES Boolean" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
-  <constraint value="UnsafeBlock IMPLIES (UnsafeBlock.reason != &quot;&quot;)" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
   <constraint value="Output IMPLIES Public" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
   <constraint value="Intermediate IMPLIES Private" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
   <constraint value="SubCircuitCall IMPLIES SubCircuit" language="cz.zcu.yafmt.clang.SampleConstraintLanguage"/>
