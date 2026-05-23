@@ -6,3 +6,6 @@ typst-out/
 # Local tooling cache
 .cache/
 
+.project
+.settings
+

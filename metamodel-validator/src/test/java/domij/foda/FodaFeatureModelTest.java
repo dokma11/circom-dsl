@@ -35,7 +35,7 @@ import org.w3c.dom.NodeList;
  * - no dead features (for constraint-referenced features) in that boolean subset
  *
  * Notes:
- * - Attribute constraints like {@code UnsafeBlock.reason != ""} are linted but not solved.
+ * - Attribute/string constraints (e.g. {@code feature.attr != ""}) are skipped entirely.
  */
 public class FodaFeatureModelTest {
 
@@ -72,7 +72,7 @@ public class FodaFeatureModelTest {
         skipped.add(raw);
         continue;
       }
-      Expr cnfExpr = parseConstraintAsExpr(raw);
+      Expr cnfExpr = parseConstraintAsExpr(raw, model);
       encoding.addConstraint(cnfExpr);
     }
 
@@ -84,7 +84,7 @@ public class FodaFeatureModelTest {
     }
 
     // Dead-feature check (for features that appear in supported boolean constraints)
-    Set<String> referenced = referencedFeaturesInSupportedConstraints(model.constraints);
+    Set<String> referenced = referencedFeaturesInSupportedConstraints(model);
     List<String> dead = new ArrayList<>();
     for (String f : referenced) {
       ISolver s = encoding.buildSolver();
@@ -144,26 +144,30 @@ public class FodaFeatureModelTest {
       throw new IllegalStateException("No <constraint value=\"...\"> entries found in " + YAFM_PATH);
     }
 
-    return new ParsedModel(features, constraints);
+    Map<String, String> normalizedToCanonical = new HashMap<>();
+    for (String f : features) {
+      String norm = normalizeFeatureName(f);
+      String prev = normalizedToCanonical.putIfAbsent(norm, f);
+      if (prev != null && !prev.equals(f)) {
+        throw new IllegalStateException(
+            "Ambiguous feature names after normalization: '" + prev + "' and '" + f + "'");
+      }
+    }
+
+    return new ParsedModel(features, constraints, normalizedToCanonical);
   }
 
   private static List<String> lintConstraints(ParsedModel model) {
     Set<String> errs = new HashSet<>();
-    Map<String, String> normalizedToOriginal = new HashMap<>();
-    for (String f : model.featureNames) {
-      normalizedToOriginal.putIfAbsent(normalizeFeatureName(f), f);
-    }
 
     for (String c : model.constraints) {
+      if (!isBooleanConstraintSupported(c)) continue;
       for (String ident : extractIdentifiers(c)) {
         if (isKeyword(ident)) continue;
-        // allow attribute refs like UnsafeBlock.reason
         String featureLike = ident.contains(".") ? ident.substring(0, ident.indexOf('.')) : ident;
-        if (!model.featureNames.contains(featureLike)) {
-          String normalized = normalizeFeatureName(featureLike);
-          if (!normalizedToOriginal.containsKey(normalized)) {
-            errs.add("Unknown feature referenced in constraint: '" + featureLike + "' (from: " + c + ")");
-          }
+        if (!model.featureNames.contains(featureLike)
+            && !model.normalizedToCanonical.containsKey(normalizeFeatureName(featureLike))) {
+          errs.add("Unknown feature referenced in constraint: '" + featureLike + "' (from: " + c + ")");
         }
       }
     }
@@ -195,19 +199,19 @@ public class FodaFeatureModelTest {
 
   private static boolean isBooleanConstraintSupported(String raw) {
     // Skip constraints that mention quoted strings, !=, =, or attribute checks.
-    // Example: UnsafeBlock IMPLIES (UnsafeBlock.reason != "")
+    // Example: LetBinding IMPLIES (LetBinding.Name != "")
     if (raw.contains("\"") || raw.contains("'")) return false;
     if (raw.contains("!=") || raw.contains("=")) return false;
     if (raw.contains(".")) return false;
     return true;
   }
 
-  private static Set<String> referencedFeaturesInSupportedConstraints(List<String> constraints) {
+  private static Set<String> referencedFeaturesInSupportedConstraints(ParsedModel model) {
     Set<String> out = new HashSet<>();
-    for (String c : constraints) {
+    for (String c : model.constraints) {
       if (!isBooleanConstraintSupported(c)) continue;
       for (String ident : extractIdentifiers(c)) {
-        if (!isKeyword(ident)) out.add(ident);
+        if (!isKeyword(ident)) out.add(model.resolveFeatureIdent(ident));
       }
     }
     return out;
@@ -219,13 +223,13 @@ public class FodaFeatureModelTest {
   private static final Pattern TOKENS =
       Pattern.compile("\\(|\\)|REQUIRES|IMPLIES|AND|OR|NOT|[A-Za-z_][A-Za-z0-9_\\-]*");
 
-  private static Expr parseConstraintAsExpr(String raw) {
+  private static Expr parseConstraintAsExpr(String raw, ParsedModel model) {
     // Convert "A REQUIRES B" into "A IMPLIES B"
     String normalized = raw.replace(" REQUIRES ", " IMPLIES ");
     List<String> tokens = tokenize(normalized);
 
     // Parse with IMPLIES as lowest precedence right-associative operator
-    Parser p = new Parser(tokens);
+    Parser p = new Parser(tokens, model);
     Expr expr = p.parseImplies();
     if (p.hasMore()) {
       throw new IllegalArgumentException("Unexpected tokens at end of constraint: " + raw);
@@ -242,10 +246,12 @@ public class FodaFeatureModelTest {
 
   private static final class Parser {
     private final List<String> t;
+    private final ParsedModel model;
     private int i = 0;
 
-    Parser(List<String> tokens) {
+    Parser(List<String> tokens, ParsedModel model) {
       this.t = tokens;
+      this.model = model;
     }
 
     boolean hasMore() {
@@ -311,7 +317,7 @@ public class FodaFeatureModelTest {
       String ident = next();
       if (ident == null) throw new IllegalArgumentException("Unexpected end of input");
       if (isKeyword(ident)) throw new IllegalArgumentException("Unexpected keyword: " + ident);
-      return new Var(ident);
+      return new Var(model.resolveFeatureIdent(ident));
     }
   }
 
@@ -408,6 +414,21 @@ public class FodaFeatureModelTest {
 
   // ---------------- model ----------------
 
-  private record ParsedModel(Set<String> featureNames, List<String> constraints) {}
+  private record ParsedModel(
+      Set<String> featureNames,
+      List<String> constraints,
+      Map<String, String> normalizedToCanonical) {
+
+    String resolveFeatureIdent(String ident) {
+      if (featureNames.contains(ident)) {
+        return ident;
+      }
+      String canonical = normalizedToCanonical.get(normalizeFeatureName(ident));
+      if (canonical != null) {
+        return canonical;
+      }
+      throw new IllegalArgumentException("Unknown feature: " + ident);
+    }
+  }
 }
 
