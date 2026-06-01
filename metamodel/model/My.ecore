@@ -17,10 +17,10 @@
       <details key="OutputMustBePublic" value="Tuple {&#xA;&#x9;message : String = 'Output signals must be public to be visible to the verifier.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;(self.Direction = EDirection::Output) implies (self.Visibility = EVisibility::Public)&#xA;}.status"/>
       <details key="IntermediateMustBePrivate" value="Tuple {&#xA;&#x9;message : String = 'Intermediate signals are internal wires and must be private.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;(self.Direction = EDirection::Intermediate) implies (self.Visibility = EVisibility::Private)&#xA;}.status"/>
       <details key="NameIsSet" value="Tuple {&#xA;&#x9;message : String = 'Each signal must have a non-empty name to be valid.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Name.oclIsUndefined() and self.Name.size() > 0&#xA;}.status"/>
-      <details key="SignalIsUsed" value="Tuple {&#xA;&#x9;message : String = 'Signal is declared but never referenced in any constraint.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.Direction = EDirection::Output or&#xA;&#x9;&#x9;    (let inComparison = self.Circuit.ConstraintBlock.Comparison&#xA;&#x9;&#x9;        ->exists(c | c.Lhs = self.Name or c.Rhs = self.Name) in&#xA;&#x9;&#x9;    let inLetBinding = self.Circuit.ConstraintBlock.LetBinding&#xA;&#x9;&#x9;        ->exists(l | l.Value = self.Name or l.Name = self.Name) in&#xA;&#x9;&#x9;    let inMux = self.Circuit.ConstraintBlock.MuxExpression&#xA;&#x9;&#x9;        ->exists(m | m.Condition = self.Name or &#xA;&#x9;&#x9;                     m.TrueBranch = self.Name or &#xA;&#x9;&#x9;                     m.FalseBranch = self.Name) in&#xA;&#x9;&#x9;    inComparison or inLetBinding or inMux)&#xA;}.status"/>
+      <details key="SignalIsUsed" value="Tuple {&#xA;&#x9;message : String = 'Signal is declared but never referenced in any constraint.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.Direction = EDirection::Output or&#xA;&#x9;&#x9;    (let inComparison = self.circuit.constraintBlock.comparisons&#xA;&#x9;&#x9;        ->exists(c | c.Lhs = self.Name or c.Rhs = self.Name) in&#xA;&#x9;&#x9;    let inLetBinding = self.circuit.constraintBlock.letBindings&#xA;&#x9;&#x9;        ->exists(l | l.Value = self.Name or l.Name = self.Name) in&#xA;&#x9;&#x9;    let inMux = self.circuit.constraintBlock.muxExpressions&#xA;&#x9;&#x9;        ->exists(m | m.Condition = self.Name or &#xA;&#x9;&#x9;                     m.TrueBranch = self.Name or &#xA;&#x9;&#x9;                     m.FalseBranch = self.Name) in&#xA;&#x9;&#x9;    inComparison or inLetBinding or inMux)&#xA;}.status"/>
       <details key="UndefinedDirectionIsPrivate" value="Tuple {&#xA;&#x9;message : String = 'Signals with no specified direction are treated as private witnesses.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;self.Direction.oclIsUndefined() implies self.Visibility = EVisibility::Private&#xA;}.status"/>
-      <details key="NoReservedKeywords" value="Tuple {&#xA;&#x9;message : String = 'The name &quot;' + self.Name + '&quot; is a Circom reserved keyword and cannot be used as a signal name.',&#xA;&#x9;status : Boolean = &#xA;&#x9;        let reserved : Set(String) = Set{&#xA;&#x9;            'signal', 'input', 'output', 'public', 'template', 'component', &#xA;&#x9;            'parallel', 'var', 'if', 'else', 'for', 'while', 'return', &#xA;&#x9;            'include', 'main', 'assert', 'log'&#xA;&#x9;        } in reserved->excludes(self.Name)&#xA;}.status"/>
-      <details key="NoNamespaceCollision" value="Tuple {&#xA;&#x9;message : String = 'Signal name &quot;' + self.Name + '&quot; cannot be the same as the Circuit name.',&#xA;&#x9;status : Boolean = &#xA;&#x9;        self.Name &lt;> self.Circuit.Name&#xA;}.status"/>
+      <details key="NoReservedKeywords" value="Tuple {&#xA;&#x9;message : String = 'This name is a Circom reserved keyword and cannot be used as a signal name.',&#xA;&#x9;status : Boolean = &#xA;&#x9;        let reserved : Set(String) = Set{&#xA;&#x9;            'signal', 'input', 'output', 'public', 'template', 'component', &#xA;&#x9;            'parallel', 'var', 'if', 'else', 'for', 'while', 'return', &#xA;&#x9;            'include', 'main', 'assert', 'log'&#xA;&#x9;        } in reserved->excludes(self.Name)&#xA;}.status"/>
+      <details key="NoNamespaceCollision" value="Tuple {&#xA;&#x9;message : String = 'This signal name cannot be the same as the Circuit name.',&#xA;&#x9;status : Boolean = &#xA;&#x9;        self.Name &lt;> self.circuit.Name&#xA;}.status"/>
       <details key="BitWidthRequiredForBits" value="Tuple {&#xA;&#x9;message : String = 'Bits(n) type requires bitWidth to be specified and positive.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.Type = ESignalType::Bits) implies (not self.BitWidth.oclIsUndefined() and self.BitWidth > 0)&#xA;}.status"/>
       <details key="ArrayRequiresSizeAndElementType" value="Tuple {&#xA;&#x9;message : String = 'Array(T,n) requires both size and element type.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.Type = ESignalType::Array) implies (not self.ArraySize.oclIsUndefined() and &#xA;&#x9;&#x9;     self.ArraySize > 0 and not self.ElementType.oclIsUndefined())&#xA;}.status"/>
       <details key="ArrayElementTypeCannotBeArray" value="Tuple {&#xA;&#x9;message : String = 'Nested arrays are not supported.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;(self.Type = ESignalType::Array) implies (not self.ElementType.oclIsUndefined() and self.ElementType &lt;> ESignalType::Array)&#xA;}.status"/>
@@ -33,8 +33,8 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Direction" eType="#//EDirection"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Type" eType="#//ESignalType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="Circuit" lowerBound="1"
-        eType="#//Circuit"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="circuit" lowerBound="1"
+        eType="#//Circuit" eOpposite="#//Circuit/signals"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="BitWidth" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="ArraySize" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="ElementType" eType="#//ESignalType"/>
@@ -44,21 +44,21 @@
       <details key="constraints" value="UniqueSignalNames NoSelfInclusion AtLeastOneCircuit HasConstraintBlock ValidCircuitName UniqueCircuitNames CircuitNameIsSet"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
-      <details key="UniqueSignalNames" value="Tuple {&#xA;&#x9;message : String = 'This name has already been used by another signal in this circuit.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;self.Signal->isUnique(Name)&#xA;}.status"/>
-      <details key="NoSelfInclusion" value="Tuple {&#xA;&#x9;message : String = 'A circuit/template cannot instantiate itself (recursion is forbidden).',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;self.SubCircuit->forAll(s | s &lt;> self)&#xA;}.status"/>
+      <details key="UniqueSignalNames" value="Tuple {&#xA;&#x9;message : String = 'This name has already been used by another signal in this circuit.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;self.signals->isUnique(Name)&#xA;}.status"/>
+      <details key="NoSelfInclusion" value="Tuple {&#xA;&#x9;message : String = 'A circuit/template cannot instantiate itself (recursion is forbidden).',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;self.subCircuits->forAll(s | s &lt;> self)&#xA;}.status"/>
       <details key="AtLeastOneCircuit" value="Tuple {&#xA;&#x9;message : String = 'The model must contain at least one root circuit definition.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;Circuit.allInstances()->select(c | not c.oclIsKindOf(SubCircuit))->notEmpty()&#xA;}.status"/>
-      <details key="HasConstraintBlock" value="Tuple {&#xA;&#x9;message : String = 'Every circuit must have a ConstraintBlock.',&#xA;&#x9;status : Boolean = &#xA;        &#x9;not self.ConstraintBlock.oclIsUndefined()&#xA;}.status"/>
-      <details key="ValidCircuitName" value="Tuple {&#xA;&#x9;message : String = 'The circuit name &quot;' + self.Name + '&quot; is a reserved Circom keyword.',&#xA;&#x9;status : Boolean = &#xA;&#x9;        let reserved : Set(String) = Set{'signal', 'input', 'output', 'public', 'template', 'component', &#xA;&#x9;            'parallel', 'var', 'if', 'else', 'for', 'while', 'return', &#xA;&#x9;            'include', 'main', 'assert', 'log'} in&#xA;&#x9;        reserved->excludes(self.Name)&#xA;}.status"/>
+      <details key="HasConstraintBlock" value="Tuple {&#xA;&#x9;message : String = 'Every circuit must have a ConstraintBlock.',&#xA;&#x9;status : Boolean = &#xA;        &#x9;not self.constraintBlock.oclIsUndefined()&#xA;}.status"/>
+      <details key="ValidCircuitName" value="Tuple {&#xA;&#x9;message : String = 'The circuit name is a reserved Circom keyword.',&#xA;&#x9;status : Boolean = &#xA;&#x9;        let reserved : Set(String) = Set{'signal', 'input', 'output', 'public', 'template', 'component', &#xA;&#x9;            'parallel', 'var', 'if', 'else', 'for', 'while', 'return', &#xA;&#x9;            'include', 'main', 'assert', 'log'} in&#xA;&#x9;        reserved->excludes(self.Name)&#xA;}.status"/>
       <details key="UniqueCircuitNames" value="Tuple {&#xA;&#x9;message : String = 'Two circuits cannot share the same name in the same model.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;Circuit.allInstances()->isUnique(Name)&#xA;}.status"/>
       <details key="CircuitNameIsSet" value="Tuple {&#xA;&#x9;message : String = 'Circuit must have a non-empty name.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Name.oclIsUndefined() and self.Name.size() > 0&#xA;}.status"/>
     </eAnnotations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="Signal" upperBound="-1"
-        eType="#//Signal" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="ConstraintBlock" lowerBound="1"
-        eType="#//ConstraintBlock" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="Annotation" upperBound="-1"
-        eType="#//Annotation" containment="true" eOpposite="#//Annotation/Circuit"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="SubCircuit" upperBound="-1"
+    <eStructuralFeatures xsi:type="ecore:EReference" name="signals" upperBound="-1"
+        eType="#//Signal" containment="true" eOpposite="#//Signal/circuit"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="constraintBlock" lowerBound="1"
+        eType="#//ConstraintBlock" containment="true" eOpposite="#//ConstraintBlock/circuit"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="annotations" upperBound="-1"
+        eType="#//Annotation" containment="true" eOpposite="#//Annotation/circuit"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subCircuits" upperBound="-1"
         eType="#//SubCircuit" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
@@ -87,43 +87,43 @@
       <details key="constraints" value="MustHaveLogic MaxOneUnsafeBlock UniqueLetBindingNames"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
-      <details key="MustHaveLogic" value="Tuple {&#xA;&#x9;message : String = 'ConstraintBlock must contain at least one statement.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.Comparison->notEmpty() or &#xA;&#x9;&#x9;    self.MuxExpression->notEmpty() or &#xA;&#x9;&#x9;    self.LetBinding->notEmpty() or&#xA;&#x9;&#x9;    self.SubCircuitCall->notEmpty()&#xA;}.status"/>
-      <details key="MaxOneUnsafeBlock" value="Tuple {&#xA;&#x9;message : String = 'Only one UnsafeBlock is permitted per ConstraintBlock to enforce auditability.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;self.UnsafeBlock->size() &lt;= 1&#xA;}.status"/>
-      <details key="UniqueLetBindingNames" value="Tuple {&#xA;&#x9;message : String = 'Two LetBindings cannot share the same name in the same block.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;self.LetBinding->isUnique(Name)&#xA;}.status"/>
+      <details key="MustHaveLogic" value="Tuple {&#xA;&#x9;message : String = 'ConstraintBlock must contain at least one statement.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.comparisons->notEmpty() or &#xA;&#x9;&#x9;    self.muxExpressions->notEmpty() or &#xA;&#x9;&#x9;    self.letBindings->notEmpty() or&#xA;&#x9;&#x9;    self.subCircuitCalls->notEmpty()&#xA;}.status"/>
+      <details key="MaxOneUnsafeBlock" value="Tuple {&#xA;&#x9;message : String = 'Only one UnsafeBlock is permitted per ConstraintBlock to enforce auditability.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;self.unsafeBlocks->size() &lt;= 1&#xA;}.status"/>
+      <details key="UniqueLetBindingNames" value="Tuple {&#xA;&#x9;message : String = 'Two LetBindings cannot share the same name in the same block.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;self.letBindings->isUnique(Name)&#xA;}.status"/>
     </eAnnotations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="Circuit" lowerBound="1"
-        eType="#//Circuit"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="circuit" lowerBound="1"
+        eType="#//Circuit" eOpposite="#//Circuit/constraintBlock"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Ordered" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="Comparison" upperBound="-1"
-        eType="#//Comparison" containment="true" eOpposite="#//Comparison/ConstraintBlock"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="MuxExpression" upperBound="-1"
-        eType="#//MuxExpression" containment="true" eOpposite="#//MuxExpression/ConstraintBlock"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="LetBinding" upperBound="-1"
-        eType="#//LetBinding" containment="true" eOpposite="#//LetBinding/ConstraintBlock"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="UnsafeBlock" upperBound="-1"
-        eType="#//UnsafeBlock" containment="true" eOpposite="#//UnsafeBlock/ConstraintBlock"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="SubCircuitCall" upperBound="-1"
-        eType="#//SubCircuitCall" containment="true" eOpposite="#//SubCircuitCall/ConstraintBlock"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="comparisons" upperBound="-1"
+        eType="#//Comparison" containment="true" eOpposite="#//Comparison/constraintBlock"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="muxExpressions" upperBound="-1"
+        eType="#//MuxExpression" containment="true" eOpposite="#//MuxExpression/constraintBlock"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="letBindings" upperBound="-1"
+        eType="#//LetBinding" containment="true" eOpposite="#//LetBinding/constraintBlock"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="unsafeBlocks" upperBound="-1"
+        eType="#//UnsafeBlock" containment="true" eOpposite="#//UnsafeBlock/constraintBlock"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subCircuitCalls" upperBound="-1"
+        eType="#//SubCircuitCall" containment="true" eOpposite="#//SubCircuitCall/constraintBlock"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Comparison">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
       <details key="constraints" value="SameTypeComparison LhsMustBeSet RhsMustBeSet LhsMustBeValidSignal RhsMustBeValidSignalOrLiteral NonEqualityRequiresTypedSignal OperationMustBeSet"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
-      <details key="SameTypeComparison" value="Tuple {&#xA;&#x9;message : String = 'Incompatible types: cannot compare signals of different bit-widths or types.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    let leftSig = self.ConstraintBlock.Circuit.Signal->any(s | s.Name = self.Lhs) in&#xA;&#x9;&#x9;    let rightSig = self.ConstraintBlock.Circuit.Signal->any(s | s.Name = self.Rhs) in&#xA;&#x9;&#x9;    (not leftSig.oclIsUndefined() and not rightSig.oclIsUndefined()) implies leftSig.Type = rightSig.Type&#xA;}.status"/>
+      <details key="SameTypeComparison" value="Tuple {&#xA;&#x9;message : String = 'Incompatible types: cannot compare signals of different bit-widths or types.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    let leftSig = self.constraintBlock.circuit.signals->any(s | s.Name = self.Lhs) in&#xA;&#x9;&#x9;    let rightSig = self.constraintBlock.circuit.signals->any(s | s.Name = self.Rhs) in&#xA;&#x9;&#x9;    (not leftSig.oclIsUndefined() and not rightSig.oclIsUndefined()) implies leftSig.Type = rightSig.Type&#xA;}.status"/>
       <details key="LhsMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'Comparison must have a left-hand side.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    not self.Lhs.oclIsUndefined() and self.Lhs.size() > 0&#xA;}.status"/>
       <details key="RhsMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'Comparison must have a right-hand side.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    not self.Rhs.oclIsUndefined() and self.Rhs.size() > 0&#xA;}.status"/>
-      <details key="LhsMustBeValidSignal" value="Tuple {&#xA;&#x9;message : String = 'The Left-Hand Side name does not match any declared signal.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.ConstraintBlock.Circuit.Signal->exists(s | s.Name = self.Lhs) or&#xA;&#x9;&#x9;    self.Lhs.matches('[0-9]+')&#xA;}.status"/>
-      <details key="RhsMustBeValidSignalOrLiteral" value="Tuple {&#xA;&#x9;message : String = 'The Right-Hand Side does not match any declared signal.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.ConstraintBlock.Circuit.Signal->exists(s | s.Name = self.Rhs) or&#xA;&#x9;&#x9;    self.Rhs.matches('[0-9]+')&#xA;}.status"/>
-      <details key="NonEqualityRequiresTypedSignal" value="Tuple {&#xA;&#x9;message : String = 'Ordering comparisons require non-Field type.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;     (not self.Operation.oclIsUndefined() and &#xA;&#x9;&#x9;     self.Operation &lt;> EComparisonOperation::eq) implies&#xA;&#x9;&#x9;     (let leftSig = self.ConstraintBlock.Circuit.Signal->any(s | s.Name = self.Lhs) in&#xA;&#x9;&#x9;     let rightSig = self.ConstraintBlock.Circuit.Signal->any(s | s.Name = self.Rhs) in&#xA;&#x9;&#x9;     (not leftSig.oclIsUndefined() implies leftSig.Type &lt;> ESignalType::Field) and&#xA;&#x9;&#x9;     (not rightSig.oclIsUndefined() implies rightSig.Type &lt;> ESignalType::Field))&#xA;}.status"/>
+      <details key="LhsMustBeValidSignal" value="Tuple {&#xA;&#x9;message : String = 'The Left-Hand Side name does not match any declared signal.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.constraintBlock.circuit.signals->exists(s | s.Name = self.Lhs) or&#xA;&#x9;&#x9;    self.Lhs.matches('[0-9]+')&#xA;}.status"/>
+      <details key="RhsMustBeValidSignalOrLiteral" value="Tuple {&#xA;&#x9;message : String = 'The Right-Hand Side does not match any declared signal.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.constraintBlock.circuit.signals->exists(s | s.Name = self.Rhs) or&#xA;&#x9;&#x9;    self.Rhs.matches('[0-9]+')&#xA;}.status"/>
+      <details key="NonEqualityRequiresTypedSignal" value="Tuple {&#xA;&#x9;message : String = 'Ordering comparisons require non-Field type.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;     (not self.Operation.oclIsUndefined() and &#xA;&#x9;&#x9;     self.Operation &lt;> EComparisonOperation::eq) implies&#xA;&#x9;&#x9;     (let leftSig = self.constraintBlock.circuit.signals->any(s | s.Name = self.Lhs) in&#xA;&#x9;&#x9;     let rightSig = self.constraintBlock.circuit.signals->any(s | s.Name = self.Rhs) in&#xA;&#x9;&#x9;     (not leftSig.oclIsUndefined() implies leftSig.Type &lt;> ESignalType::Field) and&#xA;&#x9;&#x9;     (not rightSig.oclIsUndefined() implies rightSig.Type &lt;> ESignalType::Field))&#xA;}.status"/>
       <details key="OperationMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'Comparison must have an operation specified.',&#xA;&#x9;status : Boolean = not self.Operation.oclIsUndefined()&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Lhs" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Rhs" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Operation" eType="#//EComparisonOperation"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="ConstraintBlock" lowerBound="1"
-        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/Comparison"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="constraintBlock" lowerBound="1"
+        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/comparisons"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="EComparisonOperation">
     <eLiterals name="eq"/>
@@ -138,31 +138,31 @@
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
       <details key="UsefulMux" value="Tuple {&#xA;&#x9;message : String = 'Mux branches are identical, making the logic redundant.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;self.TrueBranch &lt;> self.FalseBranch&#xA;}.status"/>
-      <details key="MuxBranchesAreValid" value="Tuple {&#xA;&#x9;message : String = 'One or both Mux branches refer to non-existent signals.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (not self.TrueBranch.oclIsUndefined() implies self.ConstraintBlock.Circuit.Signal->exists(s | s.Name = self.TrueBranch)) and&#xA;&#x9;&#x9;    (not self.FalseBranch.oclIsUndefined() implies self.ConstraintBlock.Circuit.Signal->exists(s | s.Name = self.FalseBranch))&#xA;}.status"/>
-      <details key="MuxConditionMustBeBool" value="Tuple {&#xA;&#x9;message : String = 'Mux condition must reference a boolean-typed signal.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    let condSig = self.ConstraintBlock.Circuit.Signal->any(s | s.Name = self.Condition) in&#xA;&#x9;&#x9;    not condSig.oclIsUndefined() and condSig.Type = ESignalType::_'Boolean'&#xA;}.status"/>
+      <details key="MuxBranchesAreValid" value="Tuple {&#xA;&#x9;message : String = 'One or both Mux branches refer to non-existent signals.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (not self.TrueBranch.oclIsUndefined() implies self.constraintBlock.circuit.signals->exists(s | s.Name = self.TrueBranch)) and&#xA;&#x9;&#x9;    (not self.FalseBranch.oclIsUndefined() implies self.constraintBlock.circuit.signals->exists(s | s.Name = self.FalseBranch))&#xA;}.status"/>
+      <details key="MuxConditionMustBeBool" value="Tuple {&#xA;&#x9;message : String = 'Mux condition must reference a boolean-typed signal.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    let condSig = self.constraintBlock.circuit.signals->any(s | s.Name = self.Condition) in&#xA;&#x9;&#x9;    not condSig.oclIsUndefined() and condSig.Type = ESignalType::_'Boolean'&#xA;}.status"/>
       <details key="MuxConditionMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'Mux condition must be specified.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Condition.oclIsUndefined() and self.Condition.size() > 0&#xA;}.status"/>
       <details key="MuxBranchesMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'Mux branches must be specified.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    not self.TrueBranch.oclIsUndefined() and self.TrueBranch.size() > 0 and&#xA;&#x9;&#x9;    not self.FalseBranch.oclIsUndefined() and self.FalseBranch.size() > 0&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Condition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="TrueBranch" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="FalseBranch" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="ConstraintBlock" lowerBound="1"
-        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/MuxExpression"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="constraintBlock" lowerBound="1"
+        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/muxExpressions"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="LetBinding">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
       <details key="constraints" value="UniqueLetName LetNoReservedKeywords LetNameMustBeSet LetValueMustBeSet"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
-      <details key="UniqueLetName" value="Tuple {&#xA;&#x9;message : String = 'The variable name &quot;' + self.Name + '&quot; is already used by a signal in this circuit.',&#xA;&#x9;status : Boolean = &#xA;        &#x9;self.ConstraintBlock.Circuit.Signal->forAll(s | s.Name &lt;> self.Name)&#xA;}.status"/>
-      <details key="LetNoReservedKeywords" value="Tuple {&#xA;&#x9;message : String = 'The variable name &quot;' + self.Name + '&quot; is a reserved keyword.',&#xA;&#x9;status : Boolean = &#xA;&#x9;        let reserved : Set(String) = Set{'signal', 'input', 'output', 'public', 'template', 'component', &#xA;&#x9;            'parallel', 'var', 'if', 'else', 'for', 'while', 'return', &#xA;&#x9;            'include', 'main', 'assert', 'log'} in reserved->excludes(self.Name)&#xA;}.status"/>
+      <details key="UniqueLetName" value="Tuple {&#xA;&#x9;message : String = 'The variable name is already used by a signal in this circuit.',&#xA;&#x9;status : Boolean = &#xA;        &#x9;self.constraintBlock.circuit.signals->forAll(s | s.Name &lt;> self.Name)&#xA;}.status"/>
+      <details key="LetNoReservedKeywords" value="Tuple {&#xA;&#x9;message : String = 'The variable name is a reserved keyword.',&#xA;&#x9;status : Boolean = &#xA;&#x9;        let reserved : Set(String) = Set{'signal', 'input', 'output', 'public', 'template', 'component', &#xA;&#x9;            'parallel', 'var', 'if', 'else', 'for', 'while', 'return', &#xA;&#x9;            'include', 'main', 'assert', 'log'} in reserved->excludes(self.Name)&#xA;}.status"/>
       <details key="LetNameMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'LetBinding must have a non-empty name.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Name.oclIsUndefined() and self.Name.size() > 0&#xA;}.status"/>
       <details key="LetValueMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'LetBinding must have a value expression.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Value.oclIsUndefined() and self.Value.size() > 0&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Value" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="ConstraintBlock" lowerBound="1"
-        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/LetBinding"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="constraintBlock" lowerBound="1"
+        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/letBindings"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="UnsafeBlock">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
@@ -172,8 +172,8 @@
       <details key="MustExplainUnsafe" value="Tuple {&#xA;&#x9;message : String = 'A reason must be provided for using an Unsafe block.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Reason.oclIsUndefined() and self.Reason.size() > 0&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Reason" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="ConstraintBlock" lowerBound="1"
-        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/UnsafeBlock"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="constraintBlock" lowerBound="1"
+        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/unsafeBlocks"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Annotation">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
@@ -183,8 +183,8 @@
       <details key="Bls12381IncompatibleWithSHA256" value="Tuple {&#xA;&#x9;message : String = 'SHA256 is not compatible with bls12_381 curve due to circuit size constraints.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.Curve = ECurve::bls12_381) implies (self.HashFunction &lt;> EHashFunction::SHA256)&#xA;}.status"/>
       <details key="AnnotationMustHaveContent" value="Tuple {&#xA;&#x9;message : String = 'An annotation must specify at least a Curve or a HashFunction.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Curve.oclIsUndefined() or not self.HashFunction.oclIsUndefined()&#xA;}.status"/>
     </eAnnotations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="Circuit" lowerBound="1"
-        eType="#//Circuit" eOpposite="#//Circuit/Annotation"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="circuit" lowerBound="1"
+        eType="#//Circuit" eOpposite="#//Circuit/annotations"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Curve" eType="#//ECurve"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="HashFunction" eType="#//EHashFunction"/>
   </eClassifiers>
@@ -193,10 +193,10 @@
       <details key="constraints" value="SubCircuitCannotContainSubCircuits NoMutualRecursion SubCircuitCannotCallItself NoIndirectRecursion"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
-      <details key="SubCircuitCannotContainSubCircuits" value="Tuple {&#xA;&#x9;message : String = 'Sub-circuits cannot define nested sub-circuits.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;self.SubCircuit->isEmpty()&#xA;}.status"/>
-      <details key="NoMutualRecursion" value="Tuple {&#xA;&#x9;message : String = 'Circular sub-circuit references are forbidden.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.SubCircuit->forAll(s | s.SubCircuit->forAll(ss | ss &lt;> self))&#xA;}.status"/>
-      <details key="SubCircuitCannotCallItself" value="Tuple {&#xA;&#x9;message : String = 'A sub-circuit cannot call itself recursively.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.ConstraintBlock.SubCircuitCall->forAll(call | &#xA;&#x9;&#x9;        call.TargetName &lt;> self.Name)&#xA;}.status"/>
-      <details key="NoIndirectRecursion" value="Tuple {&#xA;&#x9;message : String = 'Indirect recursive sub-circuit calls are forbidden.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.ConstraintBlock.SubCircuitCall->forAll(call |&#xA;&#x9;&#x9;        let target = Circuit.allInstances()&#xA;&#x9;&#x9;            ->select(c | not c.oclIsKindOf(SubCircuit))&#xA;&#x9;&#x9;            ->collect(root | root.SubCircuit)&#xA;&#x9;&#x9;            ->flatten()&#xA;&#x9;&#x9;            ->any(s | s.Name = call.TargetName) in&#xA;&#x9;&#x9;        not target.oclIsUndefined() implies&#xA;&#x9;&#x9;        target.ConstraintBlock.SubCircuitCall->forAll(nestedCall |&#xA;&#x9;&#x9;            nestedCall.TargetName &lt;> self.Name))&#xA;}.status"/>
+      <details key="SubCircuitCannotContainSubCircuits" value="Tuple {&#xA;&#x9;message : String = 'Sub-circuits cannot define nested sub-circuits.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;self.subCircuits->isEmpty()&#xA;}.status"/>
+      <details key="NoMutualRecursion" value="Tuple {&#xA;&#x9;message : String = 'Circular sub-circuit references are forbidden.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.subCircuits->forAll(s | s.subCircuits->forAll(ss | ss &lt;> self))&#xA;}.status"/>
+      <details key="SubCircuitCannotCallItself" value="Tuple {&#xA;&#x9;message : String = 'A sub-circuit cannot call itself recursively.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.constraintBlock.subCircuitCalls->forAll(call | &#xA;&#x9;&#x9;        call.TargetName &lt;> self.Name)&#xA;}.status"/>
+      <details key="NoIndirectRecursion" value="Tuple {&#xA;&#x9;message : String = 'Indirect recursive sub-circuit calls are forbidden.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.constraintBlock.subCircuitCalls->forAll(call |&#xA;&#x9;&#x9;        let target = Circuit.allInstances()&#xA;&#x9;&#x9;            ->select(c | not c.oclIsKindOf(SubCircuit))&#xA;&#x9;&#x9;            ->collect(root | root.subCircuits)&#xA;&#x9;&#x9;            ->flatten()&#xA;&#x9;&#x9;            ->any(s | s.Name = call.TargetName) in&#xA;&#x9;&#x9;        not target.oclIsUndefined() implies&#xA;&#x9;&#x9;        target.constraintBlock.subCircuitCalls->forAll(nestedCall |&#xA;&#x9;&#x9;            nestedCall.TargetName &lt;> self.Name))&#xA;}.status"/>
     </eAnnotations>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="ECurve">
@@ -214,10 +214,10 @@
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
       <details key="TargetNameMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'SubCircuitCall must specify a target name.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.TargetName.oclIsUndefined() and self.TargetName.size() > 0&#xA;}.status"/>
-      <details key="TargetMustExist" value="Tuple {&#xA;&#x9;message : String = 'Called sub-circuit does not exist in this circuit.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    not self.TargetName.oclIsUndefined() implies&#xA;&#x9;&#x9;    Circuit.allInstances()->select(c | not c.oclIsKindOf(SubCircuit))&#xA;&#x9;&#x9;        ->exists(root | root.SubCircuit->exists(s | s.Name = self.TargetName))&#xA;}.status"/>
+      <details key="TargetMustExist" value="Tuple {&#xA;&#x9;message : String = 'Called sub-circuit does not exist in this circuit.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    not self.TargetName.oclIsUndefined() implies&#xA;&#x9;&#x9;    Circuit.allInstances()->select(c | not c.oclIsKindOf(SubCircuit))&#xA;&#x9;&#x9;        ->exists(root | root.subCircuits->exists(s | s.Name = self.TargetName))&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="TargetName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="ConstraintBlock" lowerBound="1"
-        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/SubCircuitCall"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="constraintBlock" lowerBound="1"
+        eType="#//ConstraintBlock" eOpposite="#//ConstraintBlock/subCircuitCalls"/>
   </eClassifiers>
 </ecore:EPackage>

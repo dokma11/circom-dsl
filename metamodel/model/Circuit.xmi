@@ -31,8 +31,11 @@
         TrueBranch="Drugi Signal"
         FalseBranch="Treci signal"/>
     <LetBinding
-        Name="Nesto"
+        Name="Neko ime"
         Value="24"/>
+    <LetBinding
+        Name="Neko novo ime"
+        Value="42"/>
     <UnsafeBlock
         Reason="Neki razlog"/>
     <SubCircuitCall
