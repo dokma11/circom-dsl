@@ -4,6 +4,10 @@
 package org.xtext.example.mydsl.ui;
 
 import org.eclipse.ui.plugin.AbstractUIPlugin;
+import org.eclipse.xtext.ide.editor.syntaxcoloring.ISemanticHighlightingCalculator;
+import org.eclipse.xtext.ui.editor.syntaxcoloring.IHighlightingConfiguration;
+import org.xtext.example.mydsl.ui.highlighting.MyDslHighlightingConfiguration;
+import org.xtext.example.mydsl.ui.highlighting.MyDslSemanticHighlightingCalculator;
 
 /**
  * Use this class to register components to be used within the Eclipse IDE.
@@ -13,4 +17,12 @@ public class MyDslUiModule extends AbstractMyDslUiModule {
 	public MyDslUiModule(AbstractUIPlugin plugin) {
 		super(plugin);
 	}
+	
+	public Class<? extends IHighlightingConfiguration> bindIHighlightingConfiguration() {
+        return MyDslHighlightingConfiguration.class;
+    }
+
+    public Class<? extends ISemanticHighlightingCalculator> bindISemanticHighlightingCalculator() {
+        return MyDslSemanticHighlightingCalculator.class;
+    }
 }
