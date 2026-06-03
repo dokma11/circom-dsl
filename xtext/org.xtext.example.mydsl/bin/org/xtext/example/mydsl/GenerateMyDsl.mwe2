@@ -13,6 +13,7 @@ Workflow {
 	    scanClassPath = true
 	    platformUri = "${rootPath}"
 	    registerGenModelFile = "platform:/resource/metamodel/model/My.genmodel"
+	    registerGeneratedEPackage = "mymetamodel.MymetamodelPackage"
 	}
 	
 	component = XtextGenerator {

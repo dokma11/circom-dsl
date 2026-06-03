@@ -3,27 +3,24 @@ grammar org.xtext.example.mydsl.MyDsl with org.eclipse.xtext.common.Terminals
 import "platform:/resource/metamodel/model/My.ecore"
 import "http://www.eclipse.org/emf/2002/Ecore" as ecore
 
-Model:
-    (circuits+=Circuit)*;
-
 Circuit returns Circuit:
-    (annotations+=Annotation)*
-    'circuit' name=ID '{'
+    (annotations+=CircuitAnnotation)*
+    'circuit' Name=ID '{'
         (signals+=Signal)*
-        block=ConstraintBlock
-        (subcircuits+=SubCircuit)*
+        constraintBlock=ConstraintBlock
+        (subCircuits+=SubCircuit)*
     '}';
 
 SubCircuit returns SubCircuit:
-    (annotations+=Annotation)*
-    'subcircuit' name=ID '{'
+    (annotations+=CircuitAnnotation)*
+    'subcircuit' Name=ID '{'
         (signals+=Signal)*
-        block=ConstraintBlock
+        constraintBlock=ConstraintBlock
     '}';
 
 Signal returns Signal:
-    visibility=EVisibility direction=EDirection name=ID ':' type=ESignalType
-    ('{' 'bitWidth' ':' bitWidth=INT '}')?
+    Visibility=EVisibility Direction=EDirection Name=ID ':' Type=ESignalType
+    ('{' 'bitWidth' ':' BitWidth=INT '}')?
     ';';
 
 ConstraintBlock returns ConstraintBlock:
@@ -39,29 +36,29 @@ ConstraintBlock returns ConstraintBlock:
     '}';
 
 Comparison returns Comparison:
-    lhs=ID operation=EComparisonOperation rhs=RhsValue ';';
+    Lhs=ID Operation=EComparisonOperation Rhs=RhsValue ';';
 
 RhsValue returns ecore::EString:
     ID | INT;
 
 LetBinding returns LetBinding:
-    'let' name=ID '=' value=ID ';';
+    'let' Name=ID '=' Value=ID ';';
 
 MuxExpression returns MuxExpression:
-    'mux' '(' condition=ID ',' trueBranch=ID ',' falseBranch=ID ')' ';';
+    'mux' '(' Condition=ID ',' TrueBranch=ID ',' FalseBranch=ID ')' ';';
 
 SubCircuitCall returns SubCircuitCall:
-    targetName=ID '(' ')' ';';
+    TargetName=ID '(' ')' ';';
 
 UnsafeBlock returns UnsafeBlock:
     'unsafe' '{'
-        '@reason' ':' reason=STRING
+        '@reason' ':' Reason=STRING
     '}';
 
-Annotation returns Annotation:
+CircuitAnnotation returns Annotation:
     {Annotation}
-    (('@curve' '(' curve=ECurve ')')
-    |('@hash' '(' hashFunction=EHashFunction ')'));
+    (('@curve' '(' Curve=ECurve ')')
+    |('@hash' '(' HashFunction=EHashFunction ')'));
 
 enum EVisibility returns EVisibility:
     Private = 'private' | Public = 'public';

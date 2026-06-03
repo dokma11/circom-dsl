@@ -27,7 +27,7 @@ public class MyDslParser extends AbstractAntlrParser {
 
 	@Override 
 	protected String getDefaultRuleName() {
-		return "Annotation";
+		return "Circuit";
 	}
 
 	public MyDslGrammarAccess getGrammarAccess() {

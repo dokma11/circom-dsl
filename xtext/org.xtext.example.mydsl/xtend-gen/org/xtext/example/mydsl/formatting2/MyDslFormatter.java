@@ -3,14 +3,13 @@
  */
 package org.xtext.example.mydsl.formatting2;
 
-import com.google.inject.Inject;
 import org.eclipse.xtext.formatting2.AbstractFormatter2;
-import org.eclipse.xtext.xbase.lib.Extension;
-import org.xtext.example.mydsl.services.MyDslGrammarAccess;
+import org.eclipse.xtext.formatting2.IFormattableDocument;
 
 @SuppressWarnings("all")
 public class MyDslFormatter extends AbstractFormatter2 {
-  @Inject
-  @Extension
-  private MyDslGrammarAccess _myDslGrammarAccess;
+  @Override
+  public void format(final Object obj, final IFormattableDocument document) {
+    throw new UnsupportedOperationException("TODO: auto-generated method stub");
+  }
 }

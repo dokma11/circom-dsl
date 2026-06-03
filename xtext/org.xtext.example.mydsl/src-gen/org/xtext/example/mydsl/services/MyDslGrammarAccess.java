@@ -25,76 +25,821 @@ import org.eclipse.xtext.service.GrammarProvider;
 @Singleton
 public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarElementFinder {
 	
-	public class AnnotationElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.Annotation");
+	public class CircuitElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.Circuit");
 		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Action cAnnotationAction_0 = (Action)cGroup.eContents().get(0);
-		private final Keyword cAnnotationKeyword_1 = (Keyword)cGroup.eContents().get(1);
-		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
-		private final Keyword cCurveKeyword_3_0 = (Keyword)cGroup_3.eContents().get(0);
-		private final Assignment cCurveAssignment_3_1 = (Assignment)cGroup_3.eContents().get(1);
-		private final RuleCall cCurveECurveEnumRuleCall_3_1_0 = (RuleCall)cCurveAssignment_3_1.eContents().get(0);
-		private final Group cGroup_4 = (Group)cGroup.eContents().get(4);
-		private final Keyword cHashFunctionKeyword_4_0 = (Keyword)cGroup_4.eContents().get(0);
-		private final Assignment cHashFunctionAssignment_4_1 = (Assignment)cGroup_4.eContents().get(1);
-		private final RuleCall cHashFunctionEHashFunctionEnumRuleCall_4_1_0 = (RuleCall)cHashFunctionAssignment_4_1.eContents().get(0);
-		private final Keyword cRightCurlyBracketKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Assignment cAnnotationsAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cAnnotationsCircuitAnnotationParserRuleCall_0_0 = (RuleCall)cAnnotationsAssignment_0.eContents().get(0);
+		private final Keyword cCircuitKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cNameIDTerminalRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cSignalsAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cSignalsSignalParserRuleCall_4_0 = (RuleCall)cSignalsAssignment_4.eContents().get(0);
+		private final Assignment cConstraintBlockAssignment_5 = (Assignment)cGroup.eContents().get(5);
+		private final RuleCall cConstraintBlockConstraintBlockParserRuleCall_5_0 = (RuleCall)cConstraintBlockAssignment_5.eContents().get(0);
+		private final Assignment cSubCircuitsAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cSubCircuitsSubCircuitParserRuleCall_6_0 = (RuleCall)cSubCircuitsAssignment_6.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_7 = (Keyword)cGroup.eContents().get(7);
 		
-		//Annotation returns Annotation:
-		//    {Annotation}
-		//    'Annotation'
-		//    '{'
-		//        ('Curve' Curve=ECurve)?
-		//        ('HashFunction' HashFunction=EHashFunction)?
+		//Circuit returns Circuit:
+		//    (annotations+=CircuitAnnotation)*
+		//    'circuit' Name=ID '{'
+		//        (signals+=Signal)*
+		//        constraintBlock=ConstraintBlock
+		//        (subCircuits+=SubCircuit)*
 		//    '}';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{Annotation}
-		//'Annotation'
-		//'{'
-		//    ('Curve' Curve=ECurve)?
-		//    ('HashFunction' HashFunction=EHashFunction)?
+		//(annotations+=CircuitAnnotation)*
+		//'circuit' Name=ID '{'
+		//    (signals+=Signal)*
+		//    constraintBlock=ConstraintBlock
+		//    (subCircuits+=SubCircuit)*
 		//'}'
+		public Group getGroup() { return cGroup; }
+		
+		//(annotations+=CircuitAnnotation)*
+		public Assignment getAnnotationsAssignment_0() { return cAnnotationsAssignment_0; }
+		
+		//CircuitAnnotation
+		public RuleCall getAnnotationsCircuitAnnotationParserRuleCall_0_0() { return cAnnotationsCircuitAnnotationParserRuleCall_0_0; }
+		
+		//'circuit'
+		public Keyword getCircuitKeyword_1() { return cCircuitKeyword_1; }
+		
+		//Name=ID
+		public Assignment getNameAssignment_2() { return cNameAssignment_2; }
+		
+		//ID
+		public RuleCall getNameIDTerminalRuleCall_2_0() { return cNameIDTerminalRuleCall_2_0; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_3() { return cLeftCurlyBracketKeyword_3; }
+		
+		//(signals+=Signal)*
+		public Assignment getSignalsAssignment_4() { return cSignalsAssignment_4; }
+		
+		//Signal
+		public RuleCall getSignalsSignalParserRuleCall_4_0() { return cSignalsSignalParserRuleCall_4_0; }
+		
+		//constraintBlock=ConstraintBlock
+		public Assignment getConstraintBlockAssignment_5() { return cConstraintBlockAssignment_5; }
+		
+		//ConstraintBlock
+		public RuleCall getConstraintBlockConstraintBlockParserRuleCall_5_0() { return cConstraintBlockConstraintBlockParserRuleCall_5_0; }
+		
+		//(subCircuits+=SubCircuit)*
+		public Assignment getSubCircuitsAssignment_6() { return cSubCircuitsAssignment_6; }
+		
+		//SubCircuit
+		public RuleCall getSubCircuitsSubCircuitParserRuleCall_6_0() { return cSubCircuitsSubCircuitParserRuleCall_6_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_7() { return cRightCurlyBracketKeyword_7; }
+	}
+	public class SubCircuitElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.SubCircuit");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cAnnotationsAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cAnnotationsCircuitAnnotationParserRuleCall_0_0 = (RuleCall)cAnnotationsAssignment_0.eContents().get(0);
+		private final Keyword cSubcircuitKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cNameIDTerminalRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cSignalsAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cSignalsSignalParserRuleCall_4_0 = (RuleCall)cSignalsAssignment_4.eContents().get(0);
+		private final Assignment cConstraintBlockAssignment_5 = (Assignment)cGroup.eContents().get(5);
+		private final RuleCall cConstraintBlockConstraintBlockParserRuleCall_5_0 = (RuleCall)cConstraintBlockAssignment_5.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_6 = (Keyword)cGroup.eContents().get(6);
+		
+		//SubCircuit returns SubCircuit:
+		//    (annotations+=CircuitAnnotation)*
+		//    'subcircuit' Name=ID '{'
+		//        (signals+=Signal)*
+		//        constraintBlock=ConstraintBlock
+		//    '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//(annotations+=CircuitAnnotation)*
+		//'subcircuit' Name=ID '{'
+		//    (signals+=Signal)*
+		//    constraintBlock=ConstraintBlock
+		//'}'
+		public Group getGroup() { return cGroup; }
+		
+		//(annotations+=CircuitAnnotation)*
+		public Assignment getAnnotationsAssignment_0() { return cAnnotationsAssignment_0; }
+		
+		//CircuitAnnotation
+		public RuleCall getAnnotationsCircuitAnnotationParserRuleCall_0_0() { return cAnnotationsCircuitAnnotationParserRuleCall_0_0; }
+		
+		//'subcircuit'
+		public Keyword getSubcircuitKeyword_1() { return cSubcircuitKeyword_1; }
+		
+		//Name=ID
+		public Assignment getNameAssignment_2() { return cNameAssignment_2; }
+		
+		//ID
+		public RuleCall getNameIDTerminalRuleCall_2_0() { return cNameIDTerminalRuleCall_2_0; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_3() { return cLeftCurlyBracketKeyword_3; }
+		
+		//(signals+=Signal)*
+		public Assignment getSignalsAssignment_4() { return cSignalsAssignment_4; }
+		
+		//Signal
+		public RuleCall getSignalsSignalParserRuleCall_4_0() { return cSignalsSignalParserRuleCall_4_0; }
+		
+		//constraintBlock=ConstraintBlock
+		public Assignment getConstraintBlockAssignment_5() { return cConstraintBlockAssignment_5; }
+		
+		//ConstraintBlock
+		public RuleCall getConstraintBlockConstraintBlockParserRuleCall_5_0() { return cConstraintBlockConstraintBlockParserRuleCall_5_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_6() { return cRightCurlyBracketKeyword_6; }
+	}
+	public class SignalElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.Signal");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cVisibilityAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cVisibilityEVisibilityEnumRuleCall_0_0 = (RuleCall)cVisibilityAssignment_0.eContents().get(0);
+		private final Assignment cDirectionAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cDirectionEDirectionEnumRuleCall_1_0 = (RuleCall)cDirectionAssignment_1.eContents().get(0);
+		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cNameIDTerminalRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
+		private final Keyword cColonKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cTypeAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cTypeESignalTypeEnumRuleCall_4_0 = (RuleCall)cTypeAssignment_4.eContents().get(0);
+		private final Group cGroup_5 = (Group)cGroup.eContents().get(5);
+		private final Keyword cLeftCurlyBracketKeyword_5_0 = (Keyword)cGroup_5.eContents().get(0);
+		private final Keyword cBitWidthKeyword_5_1 = (Keyword)cGroup_5.eContents().get(1);
+		private final Keyword cColonKeyword_5_2 = (Keyword)cGroup_5.eContents().get(2);
+		private final Assignment cBitWidthAssignment_5_3 = (Assignment)cGroup_5.eContents().get(3);
+		private final RuleCall cBitWidthINTTerminalRuleCall_5_3_0 = (RuleCall)cBitWidthAssignment_5_3.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_5_4 = (Keyword)cGroup_5.eContents().get(4);
+		private final Keyword cSemicolonKeyword_6 = (Keyword)cGroup.eContents().get(6);
+		
+		//Signal returns Signal:
+		//    Visibility=EVisibility Direction=EDirection Name=ID ':' Type=ESignalType
+		//    ('{' 'bitWidth' ':' BitWidth=INT '}')?
+		//    ';';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//Visibility=EVisibility Direction=EDirection Name=ID ':' Type=ESignalType
+		//('{' 'bitWidth' ':' BitWidth=INT '}')?
+		//';'
+		public Group getGroup() { return cGroup; }
+		
+		//Visibility=EVisibility
+		public Assignment getVisibilityAssignment_0() { return cVisibilityAssignment_0; }
+		
+		//EVisibility
+		public RuleCall getVisibilityEVisibilityEnumRuleCall_0_0() { return cVisibilityEVisibilityEnumRuleCall_0_0; }
+		
+		//Direction=EDirection
+		public Assignment getDirectionAssignment_1() { return cDirectionAssignment_1; }
+		
+		//EDirection
+		public RuleCall getDirectionEDirectionEnumRuleCall_1_0() { return cDirectionEDirectionEnumRuleCall_1_0; }
+		
+		//Name=ID
+		public Assignment getNameAssignment_2() { return cNameAssignment_2; }
+		
+		//ID
+		public RuleCall getNameIDTerminalRuleCall_2_0() { return cNameIDTerminalRuleCall_2_0; }
+		
+		//':'
+		public Keyword getColonKeyword_3() { return cColonKeyword_3; }
+		
+		//Type=ESignalType
+		public Assignment getTypeAssignment_4() { return cTypeAssignment_4; }
+		
+		//ESignalType
+		public RuleCall getTypeESignalTypeEnumRuleCall_4_0() { return cTypeESignalTypeEnumRuleCall_4_0; }
+		
+		//('{' 'bitWidth' ':' BitWidth=INT '}')?
+		public Group getGroup_5() { return cGroup_5; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_5_0() { return cLeftCurlyBracketKeyword_5_0; }
+		
+		//'bitWidth'
+		public Keyword getBitWidthKeyword_5_1() { return cBitWidthKeyword_5_1; }
+		
+		//':'
+		public Keyword getColonKeyword_5_2() { return cColonKeyword_5_2; }
+		
+		//BitWidth=INT
+		public Assignment getBitWidthAssignment_5_3() { return cBitWidthAssignment_5_3; }
+		
+		//INT
+		public RuleCall getBitWidthINTTerminalRuleCall_5_3_0() { return cBitWidthINTTerminalRuleCall_5_3_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_5_4() { return cRightCurlyBracketKeyword_5_4; }
+		
+		//';'
+		public Keyword getSemicolonKeyword_6() { return cSemicolonKeyword_6; }
+	}
+	public class ConstraintBlockElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.ConstraintBlock");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cConstraintBlockAction_0 = (Action)cGroup.eContents().get(0);
+		private final Keyword cConstrainKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Alternatives cAlternatives_3 = (Alternatives)cGroup.eContents().get(3);
+		private final Assignment cComparisonsAssignment_3_0 = (Assignment)cAlternatives_3.eContents().get(0);
+		private final RuleCall cComparisonsComparisonParserRuleCall_3_0_0 = (RuleCall)cComparisonsAssignment_3_0.eContents().get(0);
+		private final Assignment cLetBindingsAssignment_3_1 = (Assignment)cAlternatives_3.eContents().get(1);
+		private final RuleCall cLetBindingsLetBindingParserRuleCall_3_1_0 = (RuleCall)cLetBindingsAssignment_3_1.eContents().get(0);
+		private final Assignment cMuxExpressionsAssignment_3_2 = (Assignment)cAlternatives_3.eContents().get(2);
+		private final RuleCall cMuxExpressionsMuxExpressionParserRuleCall_3_2_0 = (RuleCall)cMuxExpressionsAssignment_3_2.eContents().get(0);
+		private final Assignment cSubCircuitCallsAssignment_3_3 = (Assignment)cAlternatives_3.eContents().get(3);
+		private final RuleCall cSubCircuitCallsSubCircuitCallParserRuleCall_3_3_0 = (RuleCall)cSubCircuitCallsAssignment_3_3.eContents().get(0);
+		private final Assignment cUnsafeBlocksAssignment_3_4 = (Assignment)cAlternatives_3.eContents().get(4);
+		private final RuleCall cUnsafeBlocksUnsafeBlockParserRuleCall_3_4_0 = (RuleCall)cUnsafeBlocksAssignment_3_4.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		
+		//ConstraintBlock returns ConstraintBlock:
+		//    {ConstraintBlock}
+		//    'constrain' '{'
+		//        (
+		//            comparisons+=Comparison
+		//          | letBindings+=LetBinding
+		//          | muxExpressions+=MuxExpression
+		//          | subCircuitCalls+=SubCircuitCall
+		//          | unsafeBlocks+=UnsafeBlock
+		//        )*
+		//    '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{ConstraintBlock}
+		//'constrain' '{'
+		//    (
+		//        comparisons+=Comparison
+		//      | letBindings+=LetBinding
+		//      | muxExpressions+=MuxExpression
+		//      | subCircuitCalls+=SubCircuitCall
+		//      | unsafeBlocks+=UnsafeBlock
+		//    )*
+		//'}'
+		public Group getGroup() { return cGroup; }
+		
+		//{ConstraintBlock}
+		public Action getConstraintBlockAction_0() { return cConstraintBlockAction_0; }
+		
+		//'constrain'
+		public Keyword getConstrainKeyword_1() { return cConstrainKeyword_1; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
+		
+		//(
+		//    comparisons+=Comparison
+		//  | letBindings+=LetBinding
+		//  | muxExpressions+=MuxExpression
+		//  | subCircuitCalls+=SubCircuitCall
+		//  | unsafeBlocks+=UnsafeBlock
+		//)*
+		public Alternatives getAlternatives_3() { return cAlternatives_3; }
+		
+		//comparisons+=Comparison
+		public Assignment getComparisonsAssignment_3_0() { return cComparisonsAssignment_3_0; }
+		
+		//Comparison
+		public RuleCall getComparisonsComparisonParserRuleCall_3_0_0() { return cComparisonsComparisonParserRuleCall_3_0_0; }
+		
+		//letBindings+=LetBinding
+		public Assignment getLetBindingsAssignment_3_1() { return cLetBindingsAssignment_3_1; }
+		
+		//LetBinding
+		public RuleCall getLetBindingsLetBindingParserRuleCall_3_1_0() { return cLetBindingsLetBindingParserRuleCall_3_1_0; }
+		
+		//muxExpressions+=MuxExpression
+		public Assignment getMuxExpressionsAssignment_3_2() { return cMuxExpressionsAssignment_3_2; }
+		
+		//MuxExpression
+		public RuleCall getMuxExpressionsMuxExpressionParserRuleCall_3_2_0() { return cMuxExpressionsMuxExpressionParserRuleCall_3_2_0; }
+		
+		//subCircuitCalls+=SubCircuitCall
+		public Assignment getSubCircuitCallsAssignment_3_3() { return cSubCircuitCallsAssignment_3_3; }
+		
+		//SubCircuitCall
+		public RuleCall getSubCircuitCallsSubCircuitCallParserRuleCall_3_3_0() { return cSubCircuitCallsSubCircuitCallParserRuleCall_3_3_0; }
+		
+		//unsafeBlocks+=UnsafeBlock
+		public Assignment getUnsafeBlocksAssignment_3_4() { return cUnsafeBlocksAssignment_3_4; }
+		
+		//UnsafeBlock
+		public RuleCall getUnsafeBlocksUnsafeBlockParserRuleCall_3_4_0() { return cUnsafeBlocksUnsafeBlockParserRuleCall_3_4_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_4() { return cRightCurlyBracketKeyword_4; }
+	}
+	public class ComparisonElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.Comparison");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cLhsAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cLhsIDTerminalRuleCall_0_0 = (RuleCall)cLhsAssignment_0.eContents().get(0);
+		private final Assignment cOperationAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cOperationEComparisonOperationEnumRuleCall_1_0 = (RuleCall)cOperationAssignment_1.eContents().get(0);
+		private final Assignment cRhsAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cRhsRhsValueParserRuleCall_2_0 = (RuleCall)cRhsAssignment_2.eContents().get(0);
+		private final Keyword cSemicolonKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		
+		//Comparison returns Comparison:
+		//    Lhs=ID Operation=EComparisonOperation Rhs=RhsValue ';';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//Lhs=ID Operation=EComparisonOperation Rhs=RhsValue ';'
+		public Group getGroup() { return cGroup; }
+		
+		//Lhs=ID
+		public Assignment getLhsAssignment_0() { return cLhsAssignment_0; }
+		
+		//ID
+		public RuleCall getLhsIDTerminalRuleCall_0_0() { return cLhsIDTerminalRuleCall_0_0; }
+		
+		//Operation=EComparisonOperation
+		public Assignment getOperationAssignment_1() { return cOperationAssignment_1; }
+		
+		//EComparisonOperation
+		public RuleCall getOperationEComparisonOperationEnumRuleCall_1_0() { return cOperationEComparisonOperationEnumRuleCall_1_0; }
+		
+		//Rhs=RhsValue
+		public Assignment getRhsAssignment_2() { return cRhsAssignment_2; }
+		
+		//RhsValue
+		public RuleCall getRhsRhsValueParserRuleCall_2_0() { return cRhsRhsValueParserRuleCall_2_0; }
+		
+		//';'
+		public Keyword getSemicolonKeyword_3() { return cSemicolonKeyword_3; }
+	}
+	public class RhsValueElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.RhsValue");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cIDTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cINTTerminalRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		
+		//RhsValue returns ecore::EString:
+		//    ID | INT;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//ID | INT
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//ID
+		public RuleCall getIDTerminalRuleCall_0() { return cIDTerminalRuleCall_0; }
+		
+		//INT
+		public RuleCall getINTTerminalRuleCall_1() { return cINTTerminalRuleCall_1; }
+	}
+	public class LetBindingElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.LetBinding");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cLetKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cNameAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cNameIDTerminalRuleCall_1_0 = (RuleCall)cNameAssignment_1.eContents().get(0);
+		private final Keyword cEqualsSignKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Assignment cValueAssignment_3 = (Assignment)cGroup.eContents().get(3);
+		private final RuleCall cValueIDTerminalRuleCall_3_0 = (RuleCall)cValueAssignment_3.eContents().get(0);
+		private final Keyword cSemicolonKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		
+		//LetBinding returns LetBinding:
+		//    'let' Name=ID '=' Value=ID ';';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'let' Name=ID '=' Value=ID ';'
+		public Group getGroup() { return cGroup; }
+		
+		//'let'
+		public Keyword getLetKeyword_0() { return cLetKeyword_0; }
+		
+		//Name=ID
+		public Assignment getNameAssignment_1() { return cNameAssignment_1; }
+		
+		//ID
+		public RuleCall getNameIDTerminalRuleCall_1_0() { return cNameIDTerminalRuleCall_1_0; }
+		
+		//'='
+		public Keyword getEqualsSignKeyword_2() { return cEqualsSignKeyword_2; }
+		
+		//Value=ID
+		public Assignment getValueAssignment_3() { return cValueAssignment_3; }
+		
+		//ID
+		public RuleCall getValueIDTerminalRuleCall_3_0() { return cValueIDTerminalRuleCall_3_0; }
+		
+		//';'
+		public Keyword getSemicolonKeyword_4() { return cSemicolonKeyword_4; }
+	}
+	public class MuxExpressionElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.MuxExpression");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cMuxKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cConditionAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cConditionIDTerminalRuleCall_2_0 = (RuleCall)cConditionAssignment_2.eContents().get(0);
+		private final Keyword cCommaKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cTrueBranchAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cTrueBranchIDTerminalRuleCall_4_0 = (RuleCall)cTrueBranchAssignment_4.eContents().get(0);
+		private final Keyword cCommaKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Assignment cFalseBranchAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cFalseBranchIDTerminalRuleCall_6_0 = (RuleCall)cFalseBranchAssignment_6.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_7 = (Keyword)cGroup.eContents().get(7);
+		private final Keyword cSemicolonKeyword_8 = (Keyword)cGroup.eContents().get(8);
+		
+		//MuxExpression returns MuxExpression:
+		//    'mux' '(' Condition=ID ',' TrueBranch=ID ',' FalseBranch=ID ')' ';';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'mux' '(' Condition=ID ',' TrueBranch=ID ',' FalseBranch=ID ')' ';'
+		public Group getGroup() { return cGroup; }
+		
+		//'mux'
+		public Keyword getMuxKeyword_0() { return cMuxKeyword_0; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_1() { return cLeftParenthesisKeyword_1; }
+		
+		//Condition=ID
+		public Assignment getConditionAssignment_2() { return cConditionAssignment_2; }
+		
+		//ID
+		public RuleCall getConditionIDTerminalRuleCall_2_0() { return cConditionIDTerminalRuleCall_2_0; }
+		
+		//','
+		public Keyword getCommaKeyword_3() { return cCommaKeyword_3; }
+		
+		//TrueBranch=ID
+		public Assignment getTrueBranchAssignment_4() { return cTrueBranchAssignment_4; }
+		
+		//ID
+		public RuleCall getTrueBranchIDTerminalRuleCall_4_0() { return cTrueBranchIDTerminalRuleCall_4_0; }
+		
+		//','
+		public Keyword getCommaKeyword_5() { return cCommaKeyword_5; }
+		
+		//FalseBranch=ID
+		public Assignment getFalseBranchAssignment_6() { return cFalseBranchAssignment_6; }
+		
+		//ID
+		public RuleCall getFalseBranchIDTerminalRuleCall_6_0() { return cFalseBranchIDTerminalRuleCall_6_0; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_7() { return cRightParenthesisKeyword_7; }
+		
+		//';'
+		public Keyword getSemicolonKeyword_8() { return cSemicolonKeyword_8; }
+	}
+	public class SubCircuitCallElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.SubCircuitCall");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cTargetNameAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cTargetNameIDTerminalRuleCall_0_0 = (RuleCall)cTargetNameAssignment_0.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Keyword cRightParenthesisKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Keyword cSemicolonKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		
+		//SubCircuitCall returns SubCircuitCall:
+		//    TargetName=ID '(' ')' ';';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//TargetName=ID '(' ')' ';'
+		public Group getGroup() { return cGroup; }
+		
+		//TargetName=ID
+		public Assignment getTargetNameAssignment_0() { return cTargetNameAssignment_0; }
+		
+		//ID
+		public RuleCall getTargetNameIDTerminalRuleCall_0_0() { return cTargetNameIDTerminalRuleCall_0_0; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_1() { return cLeftParenthesisKeyword_1; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_2() { return cRightParenthesisKeyword_2; }
+		
+		//';'
+		public Keyword getSemicolonKeyword_3() { return cSemicolonKeyword_3; }
+	}
+	public class UnsafeBlockElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.UnsafeBlock");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cUnsafeKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Keyword cReasonKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Keyword cColonKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cReasonAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cReasonSTRINGTerminalRuleCall_4_0 = (RuleCall)cReasonAssignment_4.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		
+		//UnsafeBlock returns UnsafeBlock:
+		//    'unsafe' '{'
+		//        '@reason' ':' Reason=STRING
+		//    '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'unsafe' '{'
+		//    '@reason' ':' Reason=STRING
+		//'}'
+		public Group getGroup() { return cGroup; }
+		
+		//'unsafe'
+		public Keyword getUnsafeKeyword_0() { return cUnsafeKeyword_0; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_1() { return cLeftCurlyBracketKeyword_1; }
+		
+		//'@reason'
+		public Keyword getReasonKeyword_2() { return cReasonKeyword_2; }
+		
+		//':'
+		public Keyword getColonKeyword_3() { return cColonKeyword_3; }
+		
+		//Reason=STRING
+		public Assignment getReasonAssignment_4() { return cReasonAssignment_4; }
+		
+		//STRING
+		public RuleCall getReasonSTRINGTerminalRuleCall_4_0() { return cReasonSTRINGTerminalRuleCall_4_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_5() { return cRightCurlyBracketKeyword_5; }
+	}
+	public class CircuitAnnotationElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.CircuitAnnotation");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cAnnotationAction_0 = (Action)cGroup.eContents().get(0);
+		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
+		private final Group cGroup_1_0 = (Group)cAlternatives_1.eContents().get(0);
+		private final Keyword cCurveKeyword_1_0_0 = (Keyword)cGroup_1_0.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_1_0_1 = (Keyword)cGroup_1_0.eContents().get(1);
+		private final Assignment cCurveAssignment_1_0_2 = (Assignment)cGroup_1_0.eContents().get(2);
+		private final RuleCall cCurveECurveEnumRuleCall_1_0_2_0 = (RuleCall)cCurveAssignment_1_0_2.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_1_0_3 = (Keyword)cGroup_1_0.eContents().get(3);
+		private final Group cGroup_1_1 = (Group)cAlternatives_1.eContents().get(1);
+		private final Keyword cHashKeyword_1_1_0 = (Keyword)cGroup_1_1.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_1_1_1 = (Keyword)cGroup_1_1.eContents().get(1);
+		private final Assignment cHashFunctionAssignment_1_1_2 = (Assignment)cGroup_1_1.eContents().get(2);
+		private final RuleCall cHashFunctionEHashFunctionEnumRuleCall_1_1_2_0 = (RuleCall)cHashFunctionAssignment_1_1_2.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_1_1_3 = (Keyword)cGroup_1_1.eContents().get(3);
+		
+		//CircuitAnnotation returns Annotation:
+		//    {Annotation}
+		//    (('@curve' '(' Curve=ECurve ')')
+		//    |('@hash' '(' HashFunction=EHashFunction ')'));
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{Annotation}
+		//(('@curve' '(' Curve=ECurve ')')
+		//|('@hash' '(' HashFunction=EHashFunction ')'))
 		public Group getGroup() { return cGroup; }
 		
 		//{Annotation}
 		public Action getAnnotationAction_0() { return cAnnotationAction_0; }
 		
-		//'Annotation'
-		public Keyword getAnnotationKeyword_1() { return cAnnotationKeyword_1; }
+		//(('@curve' '(' Curve=ECurve ')')
+		//|('@hash' '(' HashFunction=EHashFunction ')'))
+		public Alternatives getAlternatives_1() { return cAlternatives_1; }
 		
-		//'{'
-		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
+		//('@curve' '(' Curve=ECurve ')')
+		public Group getGroup_1_0() { return cGroup_1_0; }
 		
-		//('Curve' Curve=ECurve)?
-		public Group getGroup_3() { return cGroup_3; }
+		//'@curve'
+		public Keyword getCurveKeyword_1_0_0() { return cCurveKeyword_1_0_0; }
 		
-		//'Curve'
-		public Keyword getCurveKeyword_3_0() { return cCurveKeyword_3_0; }
+		//'('
+		public Keyword getLeftParenthesisKeyword_1_0_1() { return cLeftParenthesisKeyword_1_0_1; }
 		
 		//Curve=ECurve
-		public Assignment getCurveAssignment_3_1() { return cCurveAssignment_3_1; }
+		public Assignment getCurveAssignment_1_0_2() { return cCurveAssignment_1_0_2; }
 		
 		//ECurve
-		public RuleCall getCurveECurveEnumRuleCall_3_1_0() { return cCurveECurveEnumRuleCall_3_1_0; }
+		public RuleCall getCurveECurveEnumRuleCall_1_0_2_0() { return cCurveECurveEnumRuleCall_1_0_2_0; }
 		
-		//('HashFunction' HashFunction=EHashFunction)?
-		public Group getGroup_4() { return cGroup_4; }
+		//')'
+		public Keyword getRightParenthesisKeyword_1_0_3() { return cRightParenthesisKeyword_1_0_3; }
 		
-		//'HashFunction'
-		public Keyword getHashFunctionKeyword_4_0() { return cHashFunctionKeyword_4_0; }
+		//('@hash' '(' HashFunction=EHashFunction ')')
+		public Group getGroup_1_1() { return cGroup_1_1; }
+		
+		//'@hash'
+		public Keyword getHashKeyword_1_1_0() { return cHashKeyword_1_1_0; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_1_1_1() { return cLeftParenthesisKeyword_1_1_1; }
 		
 		//HashFunction=EHashFunction
-		public Assignment getHashFunctionAssignment_4_1() { return cHashFunctionAssignment_4_1; }
+		public Assignment getHashFunctionAssignment_1_1_2() { return cHashFunctionAssignment_1_1_2; }
 		
 		//EHashFunction
-		public RuleCall getHashFunctionEHashFunctionEnumRuleCall_4_1_0() { return cHashFunctionEHashFunctionEnumRuleCall_4_1_0; }
+		public RuleCall getHashFunctionEHashFunctionEnumRuleCall_1_1_2_0() { return cHashFunctionEHashFunctionEnumRuleCall_1_1_2_0; }
 		
-		//'}'
-		public Keyword getRightCurlyBracketKeyword_5() { return cRightCurlyBracketKeyword_5; }
+		//')'
+		public Keyword getRightParenthesisKeyword_1_1_3() { return cRightParenthesisKeyword_1_1_3; }
 	}
 	
+	public class EVisibilityElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
+		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.EVisibility");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final EnumLiteralDeclaration cPrivateEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
+		private final Keyword cPrivatePrivateKeyword_0_0 = (Keyword)cPrivateEnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration cPublicEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword cPublicPublicKeyword_1_0 = (Keyword)cPublicEnumLiteralDeclaration_1.eContents().get(0);
+		
+		//enum EVisibility returns EVisibility:
+		//    Private = 'private' | Public = 'public';
+		public EnumRule getRule() { return rule; }
+		
+		//Private = 'private' | Public = 'public'
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//Private = 'private'
+		public EnumLiteralDeclaration getPrivateEnumLiteralDeclaration_0() { return cPrivateEnumLiteralDeclaration_0; }
+		
+		//'private'
+		public Keyword getPrivatePrivateKeyword_0_0() { return cPrivatePrivateKeyword_0_0; }
+		
+		//Public = 'public'
+		public EnumLiteralDeclaration getPublicEnumLiteralDeclaration_1() { return cPublicEnumLiteralDeclaration_1; }
+		
+		//'public'
+		public Keyword getPublicPublicKeyword_1_0() { return cPublicPublicKeyword_1_0; }
+	}
+	public class EDirectionElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
+		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.EDirection");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final EnumLiteralDeclaration cInputEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
+		private final Keyword cInputInputKeyword_0_0 = (Keyword)cInputEnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration cOutputEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword cOutputOutputKeyword_1_0 = (Keyword)cOutputEnumLiteralDeclaration_1.eContents().get(0);
+		private final EnumLiteralDeclaration cIntermediateEnumLiteralDeclaration_2 = (EnumLiteralDeclaration)cAlternatives.eContents().get(2);
+		private final Keyword cIntermediateInterKeyword_2_0 = (Keyword)cIntermediateEnumLiteralDeclaration_2.eContents().get(0);
+		
+		//enum EDirection returns EDirection:
+		//    Input = 'input' | Output = 'output' | Intermediate = 'inter';
+		public EnumRule getRule() { return rule; }
+		
+		//Input = 'input' | Output = 'output' | Intermediate = 'inter'
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//Input = 'input'
+		public EnumLiteralDeclaration getInputEnumLiteralDeclaration_0() { return cInputEnumLiteralDeclaration_0; }
+		
+		//'input'
+		public Keyword getInputInputKeyword_0_0() { return cInputInputKeyword_0_0; }
+		
+		//Output = 'output'
+		public EnumLiteralDeclaration getOutputEnumLiteralDeclaration_1() { return cOutputEnumLiteralDeclaration_1; }
+		
+		//'output'
+		public Keyword getOutputOutputKeyword_1_0() { return cOutputOutputKeyword_1_0; }
+		
+		//Intermediate = 'inter'
+		public EnumLiteralDeclaration getIntermediateEnumLiteralDeclaration_2() { return cIntermediateEnumLiteralDeclaration_2; }
+		
+		//'inter'
+		public Keyword getIntermediateInterKeyword_2_0() { return cIntermediateInterKeyword_2_0; }
+	}
+	public class ESignalTypeElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
+		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.ESignalType");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final EnumLiteralDeclaration cU8EnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
+		private final Keyword cU8U8Keyword_0_0 = (Keyword)cU8EnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration cU16EnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword cU16U16Keyword_1_0 = (Keyword)cU16EnumLiteralDeclaration_1.eContents().get(0);
+		private final EnumLiteralDeclaration cU32EnumLiteralDeclaration_2 = (EnumLiteralDeclaration)cAlternatives.eContents().get(2);
+		private final Keyword cU32U32Keyword_2_0 = (Keyword)cU32EnumLiteralDeclaration_2.eContents().get(0);
+		private final EnumLiteralDeclaration cU64EnumLiteralDeclaration_3 = (EnumLiteralDeclaration)cAlternatives.eContents().get(3);
+		private final Keyword cU64U64Keyword_3_0 = (Keyword)cU64EnumLiteralDeclaration_3.eContents().get(0);
+		private final EnumLiteralDeclaration cU128EnumLiteralDeclaration_4 = (EnumLiteralDeclaration)cAlternatives.eContents().get(4);
+		private final Keyword cU128U128Keyword_4_0 = (Keyword)cU128EnumLiteralDeclaration_4.eContents().get(0);
+		private final EnumLiteralDeclaration cBooleanEnumLiteralDeclaration_5 = (EnumLiteralDeclaration)cAlternatives.eContents().get(5);
+		private final Keyword cBooleanBoolKeyword_5_0 = (Keyword)cBooleanEnumLiteralDeclaration_5.eContents().get(0);
+		private final EnumLiteralDeclaration cFieldEnumLiteralDeclaration_6 = (EnumLiteralDeclaration)cAlternatives.eContents().get(6);
+		private final Keyword cFieldFieldKeyword_6_0 = (Keyword)cFieldEnumLiteralDeclaration_6.eContents().get(0);
+		private final EnumLiteralDeclaration cBitsEnumLiteralDeclaration_7 = (EnumLiteralDeclaration)cAlternatives.eContents().get(7);
+		private final Keyword cBitsBitsKeyword_7_0 = (Keyword)cBitsEnumLiteralDeclaration_7.eContents().get(0);
+		private final EnumLiteralDeclaration cArrayEnumLiteralDeclaration_8 = (EnumLiteralDeclaration)cAlternatives.eContents().get(8);
+		private final Keyword cArrayArrayKeyword_8_0 = (Keyword)cArrayEnumLiteralDeclaration_8.eContents().get(0);
+		
+		//enum ESignalType returns ESignalType:
+		//    u8 = 'u8' | u16 = 'u16' | u32 = 'u32' | u64 = 'u64' | u128 = 'u128' |
+		//    Boolean = 'bool' | Field = 'Field' | Bits = 'Bits' | Array = 'Array';
+		public EnumRule getRule() { return rule; }
+		
+		//u8 = 'u8' | u16 = 'u16' | u32 = 'u32' | u64 = 'u64' | u128 = 'u128' |
+		//Boolean = 'bool' | Field = 'Field' | Bits = 'Bits' | Array = 'Array'
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//u8 = 'u8'
+		public EnumLiteralDeclaration getU8EnumLiteralDeclaration_0() { return cU8EnumLiteralDeclaration_0; }
+		
+		//'u8'
+		public Keyword getU8U8Keyword_0_0() { return cU8U8Keyword_0_0; }
+		
+		//u16 = 'u16'
+		public EnumLiteralDeclaration getU16EnumLiteralDeclaration_1() { return cU16EnumLiteralDeclaration_1; }
+		
+		//'u16'
+		public Keyword getU16U16Keyword_1_0() { return cU16U16Keyword_1_0; }
+		
+		//u32 = 'u32'
+		public EnumLiteralDeclaration getU32EnumLiteralDeclaration_2() { return cU32EnumLiteralDeclaration_2; }
+		
+		//'u32'
+		public Keyword getU32U32Keyword_2_0() { return cU32U32Keyword_2_0; }
+		
+		//u64 = 'u64'
+		public EnumLiteralDeclaration getU64EnumLiteralDeclaration_3() { return cU64EnumLiteralDeclaration_3; }
+		
+		//'u64'
+		public Keyword getU64U64Keyword_3_0() { return cU64U64Keyword_3_0; }
+		
+		//u128 = 'u128'
+		public EnumLiteralDeclaration getU128EnumLiteralDeclaration_4() { return cU128EnumLiteralDeclaration_4; }
+		
+		//'u128'
+		public Keyword getU128U128Keyword_4_0() { return cU128U128Keyword_4_0; }
+		
+		//Boolean = 'bool'
+		public EnumLiteralDeclaration getBooleanEnumLiteralDeclaration_5() { return cBooleanEnumLiteralDeclaration_5; }
+		
+		//'bool'
+		public Keyword getBooleanBoolKeyword_5_0() { return cBooleanBoolKeyword_5_0; }
+		
+		//Field = 'Field'
+		public EnumLiteralDeclaration getFieldEnumLiteralDeclaration_6() { return cFieldEnumLiteralDeclaration_6; }
+		
+		//'Field'
+		public Keyword getFieldFieldKeyword_6_0() { return cFieldFieldKeyword_6_0; }
+		
+		//Bits = 'Bits'
+		public EnumLiteralDeclaration getBitsEnumLiteralDeclaration_7() { return cBitsEnumLiteralDeclaration_7; }
+		
+		//'Bits'
+		public Keyword getBitsBitsKeyword_7_0() { return cBitsBitsKeyword_7_0; }
+		
+		//Array = 'Array'
+		public EnumLiteralDeclaration getArrayEnumLiteralDeclaration_8() { return cArrayEnumLiteralDeclaration_8; }
+		
+		//'Array'
+		public Keyword getArrayArrayKeyword_8_0() { return cArrayArrayKeyword_8_0; }
+	}
+	public class EComparisonOperationElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
+		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.EComparisonOperation");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final EnumLiteralDeclaration cEqEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
+		private final Keyword cEqEqualsSignEqualsSignKeyword_0_0 = (Keyword)cEqEnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration cGtEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword cGtGreaterThanSignKeyword_1_0 = (Keyword)cGtEnumLiteralDeclaration_1.eContents().get(0);
+		private final EnumLiteralDeclaration cGteEnumLiteralDeclaration_2 = (EnumLiteralDeclaration)cAlternatives.eContents().get(2);
+		private final Keyword cGteGreaterThanSignEqualsSignKeyword_2_0 = (Keyword)cGteEnumLiteralDeclaration_2.eContents().get(0);
+		private final EnumLiteralDeclaration cLtEnumLiteralDeclaration_3 = (EnumLiteralDeclaration)cAlternatives.eContents().get(3);
+		private final Keyword cLtLessThanSignKeyword_3_0 = (Keyword)cLtEnumLiteralDeclaration_3.eContents().get(0);
+		private final EnumLiteralDeclaration cLteEnumLiteralDeclaration_4 = (EnumLiteralDeclaration)cAlternatives.eContents().get(4);
+		private final Keyword cLteLessThanSignEqualsSignKeyword_4_0 = (Keyword)cLteEnumLiteralDeclaration_4.eContents().get(0);
+		
+		//enum EComparisonOperation returns EComparisonOperation:
+		//    eq = '==' | gt = '>' | gte = '>=' | lt = '<' | lte = '<=';
+		public EnumRule getRule() { return rule; }
+		
+		//eq = '==' | gt = '>' | gte = '>=' | lt = '<' | lte = '<='
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//eq = '=='
+		public EnumLiteralDeclaration getEqEnumLiteralDeclaration_0() { return cEqEnumLiteralDeclaration_0; }
+		
+		//'=='
+		public Keyword getEqEqualsSignEqualsSignKeyword_0_0() { return cEqEqualsSignEqualsSignKeyword_0_0; }
+		
+		//gt = '>'
+		public EnumLiteralDeclaration getGtEnumLiteralDeclaration_1() { return cGtEnumLiteralDeclaration_1; }
+		
+		//'>'
+		public Keyword getGtGreaterThanSignKeyword_1_0() { return cGtGreaterThanSignKeyword_1_0; }
+		
+		//gte = '>='
+		public EnumLiteralDeclaration getGteEnumLiteralDeclaration_2() { return cGteEnumLiteralDeclaration_2; }
+		
+		//'>='
+		public Keyword getGteGreaterThanSignEqualsSignKeyword_2_0() { return cGteGreaterThanSignEqualsSignKeyword_2_0; }
+		
+		//lt = '<'
+		public EnumLiteralDeclaration getLtEnumLiteralDeclaration_3() { return cLtEnumLiteralDeclaration_3; }
+		
+		//'<'
+		public Keyword getLtLessThanSignKeyword_3_0() { return cLtLessThanSignKeyword_3_0; }
+		
+		//lte = '<='
+		public EnumLiteralDeclaration getLteEnumLiteralDeclaration_4() { return cLteEnumLiteralDeclaration_4; }
+		
+		//'<='
+		public Keyword getLteLessThanSignEqualsSignKeyword_4_0() { return cLteLessThanSignEqualsSignKeyword_4_0; }
+	}
 	public class ECurveElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.ECurve");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
@@ -104,7 +849,7 @@ public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarEle
 		private final Keyword cBls12_381Bls12_381Keyword_1_0 = (Keyword)cBls12_381EnumLiteralDeclaration_1.eContents().get(0);
 		
 		//enum ECurve returns ECurve:
-		//                bn128 = 'bn128' | bls12_381 = 'bls12_381';
+		//    bn128 = 'bn128' | bls12_381 = 'bls12_381';
 		public EnumRule getRule() { return rule; }
 		
 		//bn128 = 'bn128' | bls12_381 = 'bls12_381'
@@ -133,7 +878,7 @@ public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarEle
 		private final Keyword cSHA256SHA256Keyword_2_0 = (Keyword)cSHA256EnumLiteralDeclaration_2.eContents().get(0);
 		
 		//enum EHashFunction returns EHashFunction:
-		//                Poseidon = 'Poseidon' | MiMC = 'MiMC' | SHA256 = 'SHA256';
+		//    Poseidon = 'Poseidon' | MiMC = 'MiMC' | SHA256 = 'SHA256';
 		public EnumRule getRule() { return rule; }
 		
 		//Poseidon = 'Poseidon' | MiMC = 'MiMC' | SHA256 = 'SHA256'
@@ -158,7 +903,21 @@ public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarEle
 		public Keyword getSHA256SHA256Keyword_2_0() { return cSHA256SHA256Keyword_2_0; }
 	}
 	
-	private final AnnotationElements pAnnotation;
+	private final CircuitElements pCircuit;
+	private final SubCircuitElements pSubCircuit;
+	private final SignalElements pSignal;
+	private final ConstraintBlockElements pConstraintBlock;
+	private final ComparisonElements pComparison;
+	private final RhsValueElements pRhsValue;
+	private final LetBindingElements pLetBinding;
+	private final MuxExpressionElements pMuxExpression;
+	private final SubCircuitCallElements pSubCircuitCall;
+	private final UnsafeBlockElements pUnsafeBlock;
+	private final CircuitAnnotationElements pCircuitAnnotation;
+	private final EVisibilityElements eEVisibility;
+	private final EDirectionElements eEDirection;
+	private final ESignalTypeElements eESignalType;
+	private final EComparisonOperationElements eEComparisonOperation;
 	private final ECurveElements eECurve;
 	private final EHashFunctionElements eEHashFunction;
 	
@@ -171,7 +930,21 @@ public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarEle
 			TerminalsGrammarAccess gaTerminals) {
 		this.grammar = internalFindGrammar(grammarProvider);
 		this.gaTerminals = gaTerminals;
-		this.pAnnotation = new AnnotationElements();
+		this.pCircuit = new CircuitElements();
+		this.pSubCircuit = new SubCircuitElements();
+		this.pSignal = new SignalElements();
+		this.pConstraintBlock = new ConstraintBlockElements();
+		this.pComparison = new ComparisonElements();
+		this.pRhsValue = new RhsValueElements();
+		this.pLetBinding = new LetBindingElements();
+		this.pMuxExpression = new MuxExpressionElements();
+		this.pSubCircuitCall = new SubCircuitCallElements();
+		this.pUnsafeBlock = new UnsafeBlockElements();
+		this.pCircuitAnnotation = new CircuitAnnotationElements();
+		this.eEVisibility = new EVisibilityElements();
+		this.eEDirection = new EDirectionElements();
+		this.eESignalType = new ESignalTypeElements();
+		this.eEComparisonOperation = new EComparisonOperationElements();
 		this.eECurve = new ECurveElements();
 		this.eEHashFunction = new EHashFunctionElements();
 	}
@@ -203,23 +976,183 @@ public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarEle
 	}
 
 	
-	//Annotation returns Annotation:
-	//    {Annotation}
-	//    'Annotation'
-	//    '{'
-	//        ('Curve' Curve=ECurve)?
-	//        ('HashFunction' HashFunction=EHashFunction)?
+	//Circuit returns Circuit:
+	//    (annotations+=CircuitAnnotation)*
+	//    'circuit' Name=ID '{'
+	//        (signals+=Signal)*
+	//        constraintBlock=ConstraintBlock
+	//        (subCircuits+=SubCircuit)*
 	//    '}';
-	public AnnotationElements getAnnotationAccess() {
-		return pAnnotation;
+	public CircuitElements getCircuitAccess() {
+		return pCircuit;
 	}
 	
-	public ParserRule getAnnotationRule() {
-		return getAnnotationAccess().getRule();
+	public ParserRule getCircuitRule() {
+		return getCircuitAccess().getRule();
+	}
+	
+	//SubCircuit returns SubCircuit:
+	//    (annotations+=CircuitAnnotation)*
+	//    'subcircuit' Name=ID '{'
+	//        (signals+=Signal)*
+	//        constraintBlock=ConstraintBlock
+	//    '}';
+	public SubCircuitElements getSubCircuitAccess() {
+		return pSubCircuit;
+	}
+	
+	public ParserRule getSubCircuitRule() {
+		return getSubCircuitAccess().getRule();
+	}
+	
+	//Signal returns Signal:
+	//    Visibility=EVisibility Direction=EDirection Name=ID ':' Type=ESignalType
+	//    ('{' 'bitWidth' ':' BitWidth=INT '}')?
+	//    ';';
+	public SignalElements getSignalAccess() {
+		return pSignal;
+	}
+	
+	public ParserRule getSignalRule() {
+		return getSignalAccess().getRule();
+	}
+	
+	//ConstraintBlock returns ConstraintBlock:
+	//    {ConstraintBlock}
+	//    'constrain' '{'
+	//        (
+	//            comparisons+=Comparison
+	//          | letBindings+=LetBinding
+	//          | muxExpressions+=MuxExpression
+	//          | subCircuitCalls+=SubCircuitCall
+	//          | unsafeBlocks+=UnsafeBlock
+	//        )*
+	//    '}';
+	public ConstraintBlockElements getConstraintBlockAccess() {
+		return pConstraintBlock;
+	}
+	
+	public ParserRule getConstraintBlockRule() {
+		return getConstraintBlockAccess().getRule();
+	}
+	
+	//Comparison returns Comparison:
+	//    Lhs=ID Operation=EComparisonOperation Rhs=RhsValue ';';
+	public ComparisonElements getComparisonAccess() {
+		return pComparison;
+	}
+	
+	public ParserRule getComparisonRule() {
+		return getComparisonAccess().getRule();
+	}
+	
+	//RhsValue returns ecore::EString:
+	//    ID | INT;
+	public RhsValueElements getRhsValueAccess() {
+		return pRhsValue;
+	}
+	
+	public ParserRule getRhsValueRule() {
+		return getRhsValueAccess().getRule();
+	}
+	
+	//LetBinding returns LetBinding:
+	//    'let' Name=ID '=' Value=ID ';';
+	public LetBindingElements getLetBindingAccess() {
+		return pLetBinding;
+	}
+	
+	public ParserRule getLetBindingRule() {
+		return getLetBindingAccess().getRule();
+	}
+	
+	//MuxExpression returns MuxExpression:
+	//    'mux' '(' Condition=ID ',' TrueBranch=ID ',' FalseBranch=ID ')' ';';
+	public MuxExpressionElements getMuxExpressionAccess() {
+		return pMuxExpression;
+	}
+	
+	public ParserRule getMuxExpressionRule() {
+		return getMuxExpressionAccess().getRule();
+	}
+	
+	//SubCircuitCall returns SubCircuitCall:
+	//    TargetName=ID '(' ')' ';';
+	public SubCircuitCallElements getSubCircuitCallAccess() {
+		return pSubCircuitCall;
+	}
+	
+	public ParserRule getSubCircuitCallRule() {
+		return getSubCircuitCallAccess().getRule();
+	}
+	
+	//UnsafeBlock returns UnsafeBlock:
+	//    'unsafe' '{'
+	//        '@reason' ':' Reason=STRING
+	//    '}';
+	public UnsafeBlockElements getUnsafeBlockAccess() {
+		return pUnsafeBlock;
+	}
+	
+	public ParserRule getUnsafeBlockRule() {
+		return getUnsafeBlockAccess().getRule();
+	}
+	
+	//CircuitAnnotation returns Annotation:
+	//    {Annotation}
+	//    (('@curve' '(' Curve=ECurve ')')
+	//    |('@hash' '(' HashFunction=EHashFunction ')'));
+	public CircuitAnnotationElements getCircuitAnnotationAccess() {
+		return pCircuitAnnotation;
+	}
+	
+	public ParserRule getCircuitAnnotationRule() {
+		return getCircuitAnnotationAccess().getRule();
+	}
+	
+	//enum EVisibility returns EVisibility:
+	//    Private = 'private' | Public = 'public';
+	public EVisibilityElements getEVisibilityAccess() {
+		return eEVisibility;
+	}
+	
+	public EnumRule getEVisibilityRule() {
+		return getEVisibilityAccess().getRule();
+	}
+	
+	//enum EDirection returns EDirection:
+	//    Input = 'input' | Output = 'output' | Intermediate = 'inter';
+	public EDirectionElements getEDirectionAccess() {
+		return eEDirection;
+	}
+	
+	public EnumRule getEDirectionRule() {
+		return getEDirectionAccess().getRule();
+	}
+	
+	//enum ESignalType returns ESignalType:
+	//    u8 = 'u8' | u16 = 'u16' | u32 = 'u32' | u64 = 'u64' | u128 = 'u128' |
+	//    Boolean = 'bool' | Field = 'Field' | Bits = 'Bits' | Array = 'Array';
+	public ESignalTypeElements getESignalTypeAccess() {
+		return eESignalType;
+	}
+	
+	public EnumRule getESignalTypeRule() {
+		return getESignalTypeAccess().getRule();
+	}
+	
+	//enum EComparisonOperation returns EComparisonOperation:
+	//    eq = '==' | gt = '>' | gte = '>=' | lt = '<' | lte = '<=';
+	public EComparisonOperationElements getEComparisonOperationAccess() {
+		return eEComparisonOperation;
+	}
+	
+	public EnumRule getEComparisonOperationRule() {
+		return getEComparisonOperationAccess().getRule();
 	}
 	
 	//enum ECurve returns ECurve:
-	//                bn128 = 'bn128' | bls12_381 = 'bls12_381';
+	//    bn128 = 'bn128' | bls12_381 = 'bls12_381';
 	public ECurveElements getECurveAccess() {
 		return eECurve;
 	}
@@ -229,7 +1162,7 @@ public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarEle
 	}
 	
 	//enum EHashFunction returns EHashFunction:
-	//                Poseidon = 'Poseidon' | MiMC = 'MiMC' | SHA256 = 'SHA256';
+	//    Poseidon = 'Poseidon' | MiMC = 'MiMC' | SHA256 = 'SHA256';
 	public EHashFunctionElements getEHashFunctionAccess() {
 		return eEHashFunction;
 	}
