@@ -106,7 +106,6 @@ public class MymetamodelTables extends AbstractTables
 	public static final /*@NonInvalid*/ String STR_An_32_annotation_32_must_32_specify_32_at_32_least_32_a_32_Curve_32_or_32_a_32_HashFunction = "An annotation must specify at least a Curve or a HashFunction.";
 	public static final /*@NonInvalid*/ String STR_ArraySize_32_should_32_only_32_be_32_set_32_for_32_Array_o_T_44_n_e_32_type_32_signals = "ArraySize should only be set for Array(T,n) type signals.";
 	public static final /*@NonInvalid*/ String STR_Array_o_T_44_n_e_32_requires_32_both_32_size_32_and_32_element_32_type = "Array(T,n) requires both size and element type.";
-	public static final /*@NonInvalid*/ String STR_BitWidth_32_must_32_match_32_the_32_declared_32_type = "BitWidth must match the declared type.";
 	public static final /*@NonInvalid*/ String STR_BitWidth_32_should_32_only_32_be_32_set_32_for_32_Bits_o_n_e_32_or_32_unsigned_32_integer_32_type = "BitWidth should only be set for Bits(n) or unsigned integer types.";
 	public static final /*@NonInvalid*/ String STR_Bits_o_n_e_32_type_32_requires_32_bitWidth_32_to_32_be_32_specified_32_and_32_positive = "Bits(n) type requires bitWidth to be specified and positive.";
 	public static final /*@NonInvalid*/ String STR_Called_32_sub_m_circuit_32_does_32_not_32_exist_32_in_32_this_32_circuit = "Called sub-circuit does not exist in this circuit.";
@@ -118,6 +117,7 @@ public class MymetamodelTables extends AbstractTables
 	public static final /*@NonInvalid*/ String STR_ConstraintBlock_32_must_32_contain_32_at_32_least_32_one_32_statement = "ConstraintBlock must contain at least one statement.";
 	public static final /*@NonInvalid*/ String STR_Each_32_signal_32_must_32_have_32_a_32_non_m_empty_32_name_32_to_32_be_32_valid = "Each signal must have a non-empty name to be valid.";
 	public static final /*@NonInvalid*/ String STR_Every_32_circuit_32_must_32_have_32_a_32_ConstraintBlock = "Every circuit must have a ConstraintBlock.";
+	public static final /*@NonInvalid*/ String STR_If_32_specified_44_32_BitWidth_32_must_32_match_32_the_32_declared_32_type = "If specified, BitWidth must match the declared type.";
 	public static final /*@NonInvalid*/ String STR_Incompatible_32_types_c_32_cannot_32_compare_32_signals_32_of_32_different_32_bit_m_widt = "Incompatible types: cannot compare signals of different bit-widths or types.";
 	public static final /*@NonInvalid*/ String STR_Indirect_32_recursive_32_sub_m_circuit_32_calls_32_are_32_forbidden = "Indirect recursive sub-circuit calls are forbidden.";
 	public static final /*@NonInvalid*/ String STR_Intermediate_32_signals_32_are_32_internal_32_wires_32_and_32_must_32_be_32_private = "Intermediate signals are internal wires and must be private.";
@@ -191,7 +191,10 @@ public class MymetamodelTables extends AbstractTables
 	public static final /*@NonInvalid*/ CollectionTypeId ORD_CLSSid_SubCircuit = TypeId.ORDERED_SET.getSpecializedId(MymetamodelTables.CLSSid_SubCircuit);
 	public static final /*@NonInvalid*/ CollectionTypeId ORD_CLSSid_SubCircuitCall = TypeId.ORDERED_SET.getSpecializedId(MymetamodelTables.CLSSid_SubCircuitCall);
 	public static final /*@NonInvalid*/ CollectionTypeId ORD_CLSSid_UnsafeBlock = TypeId.ORDERED_SET.getSpecializedId(MymetamodelTables.CLSSid_UnsafeBlock);
+	public static final /*@NonInvalid*/ CollectionTypeId SEQ_ENUMid_ECurve = TypeId.SEQUENCE.getSpecializedId(MymetamodelTables.ENUMid_ECurve);
+	public static final /*@NonInvalid*/ CollectionTypeId SEQ_ENUMid_EHashFunction = TypeId.SEQUENCE.getSpecializedId(MymetamodelTables.ENUMid_EHashFunction);
 	public static final /*@NonInvalid*/ CollectionTypeId SET_CLSSid_Circuit = TypeId.SET.getSpecializedId(MymetamodelTables.CLSSid_Circuit);
+	public static final /*@NonInvalid*/ CollectionTypeId SET_CLSSid_SubCircuit = TypeId.SET.getSpecializedId(MymetamodelTables.CLSSid_SubCircuit);
 	public static final /*@NonInvalid*/ TupleTypeId TUPLid_ = IdManager.getTupleTypeId("Tuple", MymetamodelTables.PARTid_, MymetamodelTables.PARTid__0);
 	public static final /*@NonInvalid*/ SetValue reserved_0 = ValueUtil.createSetOfEach(MymetamodelTables.SET_PRIMid_String, MymetamodelTables.STR_signal, MymetamodelTables.STR_input, MymetamodelTables.STR_output, MymetamodelTables.STR_public, MymetamodelTables.STR_template, MymetamodelTables.STR_component, MymetamodelTables.STR_parallel, MymetamodelTables.STR_var, MymetamodelTables.STR_if, MymetamodelTables.STR_else, MymetamodelTables.STR_for, MymetamodelTables.STR_while, MymetamodelTables.STR_return, MymetamodelTables.STR_include, MymetamodelTables.STR_main, MymetamodelTables.STR_assert, MymetamodelTables.STR_log);
 
@@ -1563,7 +1566,8 @@ public class MymetamodelTables extends AbstractTables
 	 * The EClasses whose instances should be cached to support allInstances().
 	 */
 	private static final EClass allInstancesEClasses /*@NonNull*/ [] = {
-		MymetamodelPackage.Literals.CIRCUIT
+		MymetamodelPackage.Literals.CIRCUIT,
+		MymetamodelPackage.Literals.SUB_CIRCUIT
 	};
 
 	@Override

@@ -1441,20 +1441,20 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 			 *     else
 			 *       let
 			 *         result : OclAny[1] = let
-			 *           status : Boolean[?] = (self.Type = ESignalType::u8 implies
-			 *             not self.BitWidth.oclIsUndefined() and self.BitWidth = 8
+			 *           status : Boolean[?] = (self.Type = ESignalType::u8 and
+			 *             not self.BitWidth.oclIsUndefined() implies self.BitWidth = 8
 			 *           ) and
-			 *           (self.Type = ESignalType::u16 implies
-			 *             not self.BitWidth.oclIsUndefined() and self.BitWidth = 16
+			 *           (self.Type = ESignalType::u16 and
+			 *             not self.BitWidth.oclIsUndefined() implies self.BitWidth = 16
 			 *           ) and
-			 *           (self.Type = ESignalType::u32 implies
-			 *             not self.BitWidth.oclIsUndefined() and self.BitWidth = 32
+			 *           (self.Type = ESignalType::u32 and
+			 *             not self.BitWidth.oclIsUndefined() implies self.BitWidth = 32
 			 *           ) and
-			 *           (self.Type = ESignalType::u64 implies
-			 *             not self.BitWidth.oclIsUndefined() and self.BitWidth = 64
+			 *           (self.Type = ESignalType::u64 and
+			 *             not self.BitWidth.oclIsUndefined() implies self.BitWidth = 64
 			 *           ) and
-			 *           (self.Type = ESignalType::u128 implies
-			 *             not self.BitWidth.oclIsUndefined() and self.BitWidth = 128
+			 *           (self.Type = ESignalType::u128 and
+			 *             not self.BitWidth.oclIsUndefined() implies self.BitWidth = 128
 			 *           ) and
 			 *           (self.Type = ESignalType::Bits implies
 			 *             not self.BitWidth.oclIsUndefined() and self.BitWidth > 0
@@ -1463,7 +1463,7 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 			 *           if status = true
 			 *           then true
 			 *           else
-			 *             Tuple{message = 'BitWidth must match the declared type.', status = status
+			 *             Tuple{message = 'If specified, BitWidth must match the declared type.', status = status
 			 *             }
 			 *           endif
 			 *       in
@@ -1490,17 +1490,17 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 								try {
 									/*@Caught*/ Object CAUGHT_implies;
 									try {
-										final /*@NonInvalid*/ ESignalType Type = this.getType();
-										final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type = Type == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type.getName()));
-										final /*@NonInvalid*/ boolean eq = BOXED_Type == MymetamodelTables.ELITid_u8;
-										final /*@Thrown*/ Boolean implies;
-										if (!eq) {
-											implies = ValueUtil.TRUE_VALUE;
-										}
-										else {
-											/*@Caught*/ Object CAUGHT_and;
-											try {
-												final /*@NonInvalid*/ Integer BitWidth_0 = this.getBitWidth();
+										final /*@NonInvalid*/ Integer BitWidth_0 = this.getBitWidth();
+										/*@Caught*/ Object CAUGHT_and;
+										try {
+											final /*@NonInvalid*/ ESignalType Type = this.getType();
+											final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type = Type == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type.getName()));
+											final /*@NonInvalid*/ boolean eq = BOXED_Type == MymetamodelTables.ELITid_u8;
+											final /*@Thrown*/ Boolean and;
+											if (!eq) {
+												and = ValueUtil.FALSE_VALUE;
+											}
+											else {
 												final /*@NonInvalid*/ boolean oclIsUndefined = BitWidth_0 == null;
 												final /*@NonInvalid*/ Boolean not;
 												if (!oclIsUndefined) {
@@ -1514,31 +1514,31 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 														not = null;
 													}
 												}
-												final /*@Thrown*/ Boolean and;
 												if (not == ValueUtil.FALSE_VALUE) {
 													and = ValueUtil.FALSE_VALUE;
 												}
 												else {
-													final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_0 = BitWidth_0 == null ? null : ValueUtil.integerValueOf(BitWidth_0);
-													final /*@NonInvalid*/ boolean eq_0 = MymetamodelTables.INT_8.equals(BOXED_BitWidth_0);
-													if (!eq_0) {
-														and = ValueUtil.FALSE_VALUE;
+													if (not == null) {
+														and = null;
 													}
 													else {
-														if (not == null) {
-															and = null;
-														}
-														else {
-															and = ValueUtil.TRUE_VALUE;
-														}
+														and = ValueUtil.TRUE_VALUE;
 													}
 												}
-												CAUGHT_and = and;
 											}
-											catch (Exception e) {
-												CAUGHT_and = ValueUtil.createInvalidValue(e);
-											}
-											if (CAUGHT_and == ValueUtil.TRUE_VALUE) {
+											CAUGHT_and = and;
+										}
+										catch (Exception e) {
+											CAUGHT_and = ValueUtil.createInvalidValue(e);
+										}
+										final /*@Thrown*/ Boolean implies;
+										if (CAUGHT_and == ValueUtil.FALSE_VALUE) {
+											implies = ValueUtil.TRUE_VALUE;
+										}
+										else {
+											final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_0 = BitWidth_0 == null ? null : ValueUtil.integerValueOf(BitWidth_0);
+											final /*@NonInvalid*/ boolean eq_0 = MymetamodelTables.INT_8.equals(BOXED_BitWidth_0);
+											if (eq_0) {
 												implies = ValueUtil.TRUE_VALUE;
 											}
 											else {
@@ -1565,17 +1565,17 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 									else {
 										/*@Caught*/ Object CAUGHT_implies_0;
 										try {
-											final /*@NonInvalid*/ ESignalType Type_0 = this.getType();
-											final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type_0 = Type_0 == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type_0.getName()));
-											final /*@NonInvalid*/ boolean eq_1 = BOXED_Type_0 == MymetamodelTables.ELITid_u16;
-											final /*@Thrown*/ Boolean implies_0;
-											if (!eq_1) {
-												implies_0 = ValueUtil.TRUE_VALUE;
-											}
-											else {
-												/*@Caught*/ Object CAUGHT_and_0;
-												try {
-													final /*@NonInvalid*/ Integer BitWidth_2 = this.getBitWidth();
+											final /*@NonInvalid*/ Integer BitWidth_2 = this.getBitWidth();
+											/*@Caught*/ Object CAUGHT_and_0;
+											try {
+												final /*@NonInvalid*/ ESignalType Type_0 = this.getType();
+												final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type_0 = Type_0 == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type_0.getName()));
+												final /*@NonInvalid*/ boolean eq_1 = BOXED_Type_0 == MymetamodelTables.ELITid_u16;
+												final /*@Thrown*/ Boolean and_0;
+												if (!eq_1) {
+													and_0 = ValueUtil.FALSE_VALUE;
+												}
+												else {
 													final /*@NonInvalid*/ boolean oclIsUndefined_0 = BitWidth_2 == null;
 													final /*@NonInvalid*/ Boolean not_0;
 													if (!oclIsUndefined_0) {
@@ -1589,31 +1589,31 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 															not_0 = null;
 														}
 													}
-													final /*@Thrown*/ Boolean and_0;
 													if (not_0 == ValueUtil.FALSE_VALUE) {
 														and_0 = ValueUtil.FALSE_VALUE;
 													}
 													else {
-														final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_2 = BitWidth_2 == null ? null : ValueUtil.integerValueOf(BitWidth_2);
-														final /*@NonInvalid*/ boolean eq_2 = MymetamodelTables.INT_16.equals(BOXED_BitWidth_2);
-														if (!eq_2) {
-															and_0 = ValueUtil.FALSE_VALUE;
+														if (not_0 == null) {
+															and_0 = null;
 														}
 														else {
-															if (not_0 == null) {
-																and_0 = null;
-															}
-															else {
-																and_0 = ValueUtil.TRUE_VALUE;
-															}
+															and_0 = ValueUtil.TRUE_VALUE;
 														}
 													}
-													CAUGHT_and_0 = and_0;
 												}
-												catch (Exception e) {
-													CAUGHT_and_0 = ValueUtil.createInvalidValue(e);
-												}
-												if (CAUGHT_and_0 == ValueUtil.TRUE_VALUE) {
+												CAUGHT_and_0 = and_0;
+											}
+											catch (Exception e) {
+												CAUGHT_and_0 = ValueUtil.createInvalidValue(e);
+											}
+											final /*@Thrown*/ Boolean implies_0;
+											if (CAUGHT_and_0 == ValueUtil.FALSE_VALUE) {
+												implies_0 = ValueUtil.TRUE_VALUE;
+											}
+											else {
+												final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_2 = BitWidth_2 == null ? null : ValueUtil.integerValueOf(BitWidth_2);
+												final /*@NonInvalid*/ boolean eq_2 = MymetamodelTables.INT_16.equals(BOXED_BitWidth_2);
+												if (eq_2) {
 													implies_0 = ValueUtil.TRUE_VALUE;
 												}
 												else {
@@ -1663,17 +1663,17 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 								else {
 									/*@Caught*/ Object CAUGHT_implies_1;
 									try {
-										final /*@NonInvalid*/ ESignalType Type_1 = this.getType();
-										final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type_1 = Type_1 == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type_1.getName()));
-										final /*@NonInvalid*/ boolean eq_3 = BOXED_Type_1 == MymetamodelTables.ELITid_u32;
-										final /*@Thrown*/ Boolean implies_1;
-										if (!eq_3) {
-											implies_1 = ValueUtil.TRUE_VALUE;
-										}
-										else {
-											/*@Caught*/ Object CAUGHT_and_2;
-											try {
-												final /*@NonInvalid*/ Integer BitWidth_4 = this.getBitWidth();
+										final /*@NonInvalid*/ Integer BitWidth_4 = this.getBitWidth();
+										/*@Caught*/ Object CAUGHT_and_2;
+										try {
+											final /*@NonInvalid*/ ESignalType Type_1 = this.getType();
+											final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type_1 = Type_1 == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type_1.getName()));
+											final /*@NonInvalid*/ boolean eq_3 = BOXED_Type_1 == MymetamodelTables.ELITid_u32;
+											final /*@Thrown*/ Boolean and_2;
+											if (!eq_3) {
+												and_2 = ValueUtil.FALSE_VALUE;
+											}
+											else {
 												final /*@NonInvalid*/ boolean oclIsUndefined_1 = BitWidth_4 == null;
 												final /*@NonInvalid*/ Boolean not_1;
 												if (!oclIsUndefined_1) {
@@ -1687,31 +1687,31 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 														not_1 = null;
 													}
 												}
-												final /*@Thrown*/ Boolean and_2;
 												if (not_1 == ValueUtil.FALSE_VALUE) {
 													and_2 = ValueUtil.FALSE_VALUE;
 												}
 												else {
-													final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_4 = BitWidth_4 == null ? null : ValueUtil.integerValueOf(BitWidth_4);
-													final /*@NonInvalid*/ boolean eq_4 = MymetamodelTables.INT_32.equals(BOXED_BitWidth_4);
-													if (!eq_4) {
-														and_2 = ValueUtil.FALSE_VALUE;
+													if (not_1 == null) {
+														and_2 = null;
 													}
 													else {
-														if (not_1 == null) {
-															and_2 = null;
-														}
-														else {
-															and_2 = ValueUtil.TRUE_VALUE;
-														}
+														and_2 = ValueUtil.TRUE_VALUE;
 													}
 												}
-												CAUGHT_and_2 = and_2;
 											}
-											catch (Exception e) {
-												CAUGHT_and_2 = ValueUtil.createInvalidValue(e);
-											}
-											if (CAUGHT_and_2 == ValueUtil.TRUE_VALUE) {
+											CAUGHT_and_2 = and_2;
+										}
+										catch (Exception e) {
+											CAUGHT_and_2 = ValueUtil.createInvalidValue(e);
+										}
+										final /*@Thrown*/ Boolean implies_1;
+										if (CAUGHT_and_2 == ValueUtil.FALSE_VALUE) {
+											implies_1 = ValueUtil.TRUE_VALUE;
+										}
+										else {
+											final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_4 = BitWidth_4 == null ? null : ValueUtil.integerValueOf(BitWidth_4);
+											final /*@NonInvalid*/ boolean eq_4 = MymetamodelTables.INT_32.equals(BOXED_BitWidth_4);
+											if (eq_4) {
 												implies_1 = ValueUtil.TRUE_VALUE;
 											}
 											else {
@@ -1761,17 +1761,17 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 							else {
 								/*@Caught*/ Object CAUGHT_implies_2;
 								try {
-									final /*@NonInvalid*/ ESignalType Type_2 = this.getType();
-									final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type_2 = Type_2 == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type_2.getName()));
-									final /*@NonInvalid*/ boolean eq_5 = BOXED_Type_2 == MymetamodelTables.ELITid_u64;
-									final /*@Thrown*/ Boolean implies_2;
-									if (!eq_5) {
-										implies_2 = ValueUtil.TRUE_VALUE;
-									}
-									else {
-										/*@Caught*/ Object CAUGHT_and_4;
-										try {
-											final /*@NonInvalid*/ Integer BitWidth_6 = this.getBitWidth();
+									final /*@NonInvalid*/ Integer BitWidth_6 = this.getBitWidth();
+									/*@Caught*/ Object CAUGHT_and_4;
+									try {
+										final /*@NonInvalid*/ ESignalType Type_2 = this.getType();
+										final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type_2 = Type_2 == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type_2.getName()));
+										final /*@NonInvalid*/ boolean eq_5 = BOXED_Type_2 == MymetamodelTables.ELITid_u64;
+										final /*@Thrown*/ Boolean and_4;
+										if (!eq_5) {
+											and_4 = ValueUtil.FALSE_VALUE;
+										}
+										else {
 											final /*@NonInvalid*/ boolean oclIsUndefined_2 = BitWidth_6 == null;
 											final /*@NonInvalid*/ Boolean not_2;
 											if (!oclIsUndefined_2) {
@@ -1785,31 +1785,31 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 													not_2 = null;
 												}
 											}
-											final /*@Thrown*/ Boolean and_4;
 											if (not_2 == ValueUtil.FALSE_VALUE) {
 												and_4 = ValueUtil.FALSE_VALUE;
 											}
 											else {
-												final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_6 = BitWidth_6 == null ? null : ValueUtil.integerValueOf(BitWidth_6);
-												final /*@NonInvalid*/ boolean eq_6 = MymetamodelTables.INT_64.equals(BOXED_BitWidth_6);
-												if (!eq_6) {
-													and_4 = ValueUtil.FALSE_VALUE;
+												if (not_2 == null) {
+													and_4 = null;
 												}
 												else {
-													if (not_2 == null) {
-														and_4 = null;
-													}
-													else {
-														and_4 = ValueUtil.TRUE_VALUE;
-													}
+													and_4 = ValueUtil.TRUE_VALUE;
 												}
 											}
-											CAUGHT_and_4 = and_4;
 										}
-										catch (Exception e) {
-											CAUGHT_and_4 = ValueUtil.createInvalidValue(e);
-										}
-										if (CAUGHT_and_4 == ValueUtil.TRUE_VALUE) {
+										CAUGHT_and_4 = and_4;
+									}
+									catch (Exception e) {
+										CAUGHT_and_4 = ValueUtil.createInvalidValue(e);
+									}
+									final /*@Thrown*/ Boolean implies_2;
+									if (CAUGHT_and_4 == ValueUtil.FALSE_VALUE) {
+										implies_2 = ValueUtil.TRUE_VALUE;
+									}
+									else {
+										final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_6 = BitWidth_6 == null ? null : ValueUtil.integerValueOf(BitWidth_6);
+										final /*@NonInvalid*/ boolean eq_6 = MymetamodelTables.INT_64.equals(BOXED_BitWidth_6);
+										if (eq_6) {
 											implies_2 = ValueUtil.TRUE_VALUE;
 										}
 										else {
@@ -1859,17 +1859,17 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 						else {
 							/*@Caught*/ Object CAUGHT_implies_3;
 							try {
-								final /*@NonInvalid*/ ESignalType Type_3 = this.getType();
-								final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type_3 = Type_3 == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type_3.getName()));
-								final /*@NonInvalid*/ boolean eq_7 = BOXED_Type_3 == MymetamodelTables.ELITid_u128;
-								final /*@Thrown*/ Boolean implies_3;
-								if (!eq_7) {
-									implies_3 = ValueUtil.TRUE_VALUE;
-								}
-								else {
-									/*@Caught*/ Object CAUGHT_and_6;
-									try {
-										final /*@NonInvalid*/ Integer BitWidth_8 = this.getBitWidth();
+								final /*@NonInvalid*/ Integer BitWidth_8 = this.getBitWidth();
+								/*@Caught*/ Object CAUGHT_and_6;
+								try {
+									final /*@NonInvalid*/ ESignalType Type_3 = this.getType();
+									final /*@NonInvalid*/ EnumerationLiteralId BOXED_Type_3 = Type_3 == null ? null : MymetamodelTables.ENUMid_ESignalType.getEnumerationLiteralId(ClassUtil.nonNullState(Type_3.getName()));
+									final /*@NonInvalid*/ boolean eq_7 = BOXED_Type_3 == MymetamodelTables.ELITid_u128;
+									final /*@Thrown*/ Boolean and_6;
+									if (!eq_7) {
+										and_6 = ValueUtil.FALSE_VALUE;
+									}
+									else {
 										final /*@NonInvalid*/ boolean oclIsUndefined_3 = BitWidth_8 == null;
 										final /*@NonInvalid*/ Boolean not_3;
 										if (!oclIsUndefined_3) {
@@ -1883,31 +1883,31 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 												not_3 = null;
 											}
 										}
-										final /*@Thrown*/ Boolean and_6;
 										if (not_3 == ValueUtil.FALSE_VALUE) {
 											and_6 = ValueUtil.FALSE_VALUE;
 										}
 										else {
-											final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_8 = BitWidth_8 == null ? null : ValueUtil.integerValueOf(BitWidth_8);
-											final /*@NonInvalid*/ boolean eq_8 = MymetamodelTables.INT_128.equals(BOXED_BitWidth_8);
-											if (!eq_8) {
-												and_6 = ValueUtil.FALSE_VALUE;
+											if (not_3 == null) {
+												and_6 = null;
 											}
 											else {
-												if (not_3 == null) {
-													and_6 = null;
-												}
-												else {
-													and_6 = ValueUtil.TRUE_VALUE;
-												}
+												and_6 = ValueUtil.TRUE_VALUE;
 											}
 										}
-										CAUGHT_and_6 = and_6;
 									}
-									catch (Exception e) {
-										CAUGHT_and_6 = ValueUtil.createInvalidValue(e);
-									}
-									if (CAUGHT_and_6 == ValueUtil.TRUE_VALUE) {
+									CAUGHT_and_6 = and_6;
+								}
+								catch (Exception e) {
+									CAUGHT_and_6 = ValueUtil.createInvalidValue(e);
+								}
+								final /*@Thrown*/ Boolean implies_3;
+								if (CAUGHT_and_6 == ValueUtil.FALSE_VALUE) {
+									implies_3 = ValueUtil.TRUE_VALUE;
+								}
+								else {
+									final /*@NonInvalid*/ IntegerValue BOXED_BitWidth_8 = BitWidth_8 == null ? null : ValueUtil.integerValueOf(BitWidth_8);
+									final /*@NonInvalid*/ boolean eq_8 = MymetamodelTables.INT_128.equals(BOXED_BitWidth_8);
+									if (eq_8) {
 										implies_3 = ValueUtil.TRUE_VALUE;
 									}
 									else {
@@ -2062,7 +2062,7 @@ public class SignalImpl extends MinimalEObjectImpl.Container implements Signal {
 						local_1 = ValueUtil.TRUE_VALUE;
 					}
 					else {
-						final /*@Thrown*/ TupleValue local_0 = ValueUtil.createTupleOfEach(MymetamodelTables.TUPLid_, MymetamodelTables.STR_BitWidth_32_must_32_match_32_the_32_declared_32_type, status);
+						final /*@Thrown*/ TupleValue local_0 = ValueUtil.createTupleOfEach(MymetamodelTables.TUPLid_, MymetamodelTables.STR_If_32_specified_44_32_BitWidth_32_must_32_match_32_the_32_declared_32_type, status);
 						local_1 = local_0;
 					}
 					CAUGHT_local_1 = local_1;

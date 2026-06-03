@@ -83,7 +83,7 @@ public interface SubCircuitCall extends EObject {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='Tuple {\n\tmessage : String = \'Called sub-circuit does not exist in this circuit.\',\n\tstatus : Boolean = \n\t\t    not self.TargetName.oclIsUndefined() implies\n\t\t    Circuit.allInstances()-&gt;select(c | not c.oclIsKindOf(SubCircuit))\n\t\t        -&gt;exists(root | root.subCircuits-&gt;exists(s | s.Name = self.TargetName))\n}.status'"
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='Tuple {\n\tmessage : String = \'Called sub-circuit does not exist in this circuit.\',\n\tstatus : Boolean = \n\t\t    not self.TargetName.oclIsUndefined() implies\n\t\t    SubCircuit.allInstances()-&gt;exists(s | s.Name = self.TargetName)\n}.status'"
 	 * @generated
 	 */
 	boolean TargetMustExist(DiagnosticChain diagnostics, Map<Object, Object> context);

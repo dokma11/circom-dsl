@@ -23,7 +23,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see mymetamodel.MymetamodelPackage#getAnnotation()
- * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='Bls12381IncompatibleWithSHA256'"
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='AnnotationMustHaveContent'"
  * @generated
  */
 public interface Annotation extends EObject {
@@ -108,13 +108,5 @@ public interface Annotation extends EObject {
 	 * @generated
 	 */
 	boolean AnnotationMustHaveContent(DiagnosticChain diagnostics, Map<Object, Object> context);
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='Tuple {\n\tmessage : String = \'SHA256 is not compatible with bls12_381 curve due to circuit size constraints.\',\n\tstatus : Boolean = \n\t\t    (self.Curve = ECurve::bls12_381) implies (self.HashFunction &lt;&gt; EHashFunction::SHA256)\n}.status'"
-	 * @generated
-	 */
-	boolean Bls12381IncompatibleWithSHA256(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // Annotation

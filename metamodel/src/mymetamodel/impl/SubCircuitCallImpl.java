@@ -5,10 +5,7 @@ package mymetamodel.impl;
 import java.lang.reflect.InvocationTargetException;
 
 import java.util.Iterator;
-import java.util.List;
 import java.util.Map;
-
-import mymetamodel.Circuit;
 import mymetamodel.ConstraintBlock;
 import mymetamodel.MymetamodelPackage;
 import mymetamodel.MymetamodelTables;
@@ -35,8 +32,6 @@ import org.eclipse.ocl.pivot.ids.IdResolver;
 import org.eclipse.ocl.pivot.ids.TypeId;
 
 import org.eclipse.ocl.pivot.library.classifier.ClassifierAllInstancesOperation;
-
-import org.eclipse.ocl.pivot.library.oclany.OclAnyOclIsKindOfOperation;
 import org.eclipse.ocl.pivot.library.oclany.OclComparableGreaterThanOperation;
 import org.eclipse.ocl.pivot.library.oclany.OclComparableLessThanEqualOperation;
 
@@ -51,11 +46,7 @@ import org.eclipse.ocl.pivot.utilities.ValueUtil;
 
 import org.eclipse.ocl.pivot.values.IntegerValue;
 import org.eclipse.ocl.pivot.values.InvalidValueException;
-import org.eclipse.ocl.pivot.values.OrderedSetValue;
 import org.eclipse.ocl.pivot.values.SetValue;
-
-import org.eclipse.ocl.pivot.values.SetValue.Accumulator;
-
 import org.eclipse.ocl.pivot.values.TupleValue;
 
 /**
@@ -310,10 +301,8 @@ public class SubCircuitCallImpl extends MinimalEObjectImpl.Container implements 
 			 *       let
 			 *         result : OclAny[1] = let
 			 *           status : Boolean[?] = not self.TargetName.oclIsUndefined() implies
-			 *           Circuit.allInstances()
-			 *           ->select(c | not c.oclIsKindOf(SubCircuit))
-			 *           ->exists(root |
-			 *             root.subCircuits->exists(s | s.Name = self.TargetName))
+			 *           SubCircuit.allInstances()
+			 *           ->exists(s | s.Name = self.TargetName)
 			 *         in
 			 *           if status = true
 			 *           then true
@@ -336,8 +325,9 @@ public class SubCircuitCallImpl extends MinimalEObjectImpl.Container implements 
 			else {
 				/*@Caught*/ Object CAUGHT_local_1;
 				try {
-					final /*@NonInvalid*/ String TargetName = this.getTargetName();
-					final /*@NonInvalid*/ boolean oclIsUndefined = TargetName == null;
+					final /*@NonInvalid*/ org.eclipse.ocl.pivot.Class TYP_mymetamodel_c_c_SubCircuit_0 = idResolver.getClass(MymetamodelTables.CLSSid_SubCircuit, null);
+					final /*@NonInvalid*/ String TargetName_0 = this.getTargetName();
+					final /*@NonInvalid*/ boolean oclIsUndefined = TargetName_0 == null;
 					final /*@NonInvalid*/ Boolean not;
 					if (!oclIsUndefined) {
 						not = ValueUtil.TRUE_VALUE;
@@ -355,127 +345,43 @@ public class SubCircuitCallImpl extends MinimalEObjectImpl.Container implements 
 						status = ValueUtil.TRUE_VALUE;
 					}
 					else {
-						/*@Caught*/ Object CAUGHT_exists;
-						try {
-							final /*@NonInvalid*/ org.eclipse.ocl.pivot.Class TYP_mymetamodel_c_c_Circuit_0 = idResolver.getClass(MymetamodelTables.CLSSid_Circuit, null);
-							final /*@NonInvalid*/ SetValue allInstances = ClassifierAllInstancesOperation.INSTANCE.evaluate(executor, MymetamodelTables.SET_CLSSid_Circuit, TYP_mymetamodel_c_c_Circuit_0);
-							/*@Thrown*/ Accumulator accumulator = ValueUtil.createSetAccumulatorValue(MymetamodelTables.SET_CLSSid_Circuit);
-							Iterator<Object> ITERATOR_c = allInstances.iterator();
-							/*@Thrown*/ SetValue select;
-							while (true) {
-								if (!ITERATOR_c.hasNext()) {
-									select = accumulator;
-									break;
-								}
-								/*@NonInvalid*/ Circuit c = (Circuit)ITERATOR_c.next();
-								/**
-								 * not c.oclIsKindOf(SubCircuit)
-								 */
-								final /*@NonInvalid*/ org.eclipse.ocl.pivot.Class TYP_mymetamodel_c_c_SubCircuit_0 = idResolver.getClass(MymetamodelTables.CLSSid_SubCircuit, null);
-								final /*@NonInvalid*/ boolean oclIsKindOf = OclAnyOclIsKindOfOperation.INSTANCE.evaluate(executor, c, TYP_mymetamodel_c_c_SubCircuit_0).booleanValue();
-								final /*@NonInvalid*/ Boolean not_0;
-								if (!oclIsKindOf) {
-									not_0 = ValueUtil.TRUE_VALUE;
+						final /*@NonInvalid*/ SetValue allInstances = ClassifierAllInstancesOperation.INSTANCE.evaluate(executor, MymetamodelTables.SET_CLSSid_SubCircuit, TYP_mymetamodel_c_c_SubCircuit_0);
+						/*@Thrown*/ Object accumulator = ValueUtil.FALSE_VALUE;
+						Iterator<Object> ITERATOR_s = allInstances.iterator();
+						/*@NonInvalid*/ Boolean exists;
+						while (true) {
+							if (!ITERATOR_s.hasNext()) {
+								if (accumulator == ValueUtil.FALSE_VALUE) {
+									exists = ValueUtil.FALSE_VALUE;
 								}
 								else {
-									if (oclIsKindOf) {
-										not_0 = ValueUtil.FALSE_VALUE;
-									}
-									else {
-										not_0 = null;
-									}
+									throw (InvalidValueException)accumulator;
 								}
-								if (not_0 == null) {
-									throw new InvalidValueException("Null body for \'Set(T).select(Set.T[?] | Lambda T() : Boolean[1]) : Set(T)\'");
-								}
-								//
-								if (not_0 == ValueUtil.TRUE_VALUE) {
-									accumulator.add(c);
-								}
+								break;
 							}
-							/*@Thrown*/ Object accumulator_0 = ValueUtil.FALSE_VALUE;
-							Iterator<Object> ITERATOR_root = select.iterator();
-							/*@Thrown*/ Boolean exists;
-							while (true) {
-								if (!ITERATOR_root.hasNext()) {
-									if (accumulator_0 == null) {
-										exists = null;
-									}
-									else if (accumulator_0 == ValueUtil.FALSE_VALUE) {
-										exists = ValueUtil.FALSE_VALUE;
-									}
-									else {
-										throw (InvalidValueException)accumulator_0;
-									}
-									break;
-								}
-								/*@NonInvalid*/ Circuit root = (Circuit)ITERATOR_root.next();
-								/**
-								 * root.subCircuits->exists(s | s.Name = self.TargetName)
-								 */
-								final /*@NonInvalid*/ List<SubCircuit> subCircuits = root.getSubCircuits();
-								final /*@NonInvalid*/ OrderedSetValue BOXED_subCircuits = idResolver.createOrderedSetOfAll(MymetamodelTables.ORD_CLSSid_SubCircuit, subCircuits);
-								/*@Thrown*/ Object accumulator_1 = ValueUtil.FALSE_VALUE;
-								Iterator<Object> ITERATOR_s = BOXED_subCircuits.iterator();
-								/*@NonInvalid*/ Boolean exists_0;
-								while (true) {
-									if (!ITERATOR_s.hasNext()) {
-										if (accumulator_1 == ValueUtil.FALSE_VALUE) {
-											exists_0 = ValueUtil.FALSE_VALUE;
-										}
-										else {
-											throw (InvalidValueException)accumulator_1;
-										}
-										break;
-									}
-									/*@NonInvalid*/ SubCircuit s = (SubCircuit)ITERATOR_s.next();
-									/**
-									 * s.Name = self.TargetName
-									 */
-									final /*@NonInvalid*/ String Name = s.getName();
-									final /*@NonInvalid*/ boolean eq = (Name != null) ? Name.equals(TargetName) : (TargetName == null);
-									//
-									if (eq) {					// Normal successful body evaluation result
-										exists_0 = ValueUtil.TRUE_VALUE;
-										break;														// Stop immediately
-									}
-									else if (!eq) {				// Normal unsuccessful body evaluation result
-										;															// Carry on
-									}
-									else {															// Impossible badly typed result
-										accumulator_1 = new InvalidValueException(PivotMessages.NonBooleanBody, "exists");
-									}
-								}
-								//
-								if (exists_0 == ValueUtil.TRUE_VALUE) {					// Normal successful body evaluation result
-									exists = ValueUtil.TRUE_VALUE;
-									break;														// Stop immediately
-								}
-								else if (exists_0 == ValueUtil.FALSE_VALUE) {				// Normal unsuccessful body evaluation result
-									;															// Carry on
-								}
-								else if (exists_0 == null) {								// Abnormal null body evaluation result
-									if (accumulator_0 == ValueUtil.FALSE_VALUE) {
-										accumulator_0 = null;										// Cache a null failure
-									}
-								}
-								else {															// Impossible badly typed result
-									accumulator_0 = new InvalidValueException(PivotMessages.NonBooleanBody, "exists");
-								}
+							/*@NonInvalid*/ SubCircuit s = (SubCircuit)ITERATOR_s.next();
+							/**
+							 * s.Name = self.TargetName
+							 */
+							final /*@NonInvalid*/ String Name = s.getName();
+							final /*@NonInvalid*/ boolean eq = (Name != null) ? Name.equals(TargetName_0) : (TargetName_0 == null);
+							//
+							if (eq) {					// Normal successful body evaluation result
+								exists = ValueUtil.TRUE_VALUE;
+								break;														// Stop immediately
 							}
-							CAUGHT_exists = exists;
+							else if (!eq) {				// Normal unsuccessful body evaluation result
+								;															// Carry on
+							}
+							else {															// Impossible badly typed result
+								accumulator = new InvalidValueException(PivotMessages.NonBooleanBody, "exists");
+							}
 						}
-						catch (Exception e) {
-							CAUGHT_exists = ValueUtil.createInvalidValue(e);
-						}
-						if (CAUGHT_exists == ValueUtil.TRUE_VALUE) {
+						if (exists == ValueUtil.TRUE_VALUE) {
 							status = ValueUtil.TRUE_VALUE;
 						}
 						else {
-							if (CAUGHT_exists instanceof InvalidValueException) {
-								throw (InvalidValueException)CAUGHT_exists;
-							}
-							if ((not == null) || (CAUGHT_exists == null)) {
+							if ((not == null) || (exists == null)) {
 								status = null;
 							}
 							else {

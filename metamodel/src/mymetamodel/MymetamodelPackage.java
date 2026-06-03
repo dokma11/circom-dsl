@@ -341,31 +341,31 @@ public interface MymetamodelPackage extends EPackage {
 	int CIRCUIT_FEATURE_COUNT = 5;
 
 	/**
-	 * The operation id for the '<em>Has Constraint Block</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP = 0;
-
-	/**
 	 * The operation id for the '<em>Unique Signal Names</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP = 1;
+	int CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP = 0;
 
 	/**
-	 * The operation id for the '<em>No Self Inclusion</em>' operation.
+	 * The operation id for the '<em>Has Constraint Block</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP = 2;
+	int CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
+	 * The operation id for the '<em>Bls12381 Incompatible With SHA256</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP = 2;
 
 	/**
 	 * The operation id for the '<em>Circuit Name Is Set</em>' operation.
@@ -377,13 +377,31 @@ public interface MymetamodelPackage extends EPackage {
 	int CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP = 3;
 
 	/**
+	 * The operation id for the '<em>Valid Circuit Name</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP = 4;
+
+	/**
 	 * The operation id for the '<em>At Least One Circuit</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP = 4;
+	int CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP = 5;
+
+	/**
+	 * The operation id for the '<em>No Self Inclusion</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP = 6;
 
 	/**
 	 * The operation id for the '<em>Unique Circuit Names</em>' operation.
@@ -392,16 +410,7 @@ public interface MymetamodelPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP = 5;
-
-	/**
-	 * The operation id for the '<em>Valid Circuit Name</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP = 6;
+	int CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP = 7;
 
 	/**
 	 * The number of operations of the '<em>Circuit</em>' class.
@@ -410,7 +419,7 @@ public interface MymetamodelPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT_OPERATION_COUNT = 7;
+	int CIRCUIT_OPERATION_COUNT = 8;
 
 	/**
 	 * The meta object id for the '{@link mymetamodel.impl.ConstraintBlockImpl <em>Constraint Block</em>}' class.
@@ -968,22 +977,13 @@ public interface MymetamodelPackage extends EPackage {
 	int ANNOTATION___ANNOTATION_MUST_HAVE_CONTENT__DIAGNOSTICCHAIN_MAP = 0;
 
 	/**
-	 * The operation id for the '<em>Bls12381 Incompatible With SHA256</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ANNOTATION___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP = 1;
-
-	/**
 	 * The number of operations of the '<em>Annotation</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ANNOTATION_OPERATION_COUNT = 2;
+	int ANNOTATION_OPERATION_COUNT = 1;
 
 	/**
 	 * The meta object id for the '{@link mymetamodel.impl.SubCircuitImpl <em>Sub Circuit</em>}' class.
@@ -1050,15 +1050,6 @@ public interface MymetamodelPackage extends EPackage {
 	int SUB_CIRCUIT_FEATURE_COUNT = CIRCUIT_FEATURE_COUNT + 0;
 
 	/**
-	 * The operation id for the '<em>Has Constraint Block</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUB_CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP = CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP;
-
-	/**
 	 * The operation id for the '<em>Unique Signal Names</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1068,13 +1059,22 @@ public interface MymetamodelPackage extends EPackage {
 	int SUB_CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP = CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP;
 
 	/**
-	 * The operation id for the '<em>No Self Inclusion</em>' operation.
+	 * The operation id for the '<em>Has Constraint Block</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SUB_CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP = CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP;
+	int SUB_CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP = CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP;
+
+	/**
+	 * The operation id for the '<em>Bls12381 Incompatible With SHA256</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUB_CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP = CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP;
 
 	/**
 	 * The operation id for the '<em>Circuit Name Is Set</em>' operation.
@@ -1086,6 +1086,15 @@ public interface MymetamodelPackage extends EPackage {
 	int SUB_CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP = CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP;
 
 	/**
+	 * The operation id for the '<em>Valid Circuit Name</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUB_CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP = CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP;
+
+	/**
 	 * The operation id for the '<em>At Least One Circuit</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1095,6 +1104,15 @@ public interface MymetamodelPackage extends EPackage {
 	int SUB_CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP = CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP;
 
 	/**
+	 * The operation id for the '<em>No Self Inclusion</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUB_CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP = CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP;
+
+	/**
 	 * The operation id for the '<em>Unique Circuit Names</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1102,15 +1120,6 @@ public interface MymetamodelPackage extends EPackage {
 	 * @ordered
 	 */
 	int SUB_CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP = CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP;
-
-	/**
-	 * The operation id for the '<em>Valid Circuit Name</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUB_CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP = CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP;
 
 	/**
 	 * The operation id for the '<em>Sub Circuit Cannot Contain Sub Circuits</em>' operation.
@@ -1584,6 +1593,16 @@ public interface MymetamodelPackage extends EPackage {
 	 * @generated
 	 */
 	EOperation getCircuit__HasConstraintBlock__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link mymetamodel.Circuit#Bls12381IncompatibleWithSHA256(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Bls12381 Incompatible With SHA256</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Bls12381 Incompatible With SHA256</em>' operation.
+	 * @see mymetamodel.Circuit#Bls12381IncompatibleWithSHA256(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getCircuit__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map();
 
 	/**
 	 * Returns the meta object for the '{@link mymetamodel.Circuit#UniqueSignalNames(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Unique Signal Names</em>}' operation.
@@ -2169,16 +2188,6 @@ public interface MymetamodelPackage extends EPackage {
 	EOperation getAnnotation__AnnotationMustHaveContent__DiagnosticChain_Map();
 
 	/**
-	 * Returns the meta object for the '{@link mymetamodel.Annotation#Bls12381IncompatibleWithSHA256(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Bls12381 Incompatible With SHA256</em>}' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the '<em>Bls12381 Incompatible With SHA256</em>' operation.
-	 * @see mymetamodel.Annotation#Bls12381IncompatibleWithSHA256(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
-	 * @generated
-	 */
-	EOperation getAnnotation__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map();
-
-	/**
 	 * Returns the meta object for class '{@link mymetamodel.SubCircuit <em>Sub Circuit</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2598,6 +2607,14 @@ public interface MymetamodelPackage extends EPackage {
 		 * @generated
 		 */
 		EOperation CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP = eINSTANCE.getCircuit__HasConstraintBlock__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Bls12381 Incompatible With SHA256</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP = eINSTANCE.getCircuit__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map();
 
 		/**
 		 * The meta object literal for the '<em><b>Unique Signal Names</b></em>' operation.
@@ -3058,14 +3075,6 @@ public interface MymetamodelPackage extends EPackage {
 		 * @generated
 		 */
 		EOperation ANNOTATION___ANNOTATION_MUST_HAVE_CONTENT__DIAGNOSTICCHAIN_MAP = eINSTANCE.getAnnotation__AnnotationMustHaveContent__DiagnosticChain_Map();
-
-		/**
-		 * The meta object literal for the '<em><b>Bls12381 Incompatible With SHA256</b></em>' operation.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EOperation ANNOTATION___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP = eINSTANCE.getAnnotation__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map();
 
 		/**
 		 * The meta object literal for the '{@link mymetamodel.impl.SubCircuitImpl <em>Sub Circuit</em>}' class.

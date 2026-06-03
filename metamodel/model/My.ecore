@@ -25,7 +25,7 @@
       <details key="ArrayRequiresSizeAndElementType" value="Tuple {&#xA;&#x9;message : String = 'Array(T,n) requires both size and element type.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.Type = ESignalType::Array) implies (not self.ArraySize.oclIsUndefined() and &#xA;&#x9;&#x9;     self.ArraySize > 0 and not self.ElementType.oclIsUndefined())&#xA;}.status"/>
       <details key="ArrayElementTypeCannotBeArray" value="Tuple {&#xA;&#x9;message : String = 'Nested arrays are not supported.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;(self.Type = ESignalType::Array) implies (not self.ElementType.oclIsUndefined() and self.ElementType &lt;> ESignalType::Array)&#xA;}.status"/>
       <details key="BitWidthOnlyForBitsOrUnsignedType" value="Tuple {&#xA;&#x9;message : String = &#xA;&#x9;&#x9;  'BitWidth should only be set for Bits(n) or unsigned integer types.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    not self.BitWidth.oclIsUndefined() implies &#xA;&#x9;&#x9;    (self.Type = ESignalType::Bits or&#xA;&#x9;&#x9;     self.Type = ESignalType::u8  or self.Type = ESignalType::u16 or&#xA;&#x9;&#x9;     self.Type = ESignalType::u32 or self.Type = ESignalType::u64 or&#xA;&#x9;&#x9;     self.Type = ESignalType::u128)&#xA;}.status"/>
-      <details key="BitWidthMatchesUnsignedType" value="Tuple {&#xA;&#x9;message : String = &#xA;&#x9;&#x9;  'BitWidth must match the declared type.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.Type = ESignalType::u8   implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 8))   and&#xA;&#x9;&#x9;    (self.Type = ESignalType::u16  implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 16))  and&#xA;&#x9;&#x9;    (self.Type = ESignalType::u32  implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 32))  and&#xA;&#x9;&#x9;    (self.Type = ESignalType::u64  implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 64))  and&#xA;&#x9;&#x9;    (self.Type = ESignalType::u128 implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 128)) and&#xA;&#x9;&#x9;    (self.Type = ESignalType::Bits implies (not self.BitWidth.oclIsUndefined() and self.BitWidth > 0))&#xA;}.status"/>
+      <details key="BitWidthMatchesUnsignedType" value="Tuple {&#xA;&#x9;message : String = 'If specified, BitWidth must match the declared type.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.Type = ESignalType::u8   and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 8)   and&#xA;&#x9;&#x9;    (self.Type = ESignalType::u16  and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 16)  and&#xA;&#x9;&#x9;    (self.Type = ESignalType::u32  and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 32)  and&#xA;&#x9;&#x9;    (self.Type = ESignalType::u64  and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 64)  and&#xA;&#x9;&#x9;    (self.Type = ESignalType::u128 and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 128) and&#xA;&#x9;&#x9;    (self.Type = ESignalType::Bits implies (not self.BitWidth.oclIsUndefined() and self.BitWidth > 0))&#xA;}.status"/>
       <details key="ArraySizeOnlyForArrayType" value="Tuple {&#xA;&#x9;message : String = 'ArraySize should only be set for Array(T,n) type signals.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.ArraySize.oclIsUndefined() = false) implies (self.Type = ESignalType::Array)&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="Visibility" eType="#//EVisibility"
@@ -41,7 +41,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Circuit">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
-      <details key="constraints" value="UniqueSignalNames NoSelfInclusion AtLeastOneCircuit HasConstraintBlock ValidCircuitName UniqueCircuitNames CircuitNameIsSet"/>
+      <details key="constraints" value="UniqueSignalNames NoSelfInclusion AtLeastOneCircuit HasConstraintBlock ValidCircuitName UniqueCircuitNames CircuitNameIsSet Bls12381IncompatibleWithSHA256"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
       <details key="UniqueSignalNames" value="Tuple {&#xA;&#x9;message : String = 'This name has already been used by another signal in this circuit.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;self.signals->isUnique(Name)&#xA;}.status"/>
@@ -51,6 +51,7 @@
       <details key="ValidCircuitName" value="Tuple {&#xA;&#x9;message : String = 'The circuit name is a reserved Circom keyword.',&#xA;&#x9;status : Boolean = &#xA;&#x9;        let reserved : Set(String) = Set{'signal', 'input', 'output', 'public', 'template', 'component', &#xA;&#x9;            'parallel', 'var', 'if', 'else', 'for', 'while', 'return', &#xA;&#x9;            'include', 'main', 'assert', 'log'} in&#xA;&#x9;        reserved->excludes(self.Name)&#xA;}.status"/>
       <details key="UniqueCircuitNames" value="Tuple {&#xA;&#x9;message : String = 'Two circuits cannot share the same name in the same model.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;Circuit.allInstances()->isUnique(Name)&#xA;}.status"/>
       <details key="CircuitNameIsSet" value="Tuple {&#xA;&#x9;message : String = 'Circuit must have a non-empty name.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Name.oclIsUndefined() and self.Name.size() > 0&#xA;}.status"/>
+      <details key="Bls12381IncompatibleWithSHA256" value="Tuple {&#xA;&#x9;message : String = 'SHA256 is not compatible with bls12_381 curve due to circuit size constraints.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.annotations.Curve = ECurve::bls12_381) implies (self.annotations.HashFunction &lt;> EHashFunction::SHA256)&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="signals" upperBound="-1"
         eType="#//Signal" containment="true" eOpposite="#//Signal/circuit"/>
@@ -177,10 +178,9 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Annotation">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
-      <details key="constraints" value="Bls12381IncompatibleWithSHA256 AnnotationMustHaveContent"/>
+      <details key="constraints" value="AnnotationMustHaveContent"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
-      <details key="Bls12381IncompatibleWithSHA256" value="Tuple {&#xA;&#x9;message : String = 'SHA256 is not compatible with bls12_381 curve due to circuit size constraints.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.Curve = ECurve::bls12_381) implies (self.HashFunction &lt;> EHashFunction::SHA256)&#xA;}.status"/>
       <details key="AnnotationMustHaveContent" value="Tuple {&#xA;&#x9;message : String = 'An annotation must specify at least a Curve or a HashFunction.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Curve.oclIsUndefined() or not self.HashFunction.oclIsUndefined()&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="circuit" lowerBound="1"
@@ -214,7 +214,7 @@
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
       <details key="TargetNameMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'SubCircuitCall must specify a target name.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.TargetName.oclIsUndefined() and self.TargetName.size() > 0&#xA;}.status"/>
-      <details key="TargetMustExist" value="Tuple {&#xA;&#x9;message : String = 'Called sub-circuit does not exist in this circuit.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    not self.TargetName.oclIsUndefined() implies&#xA;&#x9;&#x9;    Circuit.allInstances()->select(c | not c.oclIsKindOf(SubCircuit))&#xA;&#x9;&#x9;        ->exists(root | root.subCircuits->exists(s | s.Name = self.TargetName))&#xA;}.status"/>
+      <details key="TargetMustExist" value="Tuple {&#xA;&#x9;message : String = 'Called sub-circuit does not exist in this circuit.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    not self.TargetName.oclIsUndefined() implies&#xA;&#x9;&#x9;    SubCircuit.allInstances()->exists(s | s.Name = self.TargetName)&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="TargetName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="constraintBlock" lowerBound="1"

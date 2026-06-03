@@ -12,6 +12,8 @@ import java.util.Map;
 import mymetamodel.Annotation;
 import mymetamodel.Circuit;
 import mymetamodel.ConstraintBlock;
+import mymetamodel.ECurve;
+import mymetamodel.EHashFunction;
 import mymetamodel.MymetamodelPackage;
 import mymetamodel.MymetamodelTables;
 import mymetamodel.Signal;
@@ -35,6 +37,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
 
 import org.eclipse.ocl.pivot.evaluation.Executor;
 
+import org.eclipse.ocl.pivot.ids.EnumerationLiteralId;
 import org.eclipse.ocl.pivot.ids.IdResolver;
 import org.eclipse.ocl.pivot.ids.TypeId;
 
@@ -53,12 +56,14 @@ import org.eclipse.ocl.pivot.library.string.StringSizeOperation;
 
 import org.eclipse.ocl.pivot.messages.PivotMessages;
 
+import org.eclipse.ocl.pivot.utilities.ClassUtil;
 import org.eclipse.ocl.pivot.utilities.PivotUtil;
 import org.eclipse.ocl.pivot.utilities.ValueUtil;
 
 import org.eclipse.ocl.pivot.values.IntegerValue;
 import org.eclipse.ocl.pivot.values.InvalidValueException;
 import org.eclipse.ocl.pivot.values.OrderedSetValue;
+import org.eclipse.ocl.pivot.values.SequenceValue;
 import org.eclipse.ocl.pivot.values.SetValue;
 
 import org.eclipse.ocl.pivot.values.SetValue.Accumulator;
@@ -319,6 +324,143 @@ public class CircuitImpl extends MinimalEObjectImpl.Container implements Circuit
 					local_1 = local_0;
 				}
 				final /*@NonInvalid*/ boolean logDiagnostic = CGStringLogDiagnosticOperation.INSTANCE.evaluate(executor, TypeId.BOOLEAN, constraintName, this, (Object)null, diagnostics, context, (Object)null, severity_0, local_1, MymetamodelTables.INT_0).booleanValue();
+				local_2 = logDiagnostic;
+			}
+			return local_2;
+		}
+		catch (Throwable e) {
+			return ValueUtil.validationFailedDiagnostic(constraintName, this, diagnostics, context, e);
+		}
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public boolean Bls12381IncompatibleWithSHA256(final DiagnosticChain diagnostics, final Map<Object, Object> context) {
+		final String constraintName = "Circuit::Bls12381IncompatibleWithSHA256";
+		try {
+			/**
+			 *
+			 * inv Bls12381IncompatibleWithSHA256:
+			 *   let severity : Integer[1] = constraintName.getSeverity()
+			 *   in
+			 *     if severity <= 0
+			 *     then true
+			 *     else
+			 *       let
+			 *         result : OclAny[1] = let status : Boolean[?] = self.annotations.Curve = ECurve::bls12_381 implies self.annotations.HashFunction <> EHashFunction::SHA256
+			 *         in
+			 *           if status = true
+			 *           then true
+			 *           else
+			 *             Tuple{message = 'SHA256 is not compatible with bls12_381 curve due to circuit size constraints.', status = status
+			 *             }
+			 *           endif
+			 *       in
+			 *         constraintName.logDiagnostic(self, null, diagnostics, context, null, severity, result, 0)
+			 *     endif
+			 */
+			final /*@NonInvalid*/ Executor executor = PivotUtil.getExecutor(this, context);
+			final /*@NonInvalid*/ IdResolver idResolver = executor.getIdResolver();
+			final /*@NonInvalid*/ IntegerValue severity_0 = CGStringGetSeverityOperation.INSTANCE.evaluate(executor, MymetamodelPackage.Literals.CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP);
+			final /*@NonInvalid*/ boolean le = OclComparableLessThanEqualOperation.INSTANCE.evaluate(executor, severity_0, MymetamodelTables.INT_0).booleanValue();
+			/*@NonInvalid*/ boolean local_2;
+			if (le) {
+				local_2 = true;
+			}
+			else {
+				/*@Caught*/ Object CAUGHT_local_1;
+				try {
+					/*@Caught*/ Object CAUGHT_eq;
+					try {
+						final /*@NonInvalid*/ List<Annotation> annotations = this.getAnnotations();
+						final /*@NonInvalid*/ OrderedSetValue BOXED_annotations = idResolver.createOrderedSetOfAll(MymetamodelTables.ORD_CLSSid_Annotation, annotations);
+						/*@Thrown*/ org.eclipse.ocl.pivot.values.SequenceValue.Accumulator accumulator = ValueUtil.createSequenceAccumulatorValue(MymetamodelTables.SEQ_ENUMid_ECurve);
+						Iterator<Object> ITERATOR__1 = BOXED_annotations.iterator();
+						/*@Thrown*/ SequenceValue collect;
+						while (true) {
+							if (!ITERATOR__1.hasNext()) {
+								collect = accumulator;
+								break;
+							}
+							/*@NonInvalid*/ Annotation _1 = (Annotation)ITERATOR__1.next();
+							/**
+							 * Curve
+							 */
+							final /*@NonInvalid*/ ECurve Curve = _1.getCurve();
+							final /*@NonInvalid*/ EnumerationLiteralId BOXED_Curve = Curve == null ? null : MymetamodelTables.ENUMid_ECurve.getEnumerationLiteralId(ClassUtil.nonNullState(Curve.getName()));
+							//
+							accumulator.add(BOXED_Curve);
+						}
+						final /*@Thrown*/ boolean eq = collect.equals(MymetamodelTables.ELITid_bls12_381);
+						CAUGHT_eq = eq;
+					}
+					catch (Exception e) {
+						CAUGHT_eq = ValueUtil.createInvalidValue(e);
+					}
+					final /*@Thrown*/ Boolean status;
+					if (CAUGHT_eq == ValueUtil.FALSE_VALUE) {
+						status = ValueUtil.TRUE_VALUE;
+					}
+					else {
+						/*@Caught*/ Object CAUGHT_ne;
+						try {
+							final /*@NonInvalid*/ List<Annotation> annotations_0 = this.getAnnotations();
+							final /*@NonInvalid*/ OrderedSetValue BOXED_annotations_0 = idResolver.createOrderedSetOfAll(MymetamodelTables.ORD_CLSSid_Annotation, annotations_0);
+							/*@Thrown*/ org.eclipse.ocl.pivot.values.SequenceValue.Accumulator accumulator_0 = ValueUtil.createSequenceAccumulatorValue(MymetamodelTables.SEQ_ENUMid_EHashFunction);
+							Iterator<Object> ITERATOR__1_0 = BOXED_annotations_0.iterator();
+							/*@Thrown*/ SequenceValue collect_0;
+							while (true) {
+								if (!ITERATOR__1_0.hasNext()) {
+									collect_0 = accumulator_0;
+									break;
+								}
+								/*@NonInvalid*/ Annotation _1_0 = (Annotation)ITERATOR__1_0.next();
+								/**
+								 * HashFunction
+								 */
+								final /*@NonInvalid*/ EHashFunction HashFunction = _1_0.getHashFunction();
+								final /*@NonInvalid*/ EnumerationLiteralId BOXED_HashFunction = HashFunction == null ? null : MymetamodelTables.ENUMid_EHashFunction.getEnumerationLiteralId(ClassUtil.nonNullState(HashFunction.getName()));
+								//
+								accumulator_0.add(BOXED_HashFunction);
+							}
+							final /*@Thrown*/ boolean ne = !collect_0.equals(MymetamodelTables.ELITid_SHA256);
+							CAUGHT_ne = ne;
+						}
+						catch (Exception e) {
+							CAUGHT_ne = ValueUtil.createInvalidValue(e);
+						}
+						if (CAUGHT_ne == ValueUtil.TRUE_VALUE) {
+							status = ValueUtil.TRUE_VALUE;
+						}
+						else {
+							if (CAUGHT_eq instanceof InvalidValueException) {
+								throw (InvalidValueException)CAUGHT_eq;
+							}
+							if (CAUGHT_ne instanceof InvalidValueException) {
+								throw (InvalidValueException)CAUGHT_ne;
+							}
+							status = ValueUtil.FALSE_VALUE;
+						}
+					}
+					final /*@Thrown*/ boolean eq_0 = status == Boolean.TRUE;
+					/*@Thrown*/ Object local_1;
+					if (eq_0) {
+						local_1 = ValueUtil.TRUE_VALUE;
+					}
+					else {
+						final /*@Thrown*/ TupleValue local_0 = ValueUtil.createTupleOfEach(MymetamodelTables.TUPLid_, MymetamodelTables.STR_SHA256_32_is_32_not_32_compatible_32_with_32_bls12_381_32_curve_32_due_32_to_32_circuit_32_siz, status);
+						local_1 = local_0;
+					}
+					CAUGHT_local_1 = local_1;
+				}
+				catch (Exception e) {
+					CAUGHT_local_1 = ValueUtil.createInvalidValue(e);
+				}
+				final /*@NonInvalid*/ boolean logDiagnostic = CGStringLogDiagnosticOperation.INSTANCE.evaluate(executor, TypeId.BOOLEAN, constraintName, this, (Object)null, diagnostics, context, (Object)null, severity_0, CAUGHT_local_1, MymetamodelTables.INT_0).booleanValue();
 				local_2 = logDiagnostic;
 			}
 			return local_2;
@@ -1035,20 +1177,22 @@ public class CircuitImpl extends MinimalEObjectImpl.Container implements Circuit
 	@SuppressWarnings("unchecked")
 	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
 		switch (operationID) {
-			case MymetamodelPackage.CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP:
-				return HasConstraintBlock((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
 			case MymetamodelPackage.CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP:
 				return UniqueSignalNames((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
-			case MymetamodelPackage.CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP:
-				return NoSelfInclusion((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP:
+				return HasConstraintBlock((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP:
+				return Bls12381IncompatibleWithSHA256((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
 			case MymetamodelPackage.CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP:
 				return CircuitNameIsSet((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
-			case MymetamodelPackage.CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP:
-				return AtLeastOneCircuit((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
-			case MymetamodelPackage.CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP:
-				return UniqueCircuitNames((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
 			case MymetamodelPackage.CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP:
 				return ValidCircuitName((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP:
+				return AtLeastOneCircuit((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP:
+				return NoSelfInclusion((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP:
+				return UniqueCircuitNames((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
 		}
 		return super.eInvoke(operationID, arguments);
 	}
