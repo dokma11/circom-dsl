@@ -3,13 +3,10 @@
 package mymetamodel.impl;
 
 import java.lang.reflect.InvocationTargetException;
-
-import java.util.Iterator;
 import java.util.Map;
 import mymetamodel.ConstraintBlock;
 import mymetamodel.MymetamodelPackage;
 import mymetamodel.MymetamodelTables;
-import mymetamodel.SubCircuit;
 import mymetamodel.SubCircuitCall;
 
 import org.eclipse.emf.common.notify.Notification;
@@ -27,26 +24,18 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import org.eclipse.ocl.pivot.evaluation.Executor;
-
-import org.eclipse.ocl.pivot.ids.IdResolver;
 import org.eclipse.ocl.pivot.ids.TypeId;
-
-import org.eclipse.ocl.pivot.library.classifier.ClassifierAllInstancesOperation;
 import org.eclipse.ocl.pivot.library.oclany.OclComparableGreaterThanOperation;
 import org.eclipse.ocl.pivot.library.oclany.OclComparableLessThanEqualOperation;
 
 import org.eclipse.ocl.pivot.library.string.CGStringGetSeverityOperation;
 import org.eclipse.ocl.pivot.library.string.CGStringLogDiagnosticOperation;
 import org.eclipse.ocl.pivot.library.string.StringSizeOperation;
-
-import org.eclipse.ocl.pivot.messages.PivotMessages;
-
 import org.eclipse.ocl.pivot.utilities.PivotUtil;
 import org.eclipse.ocl.pivot.utilities.ValueUtil;
 
 import org.eclipse.ocl.pivot.values.IntegerValue;
 import org.eclipse.ocl.pivot.values.InvalidValueException;
-import org.eclipse.ocl.pivot.values.SetValue;
 import org.eclipse.ocl.pivot.values.TupleValue;
 
 /**
@@ -287,138 +276,6 @@ public class SubCircuitCallImpl extends MinimalEObjectImpl.Container implements 
 	 * @generated
 	 */
 	@Override
-	public boolean TargetMustExist(final DiagnosticChain diagnostics, final Map<Object, Object> context) {
-		final String constraintName = "SubCircuitCall::TargetMustExist";
-		try {
-			/**
-			 *
-			 * inv TargetMustExist:
-			 *   let severity : Integer[1] = constraintName.getSeverity()
-			 *   in
-			 *     if severity <= 0
-			 *     then true
-			 *     else
-			 *       let
-			 *         result : OclAny[1] = let
-			 *           status : Boolean[?] = not self.TargetName.oclIsUndefined() implies
-			 *           SubCircuit.allInstances()
-			 *           ->exists(s | s.Name = self.TargetName)
-			 *         in
-			 *           if status = true
-			 *           then true
-			 *           else
-			 *             Tuple{message = 'Called sub-circuit does not exist in this circuit.', status = status
-			 *             }
-			 *           endif
-			 *       in
-			 *         constraintName.logDiagnostic(self, null, diagnostics, context, null, severity, result, 0)
-			 *     endif
-			 */
-			final /*@NonInvalid*/ Executor executor = PivotUtil.getExecutor(this, context);
-			final /*@NonInvalid*/ IdResolver idResolver = executor.getIdResolver();
-			final /*@NonInvalid*/ IntegerValue severity_0 = CGStringGetSeverityOperation.INSTANCE.evaluate(executor, MymetamodelPackage.Literals.SUB_CIRCUIT_CALL___TARGET_MUST_EXIST__DIAGNOSTICCHAIN_MAP);
-			final /*@NonInvalid*/ boolean le = OclComparableLessThanEqualOperation.INSTANCE.evaluate(executor, severity_0, MymetamodelTables.INT_0).booleanValue();
-			/*@NonInvalid*/ boolean local_2;
-			if (le) {
-				local_2 = true;
-			}
-			else {
-				/*@Caught*/ Object CAUGHT_local_1;
-				try {
-					final /*@NonInvalid*/ org.eclipse.ocl.pivot.Class TYP_mymetamodel_c_c_SubCircuit_0 = idResolver.getClass(MymetamodelTables.CLSSid_SubCircuit, null);
-					final /*@NonInvalid*/ String TargetName_0 = this.getTargetName();
-					final /*@NonInvalid*/ boolean oclIsUndefined = TargetName_0 == null;
-					final /*@NonInvalid*/ Boolean not;
-					if (!oclIsUndefined) {
-						not = ValueUtil.TRUE_VALUE;
-					}
-					else {
-						if (oclIsUndefined) {
-							not = ValueUtil.FALSE_VALUE;
-						}
-						else {
-							not = null;
-						}
-					}
-					final /*@Thrown*/ Boolean status;
-					if (not == ValueUtil.FALSE_VALUE) {
-						status = ValueUtil.TRUE_VALUE;
-					}
-					else {
-						final /*@NonInvalid*/ SetValue allInstances = ClassifierAllInstancesOperation.INSTANCE.evaluate(executor, MymetamodelTables.SET_CLSSid_SubCircuit, TYP_mymetamodel_c_c_SubCircuit_0);
-						/*@Thrown*/ Object accumulator = ValueUtil.FALSE_VALUE;
-						Iterator<Object> ITERATOR_s = allInstances.iterator();
-						/*@NonInvalid*/ Boolean exists;
-						while (true) {
-							if (!ITERATOR_s.hasNext()) {
-								if (accumulator == ValueUtil.FALSE_VALUE) {
-									exists = ValueUtil.FALSE_VALUE;
-								}
-								else {
-									throw (InvalidValueException)accumulator;
-								}
-								break;
-							}
-							/*@NonInvalid*/ SubCircuit s = (SubCircuit)ITERATOR_s.next();
-							/**
-							 * s.Name = self.TargetName
-							 */
-							final /*@NonInvalid*/ String Name = s.getName();
-							final /*@NonInvalid*/ boolean eq = (Name != null) ? Name.equals(TargetName_0) : (TargetName_0 == null);
-							//
-							if (eq) {					// Normal successful body evaluation result
-								exists = ValueUtil.TRUE_VALUE;
-								break;														// Stop immediately
-							}
-							else if (!eq) {				// Normal unsuccessful body evaluation result
-								;															// Carry on
-							}
-							else {															// Impossible badly typed result
-								accumulator = new InvalidValueException(PivotMessages.NonBooleanBody, "exists");
-							}
-						}
-						if (exists == ValueUtil.TRUE_VALUE) {
-							status = ValueUtil.TRUE_VALUE;
-						}
-						else {
-							if ((not == null) || (exists == null)) {
-								status = null;
-							}
-							else {
-								status = ValueUtil.FALSE_VALUE;
-							}
-						}
-					}
-					final /*@Thrown*/ boolean eq_0 = status == Boolean.TRUE;
-					/*@Thrown*/ Object local_1;
-					if (eq_0) {
-						local_1 = ValueUtil.TRUE_VALUE;
-					}
-					else {
-						final /*@Thrown*/ TupleValue local_0 = ValueUtil.createTupleOfEach(MymetamodelTables.TUPLid_, MymetamodelTables.STR_Called_32_sub_m_circuit_32_does_32_not_32_exist_32_in_32_this_32_circuit, status);
-						local_1 = local_0;
-					}
-					CAUGHT_local_1 = local_1;
-				}
-				catch (Exception e) {
-					CAUGHT_local_1 = ValueUtil.createInvalidValue(e);
-				}
-				final /*@NonInvalid*/ boolean logDiagnostic = CGStringLogDiagnosticOperation.INSTANCE.evaluate(executor, TypeId.BOOLEAN, constraintName, this, (Object)null, diagnostics, context, (Object)null, severity_0, CAUGHT_local_1, MymetamodelTables.INT_0).booleanValue();
-				local_2 = logDiagnostic;
-			}
-			return local_2;
-		}
-		catch (Throwable e) {
-			return ValueUtil.validationFailedDiagnostic(constraintName, this, diagnostics, context, e);
-		}
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
 	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
 			case MymetamodelPackage.SUB_CIRCUIT_CALL__CONSTRAINT_BLOCK:
@@ -536,8 +393,6 @@ public class SubCircuitCallImpl extends MinimalEObjectImpl.Container implements 
 		switch (operationID) {
 			case MymetamodelPackage.SUB_CIRCUIT_CALL___TARGET_NAME_MUST_BE_SET__DIAGNOSTICCHAIN_MAP:
 				return TargetNameMustBeSet((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
-			case MymetamodelPackage.SUB_CIRCUIT_CALL___TARGET_MUST_EXIST__DIAGNOSTICCHAIN_MAP:
-				return TargetMustExist((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
 		}
 		return super.eInvoke(operationID, arguments);
 	}

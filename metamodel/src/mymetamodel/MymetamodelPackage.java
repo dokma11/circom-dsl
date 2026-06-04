@@ -341,31 +341,13 @@ public interface MymetamodelPackage extends EPackage {
 	int CIRCUIT_FEATURE_COUNT = 5;
 
 	/**
-	 * The operation id for the '<em>Unique Signal Names</em>' operation.
+	 * The operation id for the '<em>At Least One Circuit</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP = 0;
-
-	/**
-	 * The operation id for the '<em>Has Constraint Block</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP = 1;
-
-	/**
-	 * The operation id for the '<em>Bls12381 Incompatible With SHA256</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP = 2;
+	int CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP = 0;
 
 	/**
 	 * The operation id for the '<em>Circuit Name Is Set</em>' operation.
@@ -374,25 +356,16 @@ public interface MymetamodelPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP = 3;
+	int CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP = 1;
 
 	/**
-	 * The operation id for the '<em>Valid Circuit Name</em>' operation.
+	 * The operation id for the '<em>Unique Signal Names</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP = 4;
-
-	/**
-	 * The operation id for the '<em>At Least One Circuit</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP = 5;
+	int CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP = 2;
 
 	/**
 	 * The operation id for the '<em>No Self Inclusion</em>' operation.
@@ -401,7 +374,34 @@ public interface MymetamodelPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP = 6;
+	int CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP = 3;
+
+	/**
+	 * The operation id for the '<em>Bls12381 Incompatible With SHA256</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP = 4;
+
+	/**
+	 * The operation id for the '<em>Has Constraint Block</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP = 5;
+
+	/**
+	 * The operation id for the '<em>Valid Circuit Name</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP = 6;
 
 	/**
 	 * The operation id for the '<em>Unique Circuit Names</em>' operation.
@@ -413,13 +413,22 @@ public interface MymetamodelPackage extends EPackage {
 	int CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP = 7;
 
 	/**
+	 * The operation id for the '<em>Target Sub Circuit Must Exist</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CIRCUIT___TARGET_SUB_CIRCUIT_MUST_EXIST__DIAGNOSTICCHAIN_MAP = 8;
+
+	/**
 	 * The number of operations of the '<em>Circuit</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CIRCUIT_OPERATION_COUNT = 8;
+	int CIRCUIT_OPERATION_COUNT = 9;
 
 	/**
 	 * The meta object id for the '{@link mymetamodel.impl.ConstraintBlockImpl <em>Constraint Block</em>}' class.
@@ -1050,31 +1059,13 @@ public interface MymetamodelPackage extends EPackage {
 	int SUB_CIRCUIT_FEATURE_COUNT = CIRCUIT_FEATURE_COUNT + 0;
 
 	/**
-	 * The operation id for the '<em>Unique Signal Names</em>' operation.
+	 * The operation id for the '<em>At Least One Circuit</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SUB_CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP = CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP;
-
-	/**
-	 * The operation id for the '<em>Has Constraint Block</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUB_CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP = CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP;
-
-	/**
-	 * The operation id for the '<em>Bls12381 Incompatible With SHA256</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUB_CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP = CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP;
+	int SUB_CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP = CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP;
 
 	/**
 	 * The operation id for the '<em>Circuit Name Is Set</em>' operation.
@@ -1086,22 +1077,13 @@ public interface MymetamodelPackage extends EPackage {
 	int SUB_CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP = CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP;
 
 	/**
-	 * The operation id for the '<em>Valid Circuit Name</em>' operation.
+	 * The operation id for the '<em>Unique Signal Names</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SUB_CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP = CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP;
-
-	/**
-	 * The operation id for the '<em>At Least One Circuit</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUB_CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP = CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP;
+	int SUB_CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP = CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP;
 
 	/**
 	 * The operation id for the '<em>No Self Inclusion</em>' operation.
@@ -1113,6 +1095,33 @@ public interface MymetamodelPackage extends EPackage {
 	int SUB_CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP = CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP;
 
 	/**
+	 * The operation id for the '<em>Bls12381 Incompatible With SHA256</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUB_CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP = CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP;
+
+	/**
+	 * The operation id for the '<em>Has Constraint Block</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUB_CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP = CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP;
+
+	/**
+	 * The operation id for the '<em>Valid Circuit Name</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUB_CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP = CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP;
+
+	/**
 	 * The operation id for the '<em>Unique Circuit Names</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1120,6 +1129,15 @@ public interface MymetamodelPackage extends EPackage {
 	 * @ordered
 	 */
 	int SUB_CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP = CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP;
+
+	/**
+	 * The operation id for the '<em>Target Sub Circuit Must Exist</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUB_CIRCUIT___TARGET_SUB_CIRCUIT_MUST_EXIST__DIAGNOSTICCHAIN_MAP = CIRCUIT___TARGET_SUB_CIRCUIT_MUST_EXIST__DIAGNOSTICCHAIN_MAP;
 
 	/**
 	 * The operation id for the '<em>Sub Circuit Cannot Contain Sub Circuits</em>' operation.
@@ -1213,22 +1231,13 @@ public interface MymetamodelPackage extends EPackage {
 	int SUB_CIRCUIT_CALL___TARGET_NAME_MUST_BE_SET__DIAGNOSTICCHAIN_MAP = 0;
 
 	/**
-	 * The operation id for the '<em>Target Must Exist</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUB_CIRCUIT_CALL___TARGET_MUST_EXIST__DIAGNOSTICCHAIN_MAP = 1;
-
-	/**
 	 * The number of operations of the '<em>Sub Circuit Call</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SUB_CIRCUIT_CALL_OPERATION_COUNT = 2;
+	int SUB_CIRCUIT_CALL_OPERATION_COUNT = 1;
 
 	/**
 	 * The meta object id for the '{@link mymetamodel.EVisibility <em>EVisibility</em>}' enum.
@@ -1653,6 +1662,16 @@ public interface MymetamodelPackage extends EPackage {
 	 * @generated
 	 */
 	EOperation getCircuit__UniqueCircuitNames__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link mymetamodel.Circuit#TargetSubCircuitMustExist(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Target Sub Circuit Must Exist</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Target Sub Circuit Must Exist</em>' operation.
+	 * @see mymetamodel.Circuit#TargetSubCircuitMustExist(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getCircuit__TargetSubCircuitMustExist__DiagnosticChain_Map();
 
 	/**
 	 * Returns the meta object for the '{@link mymetamodel.Circuit#ValidCircuitName(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Valid Circuit Name</em>}' operation.
@@ -2280,16 +2299,6 @@ public interface MymetamodelPackage extends EPackage {
 	EOperation getSubCircuitCall__TargetNameMustBeSet__DiagnosticChain_Map();
 
 	/**
-	 * Returns the meta object for the '{@link mymetamodel.SubCircuitCall#TargetMustExist(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Target Must Exist</em>}' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the '<em>Target Must Exist</em>' operation.
-	 * @see mymetamodel.SubCircuitCall#TargetMustExist(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
-	 * @generated
-	 */
-	EOperation getSubCircuitCall__TargetMustExist__DiagnosticChain_Map();
-
-	/**
 	 * Returns the meta object for enum '{@link mymetamodel.EVisibility <em>EVisibility</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2655,6 +2664,14 @@ public interface MymetamodelPackage extends EPackage {
 		 * @generated
 		 */
 		EOperation CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP = eINSTANCE.getCircuit__UniqueCircuitNames__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Target Sub Circuit Must Exist</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation CIRCUIT___TARGET_SUB_CIRCUIT_MUST_EXIST__DIAGNOSTICCHAIN_MAP = eINSTANCE.getCircuit__TargetSubCircuitMustExist__DiagnosticChain_Map();
 
 		/**
 		 * The meta object literal for the '<em><b>Valid Circuit Name</b></em>' operation.
@@ -3151,14 +3168,6 @@ public interface MymetamodelPackage extends EPackage {
 		 * @generated
 		 */
 		EOperation SUB_CIRCUIT_CALL___TARGET_NAME_MUST_BE_SET__DIAGNOSTICCHAIN_MAP = eINSTANCE.getSubCircuitCall__TargetNameMustBeSet__DiagnosticChain_Map();
-
-		/**
-		 * The meta object literal for the '<em><b>Target Must Exist</b></em>' operation.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EOperation SUB_CIRCUIT_CALL___TARGET_MUST_EXIST__DIAGNOSTICCHAIN_MAP = eINSTANCE.getSubCircuitCall__TargetMustExist__DiagnosticChain_Map();
 
 		/**
 		 * The meta object literal for the '{@link mymetamodel.EVisibility <em>EVisibility</em>}' enum.

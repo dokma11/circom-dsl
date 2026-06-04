@@ -41,7 +41,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Circuit">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
-      <details key="constraints" value="UniqueSignalNames NoSelfInclusion AtLeastOneCircuit HasConstraintBlock ValidCircuitName UniqueCircuitNames CircuitNameIsSet Bls12381IncompatibleWithSHA256"/>
+      <details key="constraints" value="UniqueSignalNames NoSelfInclusion AtLeastOneCircuit HasConstraintBlock ValidCircuitName UniqueCircuitNames CircuitNameIsSet Bls12381IncompatibleWithSHA256 TargetSubCircuitMustExist"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
       <details key="UniqueSignalNames" value="Tuple {&#xA;&#x9;message : String = 'This name has already been used by another signal in this circuit.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;&#x9;self.signals->isUnique(Name)&#xA;}.status"/>
@@ -52,6 +52,7 @@
       <details key="UniqueCircuitNames" value="Tuple {&#xA;&#x9;message : String = 'Two circuits cannot share the same name in the same model.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;Circuit.allInstances()->isUnique(Name)&#xA;}.status"/>
       <details key="CircuitNameIsSet" value="Tuple {&#xA;&#x9;message : String = 'Circuit must have a non-empty name.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.Name.oclIsUndefined() and self.Name.size() > 0&#xA;}.status"/>
       <details key="Bls12381IncompatibleWithSHA256" value="Tuple {&#xA;&#x9;message : String = 'SHA256 is not compatible with bls12_381 curve due to circuit size constraints.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    (self.annotations.Curve = ECurve::bls12_381) implies (self.annotations.HashFunction &lt;> EHashFunction::SHA256)&#xA;}.status"/>
+      <details key="TargetSubCircuitMustExist" value="Tuple {&#xA;&#x9;message : String = 'Called sub-circuit does not exist.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    self.constraintBlock.subCircuitCalls->forAll(call |&#xA;&#x9;&#x9;        not call.TargetName.oclIsUndefined() implies&#xA;&#x9;&#x9;        self.subCircuits->exists(s | s.Name = call.TargetName)&#xA;&#x9;&#x9;    )&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="signals" upperBound="-1"
         eType="#//Signal" containment="true" eOpposite="#//Signal/circuit"/>
@@ -210,11 +211,10 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="SubCircuitCall">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
-      <details key="constraints" value="TargetNameMustBeSet TargetMustExist"/>
+      <details key="constraints" value="TargetNameMustBeSet"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
       <details key="TargetNameMustBeSet" value="Tuple {&#xA;&#x9;message : String = 'SubCircuitCall must specify a target name.',&#xA;&#x9;status : Boolean = &#xA;    &#x9;&#x9;not self.TargetName.oclIsUndefined() and self.TargetName.size() > 0&#xA;}.status"/>
-      <details key="TargetMustExist" value="Tuple {&#xA;&#x9;message : String = 'Called sub-circuit does not exist in this circuit.',&#xA;&#x9;status : Boolean = &#xA;&#x9;&#x9;    not self.TargetName.oclIsUndefined() implies&#xA;&#x9;&#x9;    SubCircuit.allInstances()->exists(s | s.Name = self.TargetName)&#xA;}.status"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="TargetName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="constraintBlock" lowerBound="1"

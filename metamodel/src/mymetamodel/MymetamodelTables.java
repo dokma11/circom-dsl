@@ -108,7 +108,7 @@ public class MymetamodelTables extends AbstractTables
 	public static final /*@NonInvalid*/ String STR_Array_o_T_44_n_e_32_requires_32_both_32_size_32_and_32_element_32_type = "Array(T,n) requires both size and element type.";
 	public static final /*@NonInvalid*/ String STR_BitWidth_32_should_32_only_32_be_32_set_32_for_32_Bits_o_n_e_32_or_32_unsigned_32_integer_32_type = "BitWidth should only be set for Bits(n) or unsigned integer types.";
 	public static final /*@NonInvalid*/ String STR_Bits_o_n_e_32_type_32_requires_32_bitWidth_32_to_32_be_32_specified_32_and_32_positive = "Bits(n) type requires bitWidth to be specified and positive.";
-	public static final /*@NonInvalid*/ String STR_Called_32_sub_m_circuit_32_does_32_not_32_exist_32_in_32_this_32_circuit = "Called sub-circuit does not exist in this circuit.";
+	public static final /*@NonInvalid*/ String STR_Called_32_sub_m_circuit_32_does_32_not_32_exist = "Called sub-circuit does not exist.";
 	public static final /*@NonInvalid*/ String STR_Circuit_32_must_32_have_32_a_32_non_m_empty_32_name = "Circuit must have a non-empty name.";
 	public static final /*@NonInvalid*/ String STR_Circular_32_sub_m_circuit_32_references_32_are_32_forbidden = "Circular sub-circuit references are forbidden.";
 	public static final /*@NonInvalid*/ String STR_Comparison_32_must_32_have_32_a_32_left_m_hand_32_side = "Comparison must have a left-hand side.";
@@ -194,7 +194,6 @@ public class MymetamodelTables extends AbstractTables
 	public static final /*@NonInvalid*/ CollectionTypeId SEQ_ENUMid_ECurve = TypeId.SEQUENCE.getSpecializedId(MymetamodelTables.ENUMid_ECurve);
 	public static final /*@NonInvalid*/ CollectionTypeId SEQ_ENUMid_EHashFunction = TypeId.SEQUENCE.getSpecializedId(MymetamodelTables.ENUMid_EHashFunction);
 	public static final /*@NonInvalid*/ CollectionTypeId SET_CLSSid_Circuit = TypeId.SET.getSpecializedId(MymetamodelTables.CLSSid_Circuit);
-	public static final /*@NonInvalid*/ CollectionTypeId SET_CLSSid_SubCircuit = TypeId.SET.getSpecializedId(MymetamodelTables.CLSSid_SubCircuit);
 	public static final /*@NonInvalid*/ TupleTypeId TUPLid_ = IdManager.getTupleTypeId("Tuple", MymetamodelTables.PARTid_, MymetamodelTables.PARTid__0);
 	public static final /*@NonInvalid*/ SetValue reserved_0 = ValueUtil.createSetOfEach(MymetamodelTables.SET_PRIMid_String, MymetamodelTables.STR_signal, MymetamodelTables.STR_input, MymetamodelTables.STR_output, MymetamodelTables.STR_public, MymetamodelTables.STR_template, MymetamodelTables.STR_component, MymetamodelTables.STR_parallel, MymetamodelTables.STR_var, MymetamodelTables.STR_if, MymetamodelTables.STR_else, MymetamodelTables.STR_for, MymetamodelTables.STR_while, MymetamodelTables.STR_return, MymetamodelTables.STR_include, MymetamodelTables.STR_main, MymetamodelTables.STR_assert, MymetamodelTables.STR_log);
 
@@ -1566,8 +1565,7 @@ public class MymetamodelTables extends AbstractTables
 	 * The EClasses whose instances should be cached to support allInstances().
 	 */
 	private static final EClass allInstancesEClasses /*@NonNull*/ [] = {
-		MymetamodelPackage.Literals.CIRCUIT,
-		MymetamodelPackage.Literals.SUB_CIRCUIT
+		MymetamodelPackage.Literals.CIRCUIT
 	};
 
 	@Override

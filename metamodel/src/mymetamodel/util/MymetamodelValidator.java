@@ -149,7 +149,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CIRCUIT__HAS_CONSTRAINT_BLOCK = 15;
+	public static final int CIRCUIT__HAS_CONSTRAINT_BLOCK = 19;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Bls12381 Incompatible With SHA256' of 'Circuit'.
@@ -157,7 +157,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CIRCUIT__BLS12381_INCOMPATIBLE_WITH_SHA256 = 16;
+	public static final int CIRCUIT__BLS12381_INCOMPATIBLE_WITH_SHA256 = 18;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Unique Signal Names' of 'Circuit'.
@@ -165,7 +165,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CIRCUIT__UNIQUE_SIGNAL_NAMES = 14;
+	public static final int CIRCUIT__UNIQUE_SIGNAL_NAMES = 16;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'No Self Inclusion' of 'Circuit'.
@@ -173,7 +173,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CIRCUIT__NO_SELF_INCLUSION = 20;
+	public static final int CIRCUIT__NO_SELF_INCLUSION = 17;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Circuit Name Is Set' of 'Circuit'.
@@ -181,7 +181,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CIRCUIT__CIRCUIT_NAME_IS_SET = 17;
+	public static final int CIRCUIT__CIRCUIT_NAME_IS_SET = 15;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'At Least One Circuit' of 'Circuit'.
@@ -189,7 +189,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CIRCUIT__AT_LEAST_ONE_CIRCUIT = 19;
+	public static final int CIRCUIT__AT_LEAST_ONE_CIRCUIT = 14;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Unique Circuit Names' of 'Circuit'.
@@ -200,12 +200,20 @@ public class MymetamodelValidator extends EObjectValidator {
 	public static final int CIRCUIT__UNIQUE_CIRCUIT_NAMES = 21;
 
 	/**
+	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Target Sub Circuit Must Exist' of 'Circuit'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public static final int CIRCUIT__TARGET_SUB_CIRCUIT_MUST_EXIST = 22;
+
+	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Valid Circuit Name' of 'Circuit'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CIRCUIT__VALID_CIRCUIT_NAME = 18;
+	public static final int CIRCUIT__VALID_CIRCUIT_NAME = 20;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Must Have Logic' of 'Constraint Block'.
@@ -213,7 +221,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CONSTRAINT_BLOCK__MUST_HAVE_LOGIC = 22;
+	public static final int CONSTRAINT_BLOCK__MUST_HAVE_LOGIC = 23;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Unique Let Binding Names' of 'Constraint Block'.
@@ -221,7 +229,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CONSTRAINT_BLOCK__UNIQUE_LET_BINDING_NAMES = 23;
+	public static final int CONSTRAINT_BLOCK__UNIQUE_LET_BINDING_NAMES = 24;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Max One Unsafe Block' of 'Constraint Block'.
@@ -229,7 +237,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int CONSTRAINT_BLOCK__MAX_ONE_UNSAFE_BLOCK = 24;
+	public static final int CONSTRAINT_BLOCK__MAX_ONE_UNSAFE_BLOCK = 25;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Rhs Must Be Valid Signal Or Literal' of 'Comparison'.
@@ -237,7 +245,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int COMPARISON__RHS_MUST_BE_VALID_SIGNAL_OR_LITERAL = 25;
+	public static final int COMPARISON__RHS_MUST_BE_VALID_SIGNAL_OR_LITERAL = 26;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Lhs Must Be Set' of 'Comparison'.
@@ -245,7 +253,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int COMPARISON__LHS_MUST_BE_SET = 26;
+	public static final int COMPARISON__LHS_MUST_BE_SET = 27;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Lhs Must Be Valid Signal' of 'Comparison'.
@@ -253,7 +261,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int COMPARISON__LHS_MUST_BE_VALID_SIGNAL = 27;
+	public static final int COMPARISON__LHS_MUST_BE_VALID_SIGNAL = 28;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Non Equality Requires Typed Signal' of 'Comparison'.
@@ -261,7 +269,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int COMPARISON__NON_EQUALITY_REQUIRES_TYPED_SIGNAL = 28;
+	public static final int COMPARISON__NON_EQUALITY_REQUIRES_TYPED_SIGNAL = 29;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Rhs Must Be Set' of 'Comparison'.
@@ -269,7 +277,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int COMPARISON__RHS_MUST_BE_SET = 29;
+	public static final int COMPARISON__RHS_MUST_BE_SET = 30;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Operation Must Be Set' of 'Comparison'.
@@ -277,7 +285,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int COMPARISON__OPERATION_MUST_BE_SET = 30;
+	public static final int COMPARISON__OPERATION_MUST_BE_SET = 31;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Same Type Comparison' of 'Comparison'.
@@ -285,7 +293,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int COMPARISON__SAME_TYPE_COMPARISON = 31;
+	public static final int COMPARISON__SAME_TYPE_COMPARISON = 32;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Mux Branches Are Valid' of 'Mux Expression'.
@@ -293,7 +301,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int MUX_EXPRESSION__MUX_BRANCHES_ARE_VALID = 32;
+	public static final int MUX_EXPRESSION__MUX_BRANCHES_ARE_VALID = 33;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Mux Condition Must Be Bool' of 'Mux Expression'.
@@ -301,7 +309,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int MUX_EXPRESSION__MUX_CONDITION_MUST_BE_BOOL = 33;
+	public static final int MUX_EXPRESSION__MUX_CONDITION_MUST_BE_BOOL = 34;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Mux Condition Must Be Set' of 'Mux Expression'.
@@ -309,7 +317,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int MUX_EXPRESSION__MUX_CONDITION_MUST_BE_SET = 34;
+	public static final int MUX_EXPRESSION__MUX_CONDITION_MUST_BE_SET = 35;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Useful Mux' of 'Mux Expression'.
@@ -317,7 +325,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int MUX_EXPRESSION__USEFUL_MUX = 35;
+	public static final int MUX_EXPRESSION__USEFUL_MUX = 36;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Mux Branches Must Be Set' of 'Mux Expression'.
@@ -325,7 +333,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int MUX_EXPRESSION__MUX_BRANCHES_MUST_BE_SET = 36;
+	public static final int MUX_EXPRESSION__MUX_BRANCHES_MUST_BE_SET = 37;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Let No Reserved Keywords' of 'Let Binding'.
@@ -333,7 +341,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int LET_BINDING__LET_NO_RESERVED_KEYWORDS = 37;
+	public static final int LET_BINDING__LET_NO_RESERVED_KEYWORDS = 38;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Unique Let Name' of 'Let Binding'.
@@ -341,7 +349,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int LET_BINDING__UNIQUE_LET_NAME = 38;
+	public static final int LET_BINDING__UNIQUE_LET_NAME = 39;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Let Name Must Be Set' of 'Let Binding'.
@@ -349,7 +357,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int LET_BINDING__LET_NAME_MUST_BE_SET = 39;
+	public static final int LET_BINDING__LET_NAME_MUST_BE_SET = 40;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Let Value Must Be Set' of 'Let Binding'.
@@ -357,7 +365,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int LET_BINDING__LET_VALUE_MUST_BE_SET = 40;
+	public static final int LET_BINDING__LET_VALUE_MUST_BE_SET = 41;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Must Explain Unsafe' of 'Unsafe Block'.
@@ -365,7 +373,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int UNSAFE_BLOCK__MUST_EXPLAIN_UNSAFE = 41;
+	public static final int UNSAFE_BLOCK__MUST_EXPLAIN_UNSAFE = 42;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Annotation Must Have Content' of 'Annotation'.
@@ -373,7 +381,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int ANNOTATION__ANNOTATION_MUST_HAVE_CONTENT = 42;
+	public static final int ANNOTATION__ANNOTATION_MUST_HAVE_CONTENT = 43;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Sub Circuit Cannot Contain Sub Circuits' of 'Sub Circuit'.
@@ -381,7 +389,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int SUB_CIRCUIT__SUB_CIRCUIT_CANNOT_CONTAIN_SUB_CIRCUITS = 43;
+	public static final int SUB_CIRCUIT__SUB_CIRCUIT_CANNOT_CONTAIN_SUB_CIRCUITS = 44;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Sub Circuit Cannot Call Itself' of 'Sub Circuit'.
@@ -389,7 +397,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int SUB_CIRCUIT__SUB_CIRCUIT_CANNOT_CALL_ITSELF = 44;
+	public static final int SUB_CIRCUIT__SUB_CIRCUIT_CANNOT_CALL_ITSELF = 45;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'No Mutual Recursion' of 'Sub Circuit'.
@@ -397,7 +405,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int SUB_CIRCUIT__NO_MUTUAL_RECURSION = 45;
+	public static final int SUB_CIRCUIT__NO_MUTUAL_RECURSION = 46;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'No Indirect Recursion' of 'Sub Circuit'.
@@ -405,7 +413,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int SUB_CIRCUIT__NO_INDIRECT_RECURSION = 46;
+	public static final int SUB_CIRCUIT__NO_INDIRECT_RECURSION = 47;
 
 	/**
 	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Target Name Must Be Set' of 'Sub Circuit Call'.
@@ -413,15 +421,7 @@ public class MymetamodelValidator extends EObjectValidator {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public static final int SUB_CIRCUIT_CALL__TARGET_NAME_MUST_BE_SET = 47;
-
-	/**
-	 * The {@link org.eclipse.emf.common.util.Diagnostic#getCode() code} for constraint 'Target Must Exist' of 'Sub Circuit Call'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public static final int SUB_CIRCUIT_CALL__TARGET_MUST_EXIST = 48;
+	public static final int SUB_CIRCUIT_CALL__TARGET_NAME_MUST_BE_SET = 48;
 
 	/**
 	 * A constant with a fixed name that can be used as the base value for additional hand written constants.
@@ -682,15 +682,26 @@ public class MymetamodelValidator extends EObjectValidator {
 		if (result || diagnostics != null) result &= validate_UniqueID(circuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validate_EveryKeyUnique(circuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validate_EveryMapEntryUnique(circuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_UniqueCircuitNames(circuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_UniqueSignalNames(circuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_HasConstraintBlock(circuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_Bls12381IncompatibleWithSHA256(circuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_CircuitNameIsSet(circuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_ValidCircuitName(circuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_TargetSubCircuitMustExist(circuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validateCircuit_AtLeastOneCircuit(circuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_CircuitNameIsSet(circuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_UniqueSignalNames(circuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validateCircuit_NoSelfInclusion(circuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_Bls12381IncompatibleWithSHA256(circuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_HasConstraintBlock(circuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_ValidCircuitName(circuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_UniqueCircuitNames(circuit, diagnostics, context);
 		return result;
+	}
+
+	/**
+	 * Validates the TargetSubCircuitMustExist constraint of '<em>Circuit</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public boolean validateCircuit_TargetSubCircuitMustExist(Circuit circuit, DiagnosticChain diagnostics, Map<Object, Object> context) {
+		return circuit.TargetSubCircuitMustExist(diagnostics, context);
 	}
 
 	/**
@@ -1127,14 +1138,15 @@ public class MymetamodelValidator extends EObjectValidator {
 		if (result || diagnostics != null) result &= validate_UniqueID(subCircuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validate_EveryKeyUnique(subCircuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validate_EveryMapEntryUnique(subCircuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_UniqueCircuitNames(subCircuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_UniqueSignalNames(subCircuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_HasConstraintBlock(subCircuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_Bls12381IncompatibleWithSHA256(subCircuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_CircuitNameIsSet(subCircuit, diagnostics, context);
-		if (result || diagnostics != null) result &= validateCircuit_ValidCircuitName(subCircuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_TargetSubCircuitMustExist(subCircuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validateCircuit_AtLeastOneCircuit(subCircuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_CircuitNameIsSet(subCircuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_UniqueSignalNames(subCircuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validateCircuit_NoSelfInclusion(subCircuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_Bls12381IncompatibleWithSHA256(subCircuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_HasConstraintBlock(subCircuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_ValidCircuitName(subCircuit, diagnostics, context);
+		if (result || diagnostics != null) result &= validateCircuit_UniqueCircuitNames(subCircuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validateSubCircuit_NoIndirectRecursion(subCircuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validateSubCircuit_SubCircuitCannotContainSubCircuits(subCircuit, diagnostics, context);
 		if (result || diagnostics != null) result &= validateSubCircuit_SubCircuitCannotCallItself(subCircuit, diagnostics, context);
@@ -1197,19 +1209,8 @@ public class MymetamodelValidator extends EObjectValidator {
 		if (result || diagnostics != null) result &= validate_UniqueID(subCircuitCall, diagnostics, context);
 		if (result || diagnostics != null) result &= validate_EveryKeyUnique(subCircuitCall, diagnostics, context);
 		if (result || diagnostics != null) result &= validate_EveryMapEntryUnique(subCircuitCall, diagnostics, context);
-		if (result || diagnostics != null) result &= validateSubCircuitCall_TargetMustExist(subCircuitCall, diagnostics, context);
 		if (result || diagnostics != null) result &= validateSubCircuitCall_TargetNameMustBeSet(subCircuitCall, diagnostics, context);
 		return result;
-	}
-
-	/**
-	 * Validates the TargetMustExist constraint of '<em>Sub Circuit Call</em>'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public boolean validateSubCircuitCall_TargetMustExist(SubCircuitCall subCircuitCall, DiagnosticChain diagnostics, Map<Object, Object> context) {
-		return subCircuitCall.TargetMustExist(diagnostics, context);
 	}
 
 	/**

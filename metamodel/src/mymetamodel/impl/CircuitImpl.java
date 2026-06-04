@@ -19,6 +19,7 @@ import mymetamodel.MymetamodelTables;
 import mymetamodel.Signal;
 import mymetamodel.SubCircuit;
 
+import mymetamodel.SubCircuitCall;
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
 
@@ -962,6 +963,190 @@ public class CircuitImpl extends MinimalEObjectImpl.Container implements Circuit
 	 * @generated
 	 */
 	@Override
+	public boolean TargetSubCircuitMustExist(final DiagnosticChain diagnostics, final Map<Object, Object> context) {
+		final String constraintName = "Circuit::TargetSubCircuitMustExist";
+		try {
+			/**
+			 *
+			 * inv TargetSubCircuitMustExist:
+			 *   let severity : Integer[1] = constraintName.getSeverity()
+			 *   in
+			 *     if severity <= 0
+			 *     then true
+			 *     else
+			 *       let
+			 *         result : OclAny[1] = let
+			 *           status : Boolean[?] = self.constraintBlock.subCircuitCalls->forAll(call |
+			 *             not call.TargetName.oclIsUndefined() implies
+			 *             self.subCircuits->exists(s | s.Name = call.TargetName))
+			 *         in
+			 *           if status = true
+			 *           then true
+			 *           else
+			 *             Tuple{message = 'Called sub-circuit does not exist.', status = status
+			 *             }
+			 *           endif
+			 *       in
+			 *         constraintName.logDiagnostic(self, null, diagnostics, context, null, severity, result, 0)
+			 *     endif
+			 */
+			final /*@NonInvalid*/ Executor executor = PivotUtil.getExecutor(this, context);
+			final /*@NonInvalid*/ IdResolver idResolver = executor.getIdResolver();
+			final /*@NonInvalid*/ IntegerValue severity_0 = CGStringGetSeverityOperation.INSTANCE.evaluate(executor, MymetamodelPackage.Literals.CIRCUIT___TARGET_SUB_CIRCUIT_MUST_EXIST__DIAGNOSTICCHAIN_MAP);
+			final /*@NonInvalid*/ boolean le = OclComparableLessThanEqualOperation.INSTANCE.evaluate(executor, severity_0, MymetamodelTables.INT_0).booleanValue();
+			/*@NonInvalid*/ boolean local_2;
+			if (le) {
+				local_2 = true;
+			}
+			else {
+				/*@Caught*/ Object CAUGHT_local_1;
+				try {
+					final /*@NonInvalid*/ ConstraintBlock constraintBlock = this.getConstraintBlock();
+					final /*@NonInvalid*/ List<SubCircuitCall> subCircuitCalls = constraintBlock.getSubCircuitCalls();
+					final /*@NonInvalid*/ OrderedSetValue BOXED_subCircuitCalls = idResolver.createOrderedSetOfAll(MymetamodelTables.ORD_CLSSid_SubCircuitCall, subCircuitCalls);
+					/*@Thrown*/ Object accumulator = ValueUtil.TRUE_VALUE;
+					Iterator<Object> ITERATOR_call = BOXED_subCircuitCalls.iterator();
+					/*@Thrown*/ Boolean status;
+					while (true) {
+						if (!ITERATOR_call.hasNext()) {
+							if (accumulator == null) {
+								status = null;
+							}
+							else if (accumulator == ValueUtil.TRUE_VALUE) {
+								status = ValueUtil.TRUE_VALUE;
+							}
+							else {
+								throw (InvalidValueException)accumulator;
+							}
+							break;
+						}
+						/*@NonInvalid*/ SubCircuitCall call = (SubCircuitCall)ITERATOR_call.next();
+						/**
+						 *
+						 * not call.TargetName.oclIsUndefined() implies
+						 * self.subCircuits->exists(s | s.Name = call.TargetName)
+						 */
+						/*@Caught*/ Object CAUGHT_implies;
+						try {
+							final /*@NonInvalid*/ String TargetName_0 = call.getTargetName();
+							final /*@NonInvalid*/ boolean oclIsUndefined = TargetName_0 == null;
+							final /*@NonInvalid*/ Boolean not;
+							if (!oclIsUndefined) {
+								not = ValueUtil.TRUE_VALUE;
+							}
+							else {
+								if (oclIsUndefined) {
+									not = ValueUtil.FALSE_VALUE;
+								}
+								else {
+									not = null;
+								}
+							}
+							final /*@Thrown*/ Boolean implies;
+							if (not == ValueUtil.FALSE_VALUE) {
+								implies = ValueUtil.TRUE_VALUE;
+							}
+							else {
+								final /*@NonInvalid*/ List<SubCircuit> subCircuits = this.getSubCircuits();
+								final /*@NonInvalid*/ OrderedSetValue BOXED_subCircuits = idResolver.createOrderedSetOfAll(MymetamodelTables.ORD_CLSSid_SubCircuit, subCircuits);
+								/*@Thrown*/ Object accumulator_0 = ValueUtil.FALSE_VALUE;
+								Iterator<Object> ITERATOR_s = BOXED_subCircuits.iterator();
+								/*@NonInvalid*/ Boolean exists;
+								while (true) {
+									if (!ITERATOR_s.hasNext()) {
+										if (accumulator_0 == ValueUtil.FALSE_VALUE) {
+											exists = ValueUtil.FALSE_VALUE;
+										}
+										else {
+											throw (InvalidValueException)accumulator_0;
+										}
+										break;
+									}
+									/*@NonInvalid*/ SubCircuit s = (SubCircuit)ITERATOR_s.next();
+									/**
+									 * s.Name = call.TargetName
+									 */
+									final /*@NonInvalid*/ String Name = s.getName();
+									final /*@NonInvalid*/ boolean eq = (Name != null) ? Name.equals(TargetName_0) : (TargetName_0 == null);
+									//
+									if (eq) {					// Normal successful body evaluation result
+										exists = ValueUtil.TRUE_VALUE;
+										break;														// Stop immediately
+									}
+									else if (!eq) {				// Normal unsuccessful body evaluation result
+										;															// Carry on
+									}
+									else {															// Impossible badly typed result
+										accumulator_0 = new InvalidValueException(PivotMessages.NonBooleanBody, "exists");
+									}
+								}
+								if (exists == ValueUtil.TRUE_VALUE) {
+									implies = ValueUtil.TRUE_VALUE;
+								}
+								else {
+									if ((not == null) || (exists == null)) {
+										implies = null;
+									}
+									else {
+										implies = ValueUtil.FALSE_VALUE;
+									}
+								}
+							}
+							CAUGHT_implies = implies;
+						}
+						catch (Exception e) {
+							CAUGHT_implies = ValueUtil.createInvalidValue(e);
+						}
+						//
+						if (CAUGHT_implies == ValueUtil.FALSE_VALUE) {					// Normal unsuccessful body evaluation result
+							status = ValueUtil.FALSE_VALUE;
+							break;														// Stop immediately
+						}
+						else if (CAUGHT_implies == ValueUtil.TRUE_VALUE) {				// Normal successful body evaluation result
+							;															// Carry on
+						}
+						else if (CAUGHT_implies == null) {								// Abnormal null body evaluation result
+							if (accumulator == ValueUtil.TRUE_VALUE) {
+								accumulator = null;										// Cache a null failure
+							}
+						}
+						else if (CAUGHT_implies instanceof InvalidValueException) {		// Abnormal exception evaluation result
+							accumulator = CAUGHT_implies;									// Cache an exception failure
+						}
+						else {															// Impossible badly typed result
+							accumulator = new InvalidValueException(PivotMessages.NonBooleanBody, "forAll");
+						}
+					}
+					final /*@Thrown*/ boolean eq_0 = status == Boolean.TRUE;
+					/*@Thrown*/ Object local_1;
+					if (eq_0) {
+						local_1 = ValueUtil.TRUE_VALUE;
+					}
+					else {
+						final /*@Thrown*/ TupleValue local_0 = ValueUtil.createTupleOfEach(MymetamodelTables.TUPLid_, MymetamodelTables.STR_Called_32_sub_m_circuit_32_does_32_not_32_exist, status);
+						local_1 = local_0;
+					}
+					CAUGHT_local_1 = local_1;
+				}
+				catch (Exception e) {
+					CAUGHT_local_1 = ValueUtil.createInvalidValue(e);
+				}
+				final /*@NonInvalid*/ boolean logDiagnostic = CGStringLogDiagnosticOperation.INSTANCE.evaluate(executor, TypeId.BOOLEAN, constraintName, this, (Object)null, diagnostics, context, (Object)null, severity_0, CAUGHT_local_1, MymetamodelTables.INT_0).booleanValue();
+				local_2 = logDiagnostic;
+			}
+			return local_2;
+		}
+		catch (Throwable e) {
+			return ValueUtil.validationFailedDiagnostic(constraintName, this, diagnostics, context, e);
+		}
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public boolean ValidCircuitName(final DiagnosticChain diagnostics, final Map<Object, Object> context) {
 		final String constraintName = "Circuit::ValidCircuitName";
 		try {
@@ -1177,22 +1362,24 @@ public class CircuitImpl extends MinimalEObjectImpl.Container implements Circuit
 	@SuppressWarnings("unchecked")
 	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
 		switch (operationID) {
-			case MymetamodelPackage.CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP:
-				return UniqueSignalNames((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
-			case MymetamodelPackage.CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP:
-				return HasConstraintBlock((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
-			case MymetamodelPackage.CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP:
-				return Bls12381IncompatibleWithSHA256((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
-			case MymetamodelPackage.CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP:
-				return CircuitNameIsSet((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
-			case MymetamodelPackage.CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP:
-				return ValidCircuitName((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
 			case MymetamodelPackage.CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP:
 				return AtLeastOneCircuit((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP:
+				return CircuitNameIsSet((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP:
+				return UniqueSignalNames((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
 			case MymetamodelPackage.CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP:
 				return NoSelfInclusion((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP:
+				return Bls12381IncompatibleWithSHA256((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP:
+				return HasConstraintBlock((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP:
+				return ValidCircuitName((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
 			case MymetamodelPackage.CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP:
 				return UniqueCircuitNames((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case MymetamodelPackage.CIRCUIT___TARGET_SUB_CIRCUIT_MUST_EXIST__DIAGNOSTICCHAIN_MAP:
+				return TargetSubCircuitMustExist((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
 		}
 		return super.eInvoke(operationID, arguments);
 	}
