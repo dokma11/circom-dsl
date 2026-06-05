@@ -510,7 +510,7 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 	 */
 	@Override
 	public EOperation getCircuit__HasConstraintBlock__DiagnosticChain_Map() {
-		return circuitEClass.getEOperations().get(0);
+		return circuitEClass.getEOperations().get(5);
 	}
 
 	/**
@@ -519,37 +519,7 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 	 * @generated
 	 */
 	@Override
-	public EOperation getCircuit__UniqueSignalNames__DiagnosticChain_Map() {
-		return circuitEClass.getEOperations().get(1);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public EOperation getCircuit__NoSelfInclusion__DiagnosticChain_Map() {
-		return circuitEClass.getEOperations().get(2);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public EOperation getCircuit__CircuitNameIsSet__DiagnosticChain_Map() {
-		return circuitEClass.getEOperations().get(3);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public EOperation getCircuit__AtLeastOneCircuit__DiagnosticChain_Map() {
+	public EOperation getCircuit__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map() {
 		return circuitEClass.getEOperations().get(4);
 	}
 
@@ -559,8 +529,58 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 	 * @generated
 	 */
 	@Override
+	public EOperation getCircuit__UniqueSignalNames__DiagnosticChain_Map() {
+		return circuitEClass.getEOperations().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getCircuit__NoSelfInclusion__DiagnosticChain_Map() {
+		return circuitEClass.getEOperations().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getCircuit__CircuitNameIsSet__DiagnosticChain_Map() {
+		return circuitEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getCircuit__AtLeastOneCircuit__DiagnosticChain_Map() {
+		return circuitEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EOperation getCircuit__UniqueCircuitNames__DiagnosticChain_Map() {
-		return circuitEClass.getEOperations().get(5);
+		return circuitEClass.getEOperations().get(7);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getCircuit__TargetSubCircuitMustExist__DiagnosticChain_Map() {
+		return circuitEClass.getEOperations().get(8);
 	}
 
 	/**
@@ -1079,16 +1099,6 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 	 * @generated
 	 */
 	@Override
-	public EOperation getAnnotation__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map() {
-		return annotationEClass.getEOperations().get(1);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
 	public EClass getSubCircuit() {
 		return subCircuitEClass;
 	}
@@ -1171,16 +1181,6 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 	@Override
 	public EOperation getSubCircuitCall__TargetNameMustBeSet__DiagnosticChain_Map() {
 		return subCircuitCallEClass.getEOperations().get(0);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public EOperation getSubCircuitCall__TargetMustExist__DiagnosticChain_Map() {
-		return subCircuitCallEClass.getEOperations().get(1);
 	}
 
 	/**
@@ -1301,13 +1301,15 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		createEReference(circuitEClass, CIRCUIT__ANNOTATIONS);
 		createEReference(circuitEClass, CIRCUIT__SUB_CIRCUITS);
 		createEAttribute(circuitEClass, CIRCUIT__NAME);
-		createEOperation(circuitEClass, CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP);
+		createEOperation(circuitEClass, CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP);
+		createEOperation(circuitEClass, CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP);
 		createEOperation(circuitEClass, CIRCUIT___UNIQUE_SIGNAL_NAMES__DIAGNOSTICCHAIN_MAP);
 		createEOperation(circuitEClass, CIRCUIT___NO_SELF_INCLUSION__DIAGNOSTICCHAIN_MAP);
-		createEOperation(circuitEClass, CIRCUIT___CIRCUIT_NAME_IS_SET__DIAGNOSTICCHAIN_MAP);
-		createEOperation(circuitEClass, CIRCUIT___AT_LEAST_ONE_CIRCUIT__DIAGNOSTICCHAIN_MAP);
-		createEOperation(circuitEClass, CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP);
+		createEOperation(circuitEClass, CIRCUIT___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP);
+		createEOperation(circuitEClass, CIRCUIT___HAS_CONSTRAINT_BLOCK__DIAGNOSTICCHAIN_MAP);
 		createEOperation(circuitEClass, CIRCUIT___VALID_CIRCUIT_NAME__DIAGNOSTICCHAIN_MAP);
+		createEOperation(circuitEClass, CIRCUIT___UNIQUE_CIRCUIT_NAMES__DIAGNOSTICCHAIN_MAP);
+		createEOperation(circuitEClass, CIRCUIT___TARGET_SUB_CIRCUIT_MUST_EXIST__DIAGNOSTICCHAIN_MAP);
 
 		constraintBlockEClass = createEClass(CONSTRAINT_BLOCK);
 		createEReference(constraintBlockEClass, CONSTRAINT_BLOCK__CIRCUIT);
@@ -1364,7 +1366,6 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		createEAttribute(annotationEClass, ANNOTATION__CURVE);
 		createEAttribute(annotationEClass, ANNOTATION__HASH_FUNCTION);
 		createEOperation(annotationEClass, ANNOTATION___ANNOTATION_MUST_HAVE_CONTENT__DIAGNOSTICCHAIN_MAP);
-		createEOperation(annotationEClass, ANNOTATION___BLS12381_INCOMPATIBLE_WITH_SHA256__DIAGNOSTICCHAIN_MAP);
 
 		subCircuitEClass = createEClass(SUB_CIRCUIT);
 		createEOperation(subCircuitEClass, SUB_CIRCUIT___SUB_CIRCUIT_CANNOT_CONTAIN_SUB_CIRCUITS__DIAGNOSTICCHAIN_MAP);
@@ -1376,7 +1377,6 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		createEAttribute(subCircuitCallEClass, SUB_CIRCUIT_CALL__TARGET_NAME);
 		createEReference(subCircuitCallEClass, SUB_CIRCUIT_CALL__CONSTRAINT_BLOCK);
 		createEOperation(subCircuitCallEClass, SUB_CIRCUIT_CALL___TARGET_NAME_MUST_BE_SET__DIAGNOSTICCHAIN_MAP);
-		createEOperation(subCircuitCallEClass, SUB_CIRCUIT_CALL___TARGET_MUST_EXIST__DIAGNOSTICCHAIN_MAP);
 
 		// Create enums
 		eVisibilityEEnum = createEEnum(EVISIBILITY);
@@ -1552,7 +1552,16 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		initEReference(getCircuit_SubCircuits(), this.getSubCircuit(), null, "subCircuits", null, 0, -1, Circuit.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getCircuit_Name(), ecorePackage.getEString(), "Name", null, 0, 1, Circuit.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		op = initEOperation(getCircuit__HasConstraintBlock__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "HasConstraintBlock", 0, 1, IS_UNIQUE, IS_ORDERED);
+		op = initEOperation(getCircuit__AtLeastOneCircuit__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "AtLeastOneCircuit", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getCircuit__CircuitNameIsSet__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "CircuitNameIsSet", 0, 1, IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
 		g1 = createEGenericType(ecorePackage.getEMap());
 		g2 = createEGenericType(ecorePackage.getEJavaObject());
@@ -1579,7 +1588,7 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		g1.getETypeArguments().add(g2);
 		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
 
-		op = initEOperation(getCircuit__CircuitNameIsSet__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "CircuitNameIsSet", 0, 1, IS_UNIQUE, IS_ORDERED);
+		op = initEOperation(getCircuit__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "Bls12381IncompatibleWithSHA256", 0, 1, IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
 		g1 = createEGenericType(ecorePackage.getEMap());
 		g2 = createEGenericType(ecorePackage.getEJavaObject());
@@ -1588,7 +1597,16 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		g1.getETypeArguments().add(g2);
 		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
 
-		op = initEOperation(getCircuit__AtLeastOneCircuit__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "AtLeastOneCircuit", 0, 1, IS_UNIQUE, IS_ORDERED);
+		op = initEOperation(getCircuit__HasConstraintBlock__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "HasConstraintBlock", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getCircuit__ValidCircuitName__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "ValidCircuitName", 0, 1, IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
 		g1 = createEGenericType(ecorePackage.getEMap());
 		g2 = createEGenericType(ecorePackage.getEJavaObject());
@@ -1606,7 +1624,7 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		g1.getETypeArguments().add(g2);
 		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
 
-		op = initEOperation(getCircuit__ValidCircuitName__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "ValidCircuitName", 0, 1, IS_UNIQUE, IS_ORDERED);
+		op = initEOperation(getCircuit__TargetSubCircuitMustExist__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "TargetSubCircuitMustExist", 0, 1, IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
 		g1 = createEGenericType(ecorePackage.getEMap());
 		g2 = createEGenericType(ecorePackage.getEJavaObject());
@@ -1839,15 +1857,6 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		g1.getETypeArguments().add(g2);
 		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
 
-		op = initEOperation(getAnnotation__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "Bls12381IncompatibleWithSHA256", 0, 1, IS_UNIQUE, IS_ORDERED);
-		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
-		g1 = createEGenericType(ecorePackage.getEMap());
-		g2 = createEGenericType(ecorePackage.getEJavaObject());
-		g1.getETypeArguments().add(g2);
-		g2 = createEGenericType(ecorePackage.getEJavaObject());
-		g1.getETypeArguments().add(g2);
-		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
-
 		initEClass(subCircuitEClass, SubCircuit.class, "SubCircuit", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
 		op = initEOperation(getSubCircuit__SubCircuitCannotContainSubCircuits__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "SubCircuitCannotContainSubCircuits", 0, 1, IS_UNIQUE, IS_ORDERED);
@@ -1891,15 +1900,6 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		initEReference(getSubCircuitCall_ConstraintBlock(), this.getConstraintBlock(), this.getConstraintBlock_SubCircuitCalls(), "constraintBlock", null, 1, 1, SubCircuitCall.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		op = initEOperation(getSubCircuitCall__TargetNameMustBeSet__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "TargetNameMustBeSet", 0, 1, IS_UNIQUE, IS_ORDERED);
-		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
-		g1 = createEGenericType(ecorePackage.getEMap());
-		g2 = createEGenericType(ecorePackage.getEJavaObject());
-		g1.getETypeArguments().add(g2);
-		g2 = createEGenericType(ecorePackage.getEJavaObject());
-		g1.getETypeArguments().add(g2);
-		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
-
-		op = initEOperation(getSubCircuitCall__TargetMustExist__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "TargetMustExist", 0, 1, IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
 		g1 = createEGenericType(ecorePackage.getEMap());
 		g2 = createEGenericType(ecorePackage.getEJavaObject());
@@ -1978,7 +1978,7 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		  (circuitEClass,
 		   source,
 		   new String[] {
-			   "constraints", "ValidCircuitName"
+			   "constraints", "TargetSubCircuitMustExist"
 		   });
 		addAnnotation
 		  (constraintBlockEClass,
@@ -2014,7 +2014,7 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		  (annotationEClass,
 		   source,
 		   new String[] {
-			   "constraints", "Bls12381IncompatibleWithSHA256"
+			   "constraints", "AnnotationMustHaveContent"
 		   });
 		addAnnotation
 		  (subCircuitEClass,
@@ -2026,7 +2026,7 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		  (subCircuitCallEClass,
 		   source,
 		   new String[] {
-			   "constraints", "TargetMustExist"
+			   "constraints", "TargetNameMustBeSet"
 		   });
 	}
 
@@ -2096,7 +2096,7 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		  (getSignal__BitWidthMatchesUnsignedType__DiagnosticChain_Map(),
 		   source,
 		   new String[] {
-			   "body", "Tuple {\n\tmessage : String = \n\t\t  \'BitWidth must match the declared type.\',\n\tstatus : Boolean = \n\t\t    (self.Type = ESignalType::u8   implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 8))   and\n\t\t    (self.Type = ESignalType::u16  implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 16))  and\n\t\t    (self.Type = ESignalType::u32  implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 32))  and\n\t\t    (self.Type = ESignalType::u64  implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 64))  and\n\t\t    (self.Type = ESignalType::u128 implies (not self.BitWidth.oclIsUndefined() and self.BitWidth = 128)) and\n\t\t    (self.Type = ESignalType::Bits implies (not self.BitWidth.oclIsUndefined() and self.BitWidth > 0))\n}.status"
+			   "body", "Tuple {\n\tmessage : String = \'If specified, BitWidth must match the declared type.\',\n\tstatus : Boolean = \n\t\t    (self.Type = ESignalType::u8   and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 8)   and\n\t\t    (self.Type = ESignalType::u16  and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 16)  and\n\t\t    (self.Type = ESignalType::u32  and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 32)  and\n\t\t    (self.Type = ESignalType::u64  and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 64)  and\n\t\t    (self.Type = ESignalType::u128 and not self.BitWidth.oclIsUndefined() implies self.BitWidth = 128) and\n\t\t    (self.Type = ESignalType::Bits implies (not self.BitWidth.oclIsUndefined() and self.BitWidth > 0))\n}.status"
 		   });
 		addAnnotation
 		  (getSignal__NameIsSet__DiagnosticChain_Map(),
@@ -2117,10 +2117,16 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 			   "body", "Tuple {\n\tmessage : String = \'Signal is declared but never referenced in any constraint.\',\n\tstatus : Boolean = \n\t\t    self.Direction = EDirection::Output or\n\t\t    (let inComparison = self.circuit.constraintBlock.comparisons\n\t\t        ->exists(c | c.Lhs = self.Name or c.Rhs = self.Name) in\n\t\t    let inLetBinding = self.circuit.constraintBlock.letBindings\n\t\t        ->exists(l | l.Value = self.Name or l.Name = self.Name) in\n\t\t    let inMux = self.circuit.constraintBlock.muxExpressions\n\t\t        ->exists(m | m.Condition = self.Name or \n\t\t                     m.TrueBranch = self.Name or \n\t\t                     m.FalseBranch = self.Name) in\n\t\t    inComparison or inLetBinding or inMux)\n}.status"
 		   });
 		addAnnotation
-		  (getCircuit__HasConstraintBlock__DiagnosticChain_Map(),
+		  (getCircuit__AtLeastOneCircuit__DiagnosticChain_Map(),
 		   source,
 		   new String[] {
-			   "body", "Tuple {\n\tmessage : String = \'Every circuit must have a ConstraintBlock.\',\n\tstatus : Boolean = \n        \tnot self.constraintBlock.oclIsUndefined()\n}.status"
+			   "body", "Tuple {\n\tmessage : String = \'The model must contain at least one root circuit definition.\',\n\tstatus : Boolean = \n    \t\tCircuit.allInstances()->select(c | not c.oclIsKindOf(SubCircuit))->notEmpty()\n}.status"
+		   });
+		addAnnotation
+		  (getCircuit__CircuitNameIsSet__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "Tuple {\n\tmessage : String = \'Circuit must have a non-empty name.\',\n\tstatus : Boolean = \n    \t\tnot self.Name.oclIsUndefined() and self.Name.size() > 0\n}.status"
 		   });
 		addAnnotation
 		  (getCircuit__UniqueSignalNames__DiagnosticChain_Map(),
@@ -2135,16 +2141,22 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 			   "body", "Tuple {\n\tmessage : String = \'A circuit/template cannot instantiate itself (recursion is forbidden).\',\n\tstatus : Boolean = \n\t\t\tself.subCircuits->forAll(s | s <> self)\n}.status"
 		   });
 		addAnnotation
-		  (getCircuit__CircuitNameIsSet__DiagnosticChain_Map(),
+		  (getCircuit__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map(),
 		   source,
 		   new String[] {
-			   "body", "Tuple {\n\tmessage : String = \'Circuit must have a non-empty name.\',\n\tstatus : Boolean = \n    \t\tnot self.Name.oclIsUndefined() and self.Name.size() > 0\n}.status"
+			   "body", "Tuple {\n\tmessage : String = \'SHA256 is not compatible with bls12_381 curve due to circuit size constraints.\',\n\tstatus : Boolean = \n\t\t    (self.annotations.Curve = ECurve::bls12_381) implies (self.annotations.HashFunction <> EHashFunction::SHA256)\n}.status"
 		   });
 		addAnnotation
-		  (getCircuit__AtLeastOneCircuit__DiagnosticChain_Map(),
+		  (getCircuit__HasConstraintBlock__DiagnosticChain_Map(),
 		   source,
 		   new String[] {
-			   "body", "Tuple {\n\tmessage : String = \'The model must contain at least one root circuit definition.\',\n\tstatus : Boolean = \n    \t\tCircuit.allInstances()->select(c | not c.oclIsKindOf(SubCircuit))->notEmpty()\n}.status"
+			   "body", "Tuple {\n\tmessage : String = \'Every circuit must have a ConstraintBlock.\',\n\tstatus : Boolean = \n        \tnot self.constraintBlock.oclIsUndefined()\n}.status"
+		   });
+		addAnnotation
+		  (getCircuit__ValidCircuitName__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "Tuple {\n\tmessage : String = \'The circuit name is a reserved Circom keyword.\',\n\tstatus : Boolean = \n\t        let reserved : Set(String) = Set{\'signal\', \'input\', \'output\', \'public\', \'template\', \'component\', \n\t            \'parallel\', \'var\', \'if\', \'else\', \'for\', \'while\', \'return\', \n\t            \'include\', \'main\', \'assert\', \'log\'} in\n\t        reserved->excludes(self.Name)\n}.status"
 		   });
 		addAnnotation
 		  (getCircuit__UniqueCircuitNames__DiagnosticChain_Map(),
@@ -2153,10 +2165,10 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 			   "body", "Tuple {\n\tmessage : String = \'Two circuits cannot share the same name in the same model.\',\n\tstatus : Boolean = \n    \t\tCircuit.allInstances()->isUnique(Name)\n}.status"
 		   });
 		addAnnotation
-		  (getCircuit__ValidCircuitName__DiagnosticChain_Map(),
+		  (getCircuit__TargetSubCircuitMustExist__DiagnosticChain_Map(),
 		   source,
 		   new String[] {
-			   "body", "Tuple {\n\tmessage : String = \'The circuit name is a reserved Circom keyword.\',\n\tstatus : Boolean = \n\t        let reserved : Set(String) = Set{\'signal\', \'input\', \'output\', \'public\', \'template\', \'component\', \n\t            \'parallel\', \'var\', \'if\', \'else\', \'for\', \'while\', \'return\', \n\t            \'include\', \'main\', \'assert\', \'log\'} in\n\t        reserved->excludes(self.Name)\n}.status"
+			   "body", "Tuple {\n\tmessage : String = \'Called sub-circuit does not exist.\',\n\tstatus : Boolean = \n\t\t    self.constraintBlock.subCircuitCalls->forAll(call |\n\t\t        not call.TargetName.oclIsUndefined() implies\n\t\t        self.subCircuits->exists(s | s.Name = call.TargetName)\n\t\t    )\n}.status"
 		   });
 		addAnnotation
 		  (getConstraintBlock__MustHaveLogic__DiagnosticChain_Map(),
@@ -2285,12 +2297,6 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 			   "body", "Tuple {\n\tmessage : String = \'An annotation must specify at least a Curve or a HashFunction.\',\n\tstatus : Boolean = \n    \t\tnot self.Curve.oclIsUndefined() or not self.HashFunction.oclIsUndefined()\n}.status"
 		   });
 		addAnnotation
-		  (getAnnotation__Bls12381IncompatibleWithSHA256__DiagnosticChain_Map(),
-		   source,
-		   new String[] {
-			   "body", "Tuple {\n\tmessage : String = \'SHA256 is not compatible with bls12_381 curve due to circuit size constraints.\',\n\tstatus : Boolean = \n\t\t    (self.Curve = ECurve::bls12_381) implies (self.HashFunction <> EHashFunction::SHA256)\n}.status"
-		   });
-		addAnnotation
 		  (getSubCircuit__SubCircuitCannotContainSubCircuits__DiagnosticChain_Map(),
 		   source,
 		   new String[] {
@@ -2319,12 +2325,6 @@ public class MymetamodelPackageImpl extends EPackageImpl implements MymetamodelP
 		   source,
 		   new String[] {
 			   "body", "Tuple {\n\tmessage : String = \'SubCircuitCall must specify a target name.\',\n\tstatus : Boolean = \n    \t\tnot self.TargetName.oclIsUndefined() and self.TargetName.size() > 0\n}.status"
-		   });
-		addAnnotation
-		  (getSubCircuitCall__TargetMustExist__DiagnosticChain_Map(),
-		   source,
-		   new String[] {
-			   "body", "Tuple {\n\tmessage : String = \'Called sub-circuit does not exist in this circuit.\',\n\tstatus : Boolean = \n\t\t    not self.TargetName.oclIsUndefined() implies\n\t\t    Circuit.allInstances()->select(c | not c.oclIsKindOf(SubCircuit))\n\t\t        ->exists(root | root.subCircuits->exists(s | s.Name = self.TargetName))\n}.status"
 		   });
 	}
 

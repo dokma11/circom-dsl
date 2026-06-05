@@ -6,74 +6,76 @@
     xmlns:mymm="mymetamodel1"
     xsi:schemaLocation="mymetamodel1 My.ecore"
     Name="MojeKolo">
-  <Signal Name="Prvi Signal"
-      Circuit="/"
+  <signals xsi:type="mymm:Signal"
+      Name="Prvi Signal"
       BitWidth="8"/>
-  <Signal Name="Drugi Signal"
-      Circuit="/"
+  <signals xsi:type="mymm:Signal"
+      Name="Drugi Signal"
       BitWidth="8"/>
-  <Signal Type="u16"
+  <signals xsi:type="mymm:Signal"
+      Type="u16"
       Name="Treci signal"
-      Circuit="/"
       BitWidth="16"
       ElementType="u16"/>
-  <Signal Type="Boolean"
+  <signals xsi:type="mymm:Signal"
+      Type="Boolean"
       Name="Za Mux"
-      Circuit="/"
       ElementType="Boolean"/>
-  <ConstraintBlock
-      Circuit="/">
-    <Comparison
+  <constraintBlock xsi:type="mymm:ConstraintBlock"
+      Ordered="false">
+    <comparisons xsi:type="mymm:Comparison"
         Lhs="Prvi Signal"
-        Rhs="Drugi Signal"/>
-    <MuxExpression
+        Rhs="Drugi Signal"
+        Operation="eq"/>
+    <muxExpressions xsi:type="mymm:MuxExpression"
         Condition="Za Mux"
         TrueBranch="Drugi Signal"
         FalseBranch="Treci signal"/>
-    <LetBinding
-        Name="Nesto"
+    <letBindings xsi:type="mymm:LetBinding"
+        Name="Neko ime"
         Value="24"/>
-    <UnsafeBlock
+    <letBindings xsi:type="mymm:LetBinding"
+        Name="Neko novo ime"
+        Value="42"/>
+    <unsafeBlocks xsi:type="mymm:UnsafeBlock"
         Reason="Neki razlog"/>
-    <SubCircuitCall
+    <subCircuitCalls xsi:type="mymm:SubCircuitCall"
         TargetName="Potkolo"/>
-  </ConstraintBlock>
-  <Annotation
+  </constraintBlock>
+  <annotations xsi:type="mymm:Annotation"
       HashFunction="SHA256"/>
-  <SubCircuit
+  <subCircuits xsi:type="mymm:SubCircuit"
       Name="Potkolo">
-    <Signal
+    <signals xsi:type="mymm:Signal"
         Name="Potkolo Signal 1"
-        Circuit="//@SubCircuit.0"
         BitWidth="8"/>
-    <Signal
+    <signals xsi:type="mymm:Signal"
         Name="Potkolo signal 2"
-        Circuit="//@SubCircuit.0"
         BitWidth="8"/>
-    <ConstraintBlock
-        Circuit="//@SubCircuit.0">
-      <Comparison
+    <constraintBlock xsi:type="mymm:ConstraintBlock"
+        Ordered="false">
+      <comparisons xsi:type="mymm:Comparison"
           Lhs="Potkolo Signal 1"
-          Rhs="Potkolo signal 2"/>
-      <SubCircuitCall
+          Rhs="Potkolo signal 2"
+          Operation="eq"/>
+      <subCircuitCalls xsi:type="mymm:SubCircuitCall"
           TargetName="Potkolo 2"/>
-    </ConstraintBlock>
-  </SubCircuit>
-  <SubCircuit
+    </constraintBlock>
+  </subCircuits>
+  <subCircuits xsi:type="mymm:SubCircuit"
       Name="Potkolo 2">
-    <Signal
+    <signals xsi:type="mymm:Signal"
         Name="s1"
-        Circuit="//@SubCircuit.1"
         BitWidth="8"/>
-    <Signal
+    <signals xsi:type="mymm:Signal"
         Name="s2"
-        Circuit="//@SubCircuit.1"
         BitWidth="8"/>
-    <ConstraintBlock
-        Circuit="//@SubCircuit.1">
-      <Comparison
+    <constraintBlock xsi:type="mymm:ConstraintBlock"
+        Ordered="false">
+      <comparisons xsi:type="mymm:Comparison"
           Lhs="s1"
-          Rhs="s2"/>
-    </ConstraintBlock>
-  </SubCircuit>
+          Rhs="s2"
+          Operation="eq"/>
+    </constraintBlock>
+  </subCircuits>
 </mymm:Circuit>

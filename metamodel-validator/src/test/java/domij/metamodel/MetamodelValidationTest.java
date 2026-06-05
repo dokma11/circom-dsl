@@ -73,7 +73,18 @@ public class MetamodelValidationTest {
 
     StringBuilder failures = new StringBuilder();
     for (Path xmiPath : xmiFiles) {
-      Resource xmiRes = rs.getResource(URI.createFileURI(xmiPath.toString()), true);
+      Resource xmiRes;
+      try {
+        xmiRes = rs.getResource(URI.createFileURI(xmiPath.toString()), true);
+      } catch (RuntimeException ex) {
+        failures.append("\n== ").append(repoRoot.relativize(xmiPath)).append(" ==\n");
+        failures.append("- [ERROR] Failed to load XMI: ").append(ex.getMessage()).append("\n");
+        Throwable cause = ex.getCause();
+        if (cause != null) {
+          failures.append("  cause: ").append(cause.getMessage()).append("\n");
+        }
+        continue;
+      }
       if (xmiRes.getContents().isEmpty()) {
         failures.append("\n== ").append(repoRoot.relativize(xmiPath)).append(" ==\n");
         failures.append("- [ERROR] No root element\n");

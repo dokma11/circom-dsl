@@ -22,7 +22,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see mymetamodel.MymetamodelPackage#getSubCircuitCall()
- * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='TargetMustExist'"
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='TargetNameMustBeSet'"
  * @generated
  */
 public interface SubCircuitCall extends EObject {
@@ -79,13 +79,5 @@ public interface SubCircuitCall extends EObject {
 	 * @generated
 	 */
 	boolean TargetNameMustBeSet(DiagnosticChain diagnostics, Map<Object, Object> context);
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='Tuple {\n\tmessage : String = \'Called sub-circuit does not exist in this circuit.\',\n\tstatus : Boolean = \n\t\t    not self.TargetName.oclIsUndefined() implies\n\t\t    Circuit.allInstances()-&gt;select(c | not c.oclIsKindOf(SubCircuit))\n\t\t        -&gt;exists(root | root.subCircuits-&gt;exists(s | s.Name = self.TargetName))\n}.status'"
-	 * @generated
-	 */
-	boolean TargetMustExist(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // SubCircuitCall
