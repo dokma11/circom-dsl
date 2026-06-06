@@ -7,8 +7,10 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -36,12 +38,13 @@ public class XtextGrammarEcoreAlignmentTest {
   private static final Path XTEXT_GEN_ROOT =
       Path.of("xtext/org.xtext.example.mydsl/src-gen/org/xtext/example/mydsl");
 
-  private static final Pattern RETURNS_TYPE =
-      Pattern.compile("returns\\s+([A-Za-z_][A-Za-z0-9_:]*)\\s*:");
+  private static final Pattern RULE_RETURNS =
+      Pattern.compile(
+          "(?m)^([A-Za-z_][A-Za-z0-9_]*)\\s+returns\\s+([A-Za-z_][A-Za-z0-9_:]*)\\s*:");
   private static final Pattern ENUM_RETURNS =
       Pattern.compile("enum\\s+[A-Za-z_][A-Za-z0-9_]*\\s+returns\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*:");
   private static final Pattern ASSIGNMENT_TYPE =
-      Pattern.compile("=[ ]*([A-Z][A-Za-z0-9_]*)\\b");
+      Pattern.compile("(?:\\+=|=)([A-Z][A-Za-z0-9_]*)\\b");
 
   private static final Set<String> REQUIRED_SRC_GEN =
       Set.of(
@@ -115,11 +118,11 @@ public class XtextGrammarEcoreAlignmentTest {
   }
 
   private static Set<String> extractReferencedMetamodelTypes(String grammarSource) {
+    Map<String, String> ruleReturnTypes = parseRuleReturnTypes(grammarSource);
     Set<String> out = new LinkedHashSet<>();
 
-    Matcher returnsMatcher = RETURNS_TYPE.matcher(grammarSource);
-    while (returnsMatcher.find()) {
-      addMetamodelType(out, returnsMatcher.group(1));
+    for (String returnType : ruleReturnTypes.values()) {
+      addMetamodelType(out, returnType);
     }
 
     Matcher enumMatcher = ENUM_RETURNS.matcher(grammarSource);
@@ -129,9 +132,20 @@ public class XtextGrammarEcoreAlignmentTest {
 
     Matcher assignmentMatcher = ASSIGNMENT_TYPE.matcher(grammarSource);
     while (assignmentMatcher.find()) {
-      addMetamodelType(out, assignmentMatcher.group(1));
+      String assigned = assignmentMatcher.group(1);
+      String resolved = ruleReturnTypes.getOrDefault(assigned, assigned);
+      addMetamodelType(out, resolved);
     }
 
+    return out;
+  }
+
+  private static Map<String, String> parseRuleReturnTypes(String grammarSource) {
+    Map<String, String> out = new HashMap<>();
+    Matcher ruleMatcher = RULE_RETURNS.matcher(grammarSource);
+    while (ruleMatcher.find()) {
+      out.put(ruleMatcher.group(1), ruleMatcher.group(2));
+    }
     return out;
   }
 
