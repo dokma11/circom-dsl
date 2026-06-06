@@ -1,4 +1,4 @@
-name: Metamodel CI (EMF + FODA + generated Java)
+name: Metamodel CI (EMF + FODA + Java + Xtext)
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate metamodel, generated Java, and FODA
+    name: Validate metamodel, generated Java, Xtext grammar, and FODA
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,11 +28,6 @@ jobs:
           java-version: "17"
           cache: maven
 
-      - name: Check Xtext grammar references current ecore
-        run: |
-          test -f xtext/org.xtext.example.mydsl/src/org/xtext/example/mydsl/MyDsl.xtext
-          grep -q 'metamodel/model/My.ecore' xtext/org.xtext.example.mydsl/src/org/xtext/example/mydsl/MyDsl.xtext
-
-      - name: Run validator test suite (XMI, generated Java, FODA)
+      - name: Run validator test suite (XMI, Java, Xtext grammar, FODA)
         run: mvn -f metamodel-validator/pom.xml --no-transfer-progress test
 
