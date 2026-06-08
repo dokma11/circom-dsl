@@ -236,6 +236,61 @@ operation UML!Class getCleanName() : String {
 }
 ```
 
+= Direktno poređenje: ATL vs. ETL
+
+#table(
+columns: (1.2fr, 2fr, 2fr),
+inset: 8pt,
+align: horizon,
+stroke: 0.5pt + luma(120),
+[Kriterijum], [ATL (Eclipse)], [ETL (Epsilon)],
+[Upitni jezik], [Strogi OCL (čisto funkcionalni)], [EOL (OCL proširen imperativom)],
+[Sintaksa dodele], [Deklarativne strelice ($arrow.l$)], [Imperativno (=) i ekvivalentno (::=)],
+[Životni ciklus], [Nema pre/post faze], [Eksplicitni pre i post blokovi],
+[Modularnost], [Helperi i fiksne biblioteke], [Nasleđivanje modula, pravila i redefinisanje],
+[Interaktivnost], [Nemoguća (striktno batch režim)], [Podržana (korisnički unos tokom izvršavanja)],
+[Heterogenost], [Primarno EMF (Ecore)], [EMF, XML, CSV, Relacione baze],
+)
+
+= Izvršavanje: Traceability i Modifikacija modela
+
+== 1. Mehanizam praćenja (Traceability)
+
+ATL: Kreira internu, nevidljivu mapu transformisanih elemenata. Ako se pravila ciklično preklapaju, debagovanje i održavanje koda postaju izuzetno kompleksni @lebeuf2022towards.
+
+ETL: Koristi eksplicitni Traceability Graph. Kroz operacije .equivalent() i .equivalents(), programer u svakom trenutku može programski da ispita i promeni tok istorije transformacije.
+
+== 2. Modifikacija ulaznog modela (In-place / In-flight)
+
+ATL Normal Mode: Izvor je striktno Read-Only.
+
+ATL Refining Mode: Omogućava in-place modifikaciju, ali motor vrši kopiranje celog modela u pozadini.
+
+ETL: Nema poseban režim rada; dopušta in-flight izmene. Možete modifikovati izvorni element direktno u telu pravila dok transformacija traje.
+
+= Šta kaže literatura? Empirijska analiza
+
+Nalazi empirijskih studija (@paige2011, @struber2016empirical, @stephan2013empirical):
+
+Kriva učenja (Learning Curve) i Ljudski faktori:
+
+ETL je znatno intuitivniji za inženjere koji dolaze iz sveta tradicionalnog programiranja (Java, C++), zbog hibridnog/imperativnog stila @struber2016empirical.
+
+ATL zahteva kognitivnu promenu paradigme ka čistom funkcionalnom razmišljanju i OCL logici.
+
+Održavanje koda i Kvalitet u praksi:
+
+Za jednostavne transformacije, ATL kod je kraći i formalno elegantniji.
+
+Pri skaliranju na kompleksne industrijske sisteme, programeri u praksi preferiraju hibridni i eksplicitni pristup (ETL) zbog lakšeg debagovanja i održavanja koda @stephan2013empirical.
+
+= Zaključak: Inženjerski kompromis
+
+ATL ostaje "zlatni standard" i sigurna luka za formalno čiste, striktno deklarativne transformacije unutar standardnog Eclipse/EMF ekosistema (kako je i prikazano u Poglavlju 8 naše knjige @brambilla2017model).
+
+ETL predstavlja evoluciju ka pragmatičnom inženjerstvu – idealan izbor za heterogene sisteme, kompleksnu biznis logiku i timove koji žele bržu adaptaciju.
+
+Glavna poruka: Izbor jezika u modernoj industriji direktno zavisi od kompleksnosti samog metamodela i stvarne potrebe za integracijom sa nesrodnim tehnologijama @hoppner2023current.
 
 #v(1cm)
 #align(center)[
