@@ -143,6 +143,100 @@ rule Class2Table {
 }
 ```
 
+= Šta je EOL (Epsilon Object Language)?
+
+- Svi specifični jezici u Epsilonu (za transformacije, validaciju, generisanje koda) izgrađeni su povrh EOL-a.
+- Dizajniran kao namenska zamena za *OCL* (Object Constraint Language). 
+- *Ključna razlika u odnosu na OCL:*
+  - *OCL* je strogo deklarativan i sporedan (ne može da menja stanje modela, služi samo za upite i ograničenja).
+  - *EOL* je *hibridni jezik* koji zadržava OCL-like sintaksu za upite (`.select()`, `.allInstances`), ali donosi _imperativne konstrukte_ (izvorni kod može da stvara objekte, koristi petlje, grana se i direktno menja model).
+- Omogućava direktan rad sa heterogenim modelima i pozivanje izvornih Java biblioteka.
+
+= Šta je ETL (Epsilon Transformation Language)?
+
+- Razvijen na Univerzitetu u Jorku (University of York) u okviru *Epsilon* ekosistema @eclipse_epsilon.
+- Dizajniran sa akcentom na *fleksibilnost i pragmatičnost* sa ciljem da reši probleme krutosti čisto deklarativnih jezika.
+- *Hibridni jezik* koji prirodno balansira između deklarativnog i imperativnog stila:
+  - *Deklarativna struktura pravila:* Definiše se mapiranje (transformiši element $X$ u element $Y$).
+  - *Imperativno telo pravila:* Bilo koji kompleksan algoritam unutar pravila se piše slobodno kroz EOL blokove.
+
+= Anatomija ETL datoteke i Pravila
+
+Struktura ETL modula (`.etl` fajl) sastoji se iz tri jasne sekcije:
+1. *Import section* (Uvoz): Omogućava uvoz drugih ETL modula ili fajlova iz Epsilon familije (npr. `import "Validacija.evl";`). Podržava nasleđivanje i *redefinisanje (overriding)* uvezenih pravila.
+2. *Rules section:* Centralni deo sa pravilima transformacije.
+3. *Operations section:* EOL metode/operacije kojima se proširuju koncepti metamodela (ekvivalent ATL helperima).
+
+== Napredne karakteristike pravila:
+- *Modifikatori (Anotacije):* `@abstract` (pravilo koje se nasleđuje preko `extends`), `@greedy` (za polimorfna poklapanja tipova), `@lazy` (izvršava se isključivo na poziv) i `@primary` (daje prioritet rezultatu pravila).
+- *Inicijalizacija (Od v2.9):* Ciljni parametri u `to` sekciji mogu primiti izraz za inicijalizaciju radi dinamičkog određivanja konkretnog podtipa u letu na osnovu izvornog modela.
+
+= Životni ciklus i Semantika izvršavanja
+
+ETL motor prati strogo definisan redosled izvršavanja elemenata kroz tri ključne faze:
+
+1. *Izvršavanje PRE blokova:*
+   - Pokreću se deklarisani `pre` blokovi (lokalni i nasleđeni) pre bilo kog pravila, a služe za inicijalizaciju globalnog konteksta transformacije ili ispis logova.
+2. *Evaluacija i izvršavanje pravila:*
+   - Motor prolazi kroz sve elemente. Pravilo se primenjuje ako se tip poklapa (ili je podtip) i ako element zadovoljava `guard` uslov lokalnog pravila i svih pravila koje ono proširuje (`extends`).
+3. *Izvršavanje POST blokova:*
+   - Nakon što su sva pravila izvršena, pokreću se `post` blokovi. Odlični su za završne proračune ili čuvanje grafa praćenja iz `System.context.transformationTrace`.
+
+= Epsilon (EOL) Tipovi podataka i Izrazi
+
+Svi tipovi i operacije dolaze iz bazičnog EOL jezika:
+
+- *Primitivni tipovi:* `Boolean`, `Integer`, `Real`, `String`, ali i `Native` (direktna instancijacija Java objekata unutar transformacije).
+- *Kolekcije* (Collection Types):
+  - `Bag` (neuređena zbirka, sa duplikatima)
+  - `Set` (neuređena zbirka, bez duplikata)
+  - `Sequence` (uređena zbirka, sa duplikatima)
+  - `OrderedSet` (uređena zbirka, bez duplikata)
+
+== Ključne EOL operacije i "Sintaksni šećer":
+- *Sintaksa:* Za razliku od ATL-a, koristi se obična tačka (`.`), a ne strelica (`->`) (npr. `.select()`, `.reject()`).
+- *Iteracija:* Pored `.collect()`, dozvoljene su klasične imperativne `for` i `while` petlje.
+- *Interaktivnost:* Podržana komunikacija sa korisnikom tokom izvršavanja (npr. `UserInput.confirm()` unutar guard-a).
+
+= Napredna rezolucija i Ekvivalentni operator
+
+- *Mehanizam praćenja kroz `.equivalent()` i `.equivalents()`:*
+  - Pozivom nad izvornim elementom, motor pretražuje uspostavljeni graf praćenja. Ako element nije transformisan, motor *u letu* pokreće odgovarajuće (i lenje) pravilo da izračuna par u ciljnom modelu.
+
+== Specijalni operator dodele (`::=`)
+- Najčešći šablon u transformacijama jeste dodela ekvivalentnog elementa. ETL uvodi ugrađeni sintaksni šećer preko operatora `::=` koji automatski poziva `.equivalent()` nad desnom stranom pre nego što izvrši dodelu:
+  - `t.columns ::= c.attributes.select(a | a.isValid);`
+  - Gornji izraz zamenjuje potrebu za eksplicitnim pisanjem `.equivalent()` poziva na kraju filtriranja, što znatno skraćuje kod i povećava čitljivost specifikacije.
+
+= Primer: Kompletan izgled ETL koda
+
+```etl
+-- Import Section
+import "KonverzijaStringova.eol";
+
+-- Pre Block
+pre { "Zapoceto mapiranje modela...".println(); }
+
+-- Rule Section: Transformacija klase u tabelu
+rule Class2Table
+    transform c : UML!Class
+    to t : DB!Table {
+    
+    -- Uslov unutar pravila (Guard)
+    guard : not c.isAbstract
+    
+    -- Imperativno telo pravila uz koriscenje ::= operatora
+    t.name = c.getCleanName();
+    t.columns ::= c.attributes.select(a | a.isValid);
+}
+
+-- Operations Section (Ekvivalent ATL helperima)
+operation UML!Class getCleanName() : String {
+    return self.name.trim();
+}
+```
+
+
 #v(1cm)
 #align(center)[
 *Hvala na pažnji!*
