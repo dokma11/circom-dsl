@@ -163,6 +163,15 @@ rule Class2Table {
 }
 ```
 
+== Epsilon ekosistem
+
+- Epsilon predstavlja sveobuhvatnu platformu i familiju namenskih jezika za upravljanje i rad sa modelima.
+- Umesto jednog masivnog alata, Epsilon nudi modularne jezike optimizovane za konkretne faze u MDSE-u (,,jedan jezik za jedan zadatak''):
+  - ETL (Transformation Language): Namenski jezik za transformaciju modela.
+  - EVL (Validation Language): Namenski jezik za definisanje složenih poslovnih pravila i ograničenja nad modelima.
+  - EGL (Generation Language): Namenski jezik za generisanje izvornog programskog koda (Java, Rust, C++) iz modela.
+- Svi ovi jezici su integrisani i izgrađeni povrh iste jezičke osnove: EOL-a, što drastično smanjuje krivu učenja unutar ekosistema.
+
 == Šta je EOL (Epsilon Object Language)?
 
 - Svi specifični jezici u Epsilonu (za transformacije, validaciju, generisanje koda) izgrađeni su povrh EOL-a.
