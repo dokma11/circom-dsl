@@ -3,28 +3,46 @@
 
 #show: simple-theme.with(
   aspect-ratio: "16-9",
+  config-common(slide-level: 2),
   config-info(
     title: [Poređenje jezika za transformaciju modela: ATL i ETL],
     subtitle: [Domensko orijentisano modelovanje i jezici - Prezentacija],
     author: [Vukašin Dokmanović, E2 79/2024],
-    date: datetime.today(),
   ),
 )
 
-#title-slide[
+#set text(size: 20pt)
+
+#show raw.where(block: false): it => box(
+  fill: rgb("#f3f3f3"),
+  inset: (x: 0.28em, y: 0.10em),
+  radius: 0.14em,
+  baseline: 15%,
+)[
+  #text(fill: rgb("#c7254e"), font: "DejaVu Sans Mono")[#it.text]
+]
+
+#show raw.where(block: true): it => block(
+  width: 100%,
+  fill: rgb("#f3f3f3"),
+  inset: (x: 0.7em, y: 0.55em),
+  radius: 0.18em,
+  stroke: 0.4pt + rgb("#dddddd"),
+)[
+  #set text(font: "DejaVu Sans Mono", size: 0.88em)
+  #it
+]
+
+#slide[
   #align(left + top)[
-    = Poređenje jezika za transformaciju modela: ATL i ETL
+    #set text(size: 25pt)
+    #text(size: 1.5em, weight: "bold")[Poređenje jezika za transformaciju modela: ATL i ETL]
     #v(0.8em)
     Domensko orijentisano modelovanje i jezici - Prezentacija
     #v(0.6em)
     Vukašin Dokmanović, E2 79/2024
-    #linebreak()
-    #datetime.today().display()
   ]
 ]
-
-#set text(size: 20pt)
-
 == Gde se nalazimo u MDSE-u?
 
 - Modeli nisu samo dokumentacija. U *MDSE-u*, modeli su *primarni razvojni artefakti* (kod).
@@ -247,7 +265,7 @@ align: horizon,
 stroke: 0.5pt + luma(120),
 [Kriterijum], [ATL (Eclipse)], [ETL (Epsilon)],
 [Upitni jezik], [Strogi OCL (čisto funkcionalni)], [EOL (OCL proširen imperativom)],
-[Sintaksa dodele], [Deklarativne strelice ($arrow.l$)], [Imperativno (=) i ekvivalentno (::=)],
+[Sintaksa dodele], [Deklarativne strelice ($arrow.l$)], [Imperativno (`=`) i ekvivalentno (`::=`)],
 [Životni ciklus], [Nema pre/post faze], [Eksplicitni pre i post blokovi],
 [Modularnost], [Helperi i fiksne biblioteke], [Nasleđivanje modula, pravila i redefinisanje],
 [Interaktivnost], [Nemoguća (striktno batch režim)], [Podržana (korisnički unos tokom izvršavanja)],
