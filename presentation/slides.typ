@@ -47,9 +47,9 @@
 
 - Modeli nisu samo dokumentacija. U *MDSE-u*, modeli su *primarni razvojni artefakti* (kod).
 - *Arhitektura u nivoima*:
-  - *Model* (*M1*): konkretan sistem (npr. naš dijagram klasa).
+  - *Model* (*M1*): model konkretnog sistema (npr. naš dijagram klasa).
   - *Metamodel* (*M2*): jezik modela (npr. UML pravila, poput: šta je klasa, šta je atribut).
-  - *Meta-metamodel* (*M3*): jezik za opisivanje metamodela (npr. Ecore / MOF). @wimmer2011executable.
+  - *Meta-metamodel* (*M3*): jezik za opisivanje metamodela (npr. Ecore / MOF). @muller2005executable.
 
 == Model-to-Model (M2M) transformacije
 
@@ -57,8 +57,8 @@
 - Pravila transformacije se pišu na nivou metamodela ($MM_S arrow.r MM_T$), a izvršavaju nad *konkretnim modelima*.
 - *Klasifikacije transformacija*:
   - *one-to-one* (jedan-na-jedan), *one-to-many* (jedan-na-više), *many-to-one* (više-na-jedan), *many-to-many* (više-na-više)
-  - *exogenous* (eksterno generisani model), *endogenous* (interno generisani model)
-  - *vertical* (vertikalna), *horizontal* (horizontalna)
+  - *exogenous* (izvorni i ciljni model koriste različite metamodele), *endogenous* (izvorni i ciljni model koriste isti metamodel)
+  - *vertical* (različiti nivoi apstrakcije), *horizontal* (isti nivo apstrakcije)
   - *out-place* (izvan mesta), *in-place* (unutar istog mesta)
 
 == Jezici za M2M transformacije
@@ -68,13 +68,12 @@
 
 == Šta je ATL (Atlas Transformation Language)?
 
-- Razvijen od strane INRIA i LINA (Nantes) u okviru Eclipse GMT inicijative @eclipse_help.
-- Odgovor na potrebu za namenskim jezikom (DSL) za transformacije, umesto korišćenja opštih jezika (poput Jave).
+- Razvijen od strane INRIA i LINA (Nantes) u okviru Eclipse GMT inicijative @eclipse_help, uz kasnije industrijske dorade ATL 3.1 @piers2010atl31.
+- Odgovor na potrebu za namenskim jezikom za transformacije, umesto korišćenja opštih jezika (poput Jave).
 - *Hibridni jezik* sa snažnim naglaskom na *deklarativni pristup*.
-  - *Deklarativno:* Fokus na mapiranje elemenata (izvor $arrow.r$ cilj).
-  - *Imperativno:* Dozvoljeno samo kada deklarativni pristup nije dovoljno izražajan.
+  - *Deklarativno*: fokus na mapiranje elemenata (izvor $arrow.r$ cilj).
+  - *Imperativno*: dozvoljeno samo kada deklarativni pristup nije dovoljno izražajan.
 - Oslanja se na *OCL* (Object Constraint Language) za navigaciju, filtriranje i upite nad modelima.
-- U poređenju sa drugim M2M jezicima, ATL i ETL su često analizirani zajedno u empirijskim studijama @paige2011.
 
 == Struktura i komponente ATL-a
 
@@ -103,21 +102,21 @@ Unutar modula, transformacija se izvršava kroz tri vrste pravila:
   - Izvršavaju se *isključivo* kada ih neko drugo pravilo eksplicitno pozove.
 - *Called Rules* (Pozvana pravila):
   - Čisto imperativna pravila (nalik procedurama).
-  - Moraju se pozvati ručno, prihvataju parametre i generišu elemente.
+  - Moraju se pozvati ručno, mogu kreirati elemente ili izvršavati proizvoljnu imperativnu logiku.
 
-== Anatomija ATL datoteke i Režimi rada
+== Anatomija ATL datoteke
 
 Svaki ATL modul (`.atl` fajl) ima strogo definisanu strukturu sekcija:
 
-1. *Header section* (Zaglavlje): Definiše naziv modula, ulazne/izlazne modele i metamodele, kao i režim rada.
+1. *Header section* (Zaglavlje): definiše naziv modula, ulazne/izlazne modele i metamodele, kao i režim rada.
    - `module Book2Publication;`
    - `create OUT : Publication from IN : Book;`
-2. *Import section* (Uvoz): Omogućava uvoz spoljnih biblioteka (npr. `uses strings;`).
-3. *Helpers / Rules section:* Centralni deo koda sa pomoćnim funkcijama i pravilima.
+2. *Import section* (Uvoz): omogućava uvoz spoljnih biblioteka (npr. `uses strings;`).
+3. *Helpers / Rules section*: centralni deo koda sa pomoćnim funkcijama i pravilima.
 
 == Režimi izvršavanja (Execution Modes):
-- *Normal Mode (`from`):* Klasična *out-place* transformacija. Izvor je zaključan (read-only), a ciljni model se gradi od nule.
-- *Refining Mode (`refining`):* Namenski režim za *in-place* modifikacije (refaktorisanje modela). Programer menja samo specifične elemente, dok ATL motor automatski kopira sve ostale nepromenjene elemente u izlazni model.
+- *Normal Mode (`from`)*: klasična *out-place* transformacija. izvor je zaključan (read-only), a ciljni model se gradi od nule.
+- *Refining Mode (`refining`)*: namenski režim za *in-place* modifikacije (refaktorisanje modela). Programer menja samo specifične elemente, dok ATL motor automatski kopira sve ostale nepromenjene elemente u izlazni model.
 
 == Tipovi podataka i OCL operacije
 
@@ -126,10 +125,10 @@ ATL se oslanja na OCL specifikaciju za tipove podataka i operacije nad njima:
 - *Primitivni tipovi* (Primitive Data Types):
   - `Boolean`, `Integer`, `Real`, `String`
 - *Kolekcije* (Collection Data Types):
-  - `Bag` (neuređena zbirka, dozvoljava duplikate)
-  - `Set` (neuređena zbirka, bez duplikata)
-  - `Sequence` (uređena zbirka, dozvoljava duplikate)
-  - `OrderedSet` (uređena zbirka, bez duplikata)
+  - `Bag` (neuređena kolekcija, dozvoljava duplikate)
+  - `Set` (neuređena kolekcija, bez duplikata)
+  - `Sequence` (uređena kolekcija, dozvoljava duplikate)
+  - `OrderedSet` (uređena kolekcija, bez duplikata)
 
 == Ključne OCL operacije nad kolekcijama:
 - Navigacija i selekcija: `->select(v | ...)` i `->reject(v | ...)`
@@ -138,6 +137,8 @@ ATL se oslanja na OCL specifikaciju za tipove podataka i operacije nad njima:
 - Pristup svim instancama metamodela: `Metamodel!Klasa.allInstances()`
 
 == Primer: Kompletan izgled ATL koda
+
+Napomena: primer pretpostavlja metamodele `UML` i `DB`, kao i mapiranje `UML!Attribute -> DB!Column`.
 
 ```atl
 -- Header Section
@@ -154,68 +155,81 @@ helper context UML!Class def : getCleanName() : String =
 -- Rule Section
 rule Class2Table {
     from
-        c : UML!Class (c.isAbstract = false)
+        c : UML!Class (not c.isAbstract)
     to 
         t : DB!Table (
             name <- c.getCleanName(),
-            columns <- c.attributes->select(a | a.isValid)
+            columns <- c.attributes->select(a | a.name <> '')
+        )
+}
+
+rule Attribute2Column {
+    from
+        a : UML!Attribute (a.name <> '')
+    to
+        col : DB!Column (
+            name <- a.name
         )
 }
 ```
 
 == Epsilon ekosistem
 
-- Epsilon predstavlja sveobuhvatnu platformu i familiju namenskih jezika za upravljanje i rad sa modelima.
+- *Epsilon* predstavlja sveobuhvatnu platformu i familiju namenskih jezika za upravljanje i rad sa modelima.
 - Umesto jednog masivnog alata, Epsilon nudi modularne jezike optimizovane za konkretne faze u MDSE-u (,,jedan jezik za jedan zadatak''):
-  - ETL (Transformation Language): Namenski jezik za transformaciju modela.
-  - EVL (Validation Language): Namenski jezik za definisanje složenih poslovnih pravila i ograničenja nad modelima.
-  - EGL (Generation Language): Namenski jezik za generisanje izvornog programskog koda (Java, Rust, C++) iz modela.
-- Svi ovi jezici su integrisani i izgrađeni povrh iste jezičke osnove: EOL-a, što drastično smanjuje krivu učenja unutar ekosistema.
+  - *ETL* (Transformation Language): namenski jezik za transformaciju modela.
+  - *EVL* (Validation Language): namenski jezik za definisanje složenih poslovnih pravila i ograničenja nad modelima.
+  - *EGL* (Generation Language): namenski jezik za generisanje izvornog programskog koda (Java, Rust, C++) iz modela.
+- Svi ovi jezici su integrisani i izgrađeni povrh iste jezičke osnove: *EOL*-a, što drastično smanjuje krivu učenja unutar ekosistema.
 
 == Šta je EOL (Epsilon Object Language)?
 
 - Svi specifični jezici u Epsilonu (za transformacije, validaciju, generisanje koda) izgrađeni su povrh EOL-a.
-- Dizajniran kao namenska zamena za *OCL* (Object Constraint Language). 
+- Inspirisan *OCL*-om i proširuje ga imperativnim mogućnostima.
 - *Ključna razlika u odnosu na OCL:*
   - *OCL* je strogo deklarativan i sporedan (ne može da menja stanje modela, služi samo za upite i ograničenja).
-  - *EOL* je *hibridni jezik* koji zadržava OCL-like sintaksu za upite (`.select()`, `.allInstances`), ali donosi _imperativne konstrukte_ (izvorni kod može da stvara objekte, koristi petlje, grana se i direktno menja model).
+  - *EOL* je *hibridni jezik* koji zadržava ,,_OCL-like_" sintaksu za upite (`.select()`, `.allInstances`), ali donosi _imperativne konstrukte_ (izvorni kod može da stvara objekte, koristi petlje, grana se i direktno menja model).
 - Omogućava direktan rad sa heterogenim modelima i pozivanje izvornih Java biblioteka.
 
 == Šta je ETL (Epsilon Transformation Language)?
 
 - Razvijen na Univerzitetu u Jorku (University of York) u okviru *Epsilon* ekosistema @eclipse_epsilon.
-- Dizajniran sa akcentom na *fleksibilnost i pragmatičnost* sa ciljem da reši probleme krutosti čisto deklarativnih jezika.
+- Dizajniran sa akcentom na *fleksibilnost i pragmatičnost* sa ciljem da reši neke od problema čisto deklarativnih jezika.
 - *Hibridni jezik* koji prirodno balansira između deklarativnog i imperativnog stila:
-  - *Deklarativna struktura pravila:* Definiše se mapiranje (transformiši element $X$ u element $Y$).
-  - *Imperativno telo pravila:* Bilo koji kompleksan algoritam unutar pravila se piše slobodno kroz EOL blokove.
+  - *Deklarativna struktura pravila:* definiše se mapiranje (transformiši element $X$ u element $Y$).
+  - *Imperativno telo pravila:* bilo koji kompleksan algoritam unutar pravila se piše slobodno kroz EOL blokove.
 
 == Anatomija ETL datoteke i Pravila
 
 Struktura ETL modula (`.etl` fajl) sastoji se iz tri jasne sekcije:
-1. *Import section* (Uvoz): Omogućava uvoz drugih ETL modula ili fajlova iz Epsilon familije (npr. `import "Validacija.evl";`). Podržava nasleđivanje i *redefinisanje (overriding)* uvezenih pravila.
-2. *Rules section:* Centralni deo sa pravilima transformacije.
-3. *Operations section:* EOL metode/operacije kojima se proširuju koncepti metamodela (ekvivalent ATL helperima).
+1. *Import section* (Uvoz): omogućava uvoz drugih ETL modula ili fajlova iz Epsilon familije (npr. `import "Validacija.evl";`). Podržava nasleđivanje i *redefinisanje (overriding)* uvezenih pravila.
+2. *Rules section*: centralni deo sa pravilima transformacije.
+3. *Operations section*: EOL metode/operacije kojima se proširuju koncepti metamodela (ekvivalent ATL helperima).
 
 == Napredne karakteristike pravila:
-- *Modifikatori (Anotacije):* `@abstract` (pravilo koje se nasleđuje preko `extends`), `@greedy` (za polimorfna poklapanja tipova), `@lazy` (izvršava se isključivo na poziv) i `@primary` (daje prioritet rezultatu pravila).
-- *Inicijalizacija (Od v2.9):* Ciljni parametri u `to` sekciji mogu primiti izraz za inicijalizaciju radi dinamičkog određivanja konkretnog podtipa u letu na osnovu izvornog modela.
+- *Modifikatori (Anotacije)*: 
+  - `@abstract` (pravilo koje se nasleđuje preko `extends`), 
+  - `@greedy` (za polimorfna poklapanja tipova), 
+  - `@lazy` (izvršava se isključivo na poziv) i 
+  - `@primary` (daje prioritet rezultatu pravila).
+- *Inicijalizacija*: ciljni parametri u `to` sekciji mogu primiti izraz za inicijalizaciju radi dinamičkog određivanja konkretnog podtipa u letu na osnovu izvornog modela.
 
 == Životni ciklus i Semantika izvršavanja
 
 ETL motor prati strogo definisan redosled izvršavanja elemenata kroz tri ključne faze:
 
-1. *Izvršavanje PRE blokova:*
+1. *Izvršavanje PRE blokova*:
    - Pokreću se deklarisani `pre` blokovi (lokalni i nasleđeni) pre bilo kog pravila, a služe za inicijalizaciju globalnog konteksta transformacije ili ispis logova.
-2. *Evaluacija i izvršavanje pravila:*
+2. *Evaluacija i izvršavanje pravila*:
    - Motor prolazi kroz sve elemente. Pravilo se primenjuje ako se tip poklapa (ili je podtip) i ako element zadovoljava `guard` uslov lokalnog pravila i svih pravila koje ono proširuje (`extends`).
-3. *Izvršavanje POST blokova:*
+3. *Izvršavanje POST blokova*:
    - Nakon što su sva pravila izvršena, pokreću se `post` blokovi. Odlični su za završne proračune ili čuvanje grafa praćenja iz `System.context.transformationTrace`.
 
 == Epsilon (EOL) Tipovi podataka i Izrazi
 
-Svi tipovi i operacije dolaze iz bazičnog EOL jezika:
+Svi tipovi i operacije dolaze iz EOL jezika:
 
-- *Primitivni tipovi:* `Boolean`, `Integer`, `Real`, `String`, ali i `Native` (direktna instancijacija Java objekata unutar transformacije).
+- *Primitivni tipovi:* `Boolean`, `Integer`, `Real`, `String`, ali i `Native` (direktno instanciranje Java objekata unutar transformacije).
 - *Kolekcije* (Collection Types):
   - `Bag` (neuređena zbirka, sa duplikatima)
   - `Set` (neuređena zbirka, bez duplikata)
@@ -223,18 +237,18 @@ Svi tipovi i operacije dolaze iz bazičnog EOL jezika:
   - `OrderedSet` (uređena zbirka, bez duplikata)
 
 == Ključne EOL operacije i "Sintaksni šećer":
-- *Sintaksa:* Za razliku od ATL-a, koristi se obična tačka (`.`), a ne strelica (`->`) (npr. `.select()`, `.reject()`).
-- *Iteracija:* Pored `.collect()`, dozvoljene su klasične imperativne `for` i `while` petlje.
-- *Interaktivnost:* Podržana komunikacija sa korisnikom tokom izvršavanja (npr. `UserInput.confirm()` unutar guard-a).
+- *Sintaksa*: za razliku od ATL-a, koristi se obična tačka (`.`), a ne strelica (`->`) (npr. `.select()`, `.reject()`).
+- *Iteracija*: pored `.collect()`, dozvoljene su klasične imperativne `for` i `while` petlje.
+- *Interaktivnost*: podržana komunikacija sa korisnikom tokom izvršavanja (npr. `UserInput.confirm()` unutar guard-a).
 
 == Napredna rezolucija i Ekvivalentni operator
 
 - *Mehanizam praćenja kroz `.equivalent()` i `.equivalents()`:*
-  - Pozivom nad izvornim elementom, motor pretražuje uspostavljeni graf praćenja. Ako element nije transformisan, motor *u letu* pokreće odgovarajuće (i lenje) pravilo da izračuna par u ciljnom modelu.
+  - Pozivom nad izvornim elementom, engine pretražuje uspostavljeni graf praćenja. Ako element nije transformisan, engine pokreće odgovarajuće (i lenje) pravilo da izračuna par u ciljnom modelu.
 
 == Specijalni operator dodele (`::=`)
 - Najčešći šablon u transformacijama jeste dodela ekvivalentnog elementa. ETL uvodi ugrađeni sintaksni šećer preko operatora `::=` koji automatski poziva `.equivalent()` nad desnom stranom pre nego što izvrši dodelu:
-  - `t.columns ::= c.attributes.select(a | a.isValid);`
+  - `t.columns ::= c.attributes.select(a | a.name.isDefined() and a.name <> "");`
   - Gornji izraz zamenjuje potrebu za eksplicitnim pisanjem `.equivalent()` poziva na kraju filtriranja, što znatno skraćuje kod i povećava čitljivost specifikacije.
 
 == Primer: Kompletan izgled ETL koda
@@ -256,7 +270,14 @@ rule Class2Table
     
     -- Imperativno telo pravila uz koriscenje ::= operatora
     t.name = c.getCleanName();
-    t.columns ::= c.attributes.select(a | a.isValid);
+    t.columns ::= c.attributes.select(a | a.name.isDefined() and a.name <> "");
+}
+
+rule Attribute2Column
+    transform a : UML!Attribute
+    to col : DB!Column {
+    guard : a.name.isDefined() and a.name <> ""
+    col.name = a.name;
 }
 
 -- Operations Section (Ekvivalent ATL helperima)
@@ -283,43 +304,43 @@ stroke: 0.5pt + luma(120),
 
 == Izvršavanje: Traceability i Modifikacija modela
 
-=== 1. Mehanizam praćenja (Traceability)
+- *Mehanizam praćenja (Traceability)*:
 
-- ATL: Kreira internu, nevidljivu mapu transformisanih elemenata. Ako se pravila ciklično preklapaju, debagovanje i održavanje koda postaju izuzetno kompleksni @lebeuf2022towards.
+  - *ATL*: kreira internu, nevidljivu mapu transformisanih elemenata. Ako se pravila ciklično preklapaju, debagovanje i održavanje koda postaju izuzetno kompleksni.
 
-- ETL: Koristi eksplicitni Traceability Graph. Kroz operacije .equivalent() i .equivalents(), programer u svakom trenutku može programski da ispita i promeni tok istorije transformacije.
+  - *ETL*: koristi eksplicitni Traceability Graph. Kroz operacije .equivalent() i .equivalents(), programer u svakom trenutku može programski da ispita i promeni tok istorije transformacije.
 
-=== 2. Modifikacija ulaznog modela (In-place / In-flight)
+- *Modifikacija ulaznog modela (In-place / In-flight)*:
 
-- ATL Normal Mode: Izvor je striktno Read-Only.
+  - *ATL Normal Mode*: izvor je striktno Read-Only.
 
-- ATL Refining Mode: Omogućava in-place modifikaciju, ali motor vrši kopiranje celog modela u pozadini.
+  - *ATL Refining Mode*: omogućava in-place modifikaciju, ali motor vrši kopiranje celog modela u pozadini.
 
-- ETL: Nema poseban režim rada; dopušta in-flight izmene. Možete modifikovati izvorni element direktno u telu pravila dok transformacija traje.
+  - *ETL*: nema poseban režim rada; dopušta in-flight izmene. Možete modifikovati izvorni element direktno u telu pravila dok transformacija traje.
 
 == Šta kaže literatura? Empirijska analiza
 
-- Nalazi empirijskih studija (@paige2011, @struber2016empirical, @stephan2013empirical):
+- Nalazi empirijskih studija (@struber2016empirical):
 
-- Kriva učenja (Learning Curve) i Ljudski faktori:
+- Kriva učenja (*learning curve*) i ljudski faktori:
 
-- ETL je znatno intuitivniji za inženjere koji dolaze iz sveta tradicionalnog programiranja (Java, C++), zbog hibridnog/imperativnog stila @struber2016empirical.
+  - *ETL* je znatno intuitivniji za inženjere koji dolaze iz sveta tradicionalnog programiranja (Java, C++), zbog hibridnog/imperativnog stila @struber2016empirical.
 
-- ATL zahteva kognitivnu promenu paradigme ka čistom funkcionalnom razmišljanju i OCL logici.
+  - *ATL* zahteva kognitivnu promenu paradigme ka čistom funkcionalnom razmišljanju i OCL logici.
 
-- Održavanje koda i Kvalitet u praksi:
+- Održavanje koda i kvalitet u praksi:
 
-- Za jednostavne transformacije, ATL kod je kraći i formalno elegantniji.
+  - Za jednostavne transformacije, *ATL* kod je kraći i formalno elegantniji.
 
-- Pri skaliranju na kompleksne industrijske sisteme, programeri u praksi preferiraju hibridni i eksplicitni pristup (ETL) zbog lakšeg debagovanja i održavanja koda @stephan2013empirical.
+  - Pri skaliranju na kompleksne industrijske sisteme, programeri u praksi preferiraju hibridni i eksplicitni pristup (*ETL*) zbog lakšeg debagovanja i održavanja koda.
 
-== Zaključak: Inženjerski kompromis
+== Zaključak
 
-- ATL ostaje "zlatni standard" i sigurna luka za formalno čiste, striktno deklarativne transformacije unutar standardnog Eclipse/EMF ekosistema (kako je i prikazano u Poglavlju 8 naše knjige @brambilla2017model).
+- *ATL* ostaje ,,zlatni standard" i sigurna luka za formalno čiste, striktno deklarativne transformacije unutar standardnog Eclipse/EMF ekosistema (kako je i prikazano u Poglavlju 8 knjige @brambilla2017model).
 
-- ETL predstavlja evoluciju ka pragmatičnom inženjerstvu – idealan izbor za heterogene sisteme, kompleksnu biznis logiku i timove koji žele bržu adaptaciju.
+- *ETL* predstavlja evoluciju ka pragmatičnom inženjerstvu, samim time je idealan izbor za heterogene sisteme, kompleksnu biznis logiku i timove koji žele bržu adaptaciju.
 
-- Glavna poruka: Izbor jezika u modernoj industriji direktno zavisi od kompleksnosti samog metamodela i stvarne potrebe za integracijom sa nesrodnim tehnologijama @hoppner2023current.
+- Izbor jezika direktno zavisi od kompleksnosti samog metamodela i stvarne potrebe za integracijom sa nesrodnim tehnologijama @muller2005executable.
 
 #centered-slide()[
   #align(center)[
