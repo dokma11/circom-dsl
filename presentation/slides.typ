@@ -36,7 +36,10 @@
 #slide[
   #align(left + top)[
     #set text(size: 25pt)
-    #text(size: 1.5em, weight: "bold")[Poređenje jezika za transformaciju modela: ATL i ETL]
+    #text(
+      size: 1.5em,
+      weight: "bold",
+    )[Poređenje jezika za transformaciju modela: ATL i ETL]
     #v(0.8em)
     Domensko orijentisano modelovanje i jezici - Prezentacija
     #v(0.6em)
@@ -80,15 +83,15 @@
 ATL datoteke se dele na tri ključne vrste u zavisnosti od uloge:
 
 1. *Modules* (Moduli)
-   - Glavne izvršne jedinice za Model-to-Model (M2M) transformacije.
-   - Sadrže deklarativna i imperativna pravila mapiranja.
-   - Naziv modula mora da se poklapa sa nazivom fajla.
+  - Glavne izvršne jedinice za Model-to-Model (M2M) transformacije.
+  - Sadrže deklarativna i imperativna pravila mapiranja.
+  - Naziv modula mora da se poklapa sa nazivom fajla.
 2. *Queries* (Upiti)
-   - Nezavisni delovi koda koji računaju jednu specifičnu vrednost nad modelom.
-   - Ne prave novi model, rezultat je najčešće primitivni tip ili tekstualni fajl.
+  - Nezavisni delovi koda koji računaju jednu specifičnu vrednost nad modelom.
+  - Ne prave novi model, rezultat je najčešće primitivni tip ili tekstualni fajl.
 3. *Libraries* (Biblioteke)
-   - Sadrže pomoćne funkcije (*helpers*) koje se mogu ponovo iskoristiti kroz više modula ili upita.
-   - Pomažu u modularizaciji koda.
+  - Sadrže pomoćne funkcije (*helpers*) koje se mogu ponovo iskoristiti kroz više modula ili upita.
+  - Pomažu u modularizaciji koda.
 
 == Vrste pravila u ATL modulima
 
@@ -109,8 +112,8 @@ Unutar modula, transformacija se izvršava kroz tri vrste pravila:
 Svaki ATL modul (`.atl` fajl) ima strogo definisanu strukturu sekcija:
 
 1. *Header section* (Zaglavlje): definiše naziv modula, ulazne/izlazne modele i metamodele, kao i režim rada.
-   - `module Book2Publication;`
-   - `create OUT : Publication from IN : Book;`
+  - `module Book2Publication;`
+  - `create OUT : Publication from IN : Book;`
 2. *Import section* (Uvoz): omogućava uvoz spoljnih biblioteka (npr. `uses strings;`).
 3. *Helpers / Rules section*: centralni deo koda sa pomoćnim funkcijama i pravilima.
 
@@ -156,7 +159,7 @@ helper context UML!Class def : getCleanName() : String =
 rule Class2Table {
     from
         c : UML!Class (not c.isAbstract)
-    to 
+    to
         t : DB!Table (
             name <- c.getCleanName(),
             columns <- c.attributes->select(a | a.name <> '')
@@ -207,10 +210,10 @@ Struktura ETL modula (`.etl` fajl) sastoji se iz tri jasne sekcije:
 3. *Operations section*: EOL metode/operacije kojima se proširuju koncepti metamodela (ekvivalent ATL helperima).
 
 == Napredne karakteristike pravila:
-- *Modifikatori (Anotacije)*: 
-  - `@abstract` (pravilo koje se nasleđuje preko `extends`), 
-  - `@greedy` (za polimorfna poklapanja tipova), 
-  - `@lazy` (izvršava se isključivo na poziv) i 
+- *Modifikatori (Anotacije)*:
+  - `@abstract` (pravilo koje se nasleđuje preko `extends`),
+  - `@greedy` (za polimorfna poklapanja tipova),
+  - `@lazy` (izvršava se isključivo na poziv) i
   - `@primary` (daje prioritet rezultatu pravila).
 - *Inicijalizacija*: ciljni parametri u `to` sekciji mogu primiti izraz za inicijalizaciju radi dinamičkog određivanja konkretnog podtipa u letu na osnovu izvornog modela.
 
@@ -219,11 +222,11 @@ Struktura ETL modula (`.etl` fajl) sastoji se iz tri jasne sekcije:
 ETL motor prati strogo definisan redosled izvršavanja elemenata kroz tri ključne faze:
 
 1. *Izvršavanje PRE blokova*:
-   - Pokreću se deklarisani `pre` blokovi (lokalni i nasleđeni) pre bilo kog pravila, a služe za inicijalizaciju globalnog konteksta transformacije ili ispis logova.
+  - Pokreću se deklarisani `pre` blokovi (lokalni i nasleđeni) pre bilo kog pravila, a služe za inicijalizaciju globalnog konteksta transformacije ili ispis logova.
 2. *Evaluacija i izvršavanje pravila*:
-   - Motor prolazi kroz sve elemente. Pravilo se primenjuje ako se tip poklapa (ili je podtip) i ako element zadovoljava `guard` uslov lokalnog pravila i svih pravila koje ono proširuje (`extends`).
+  - Motor prolazi kroz sve elemente. Pravilo se primenjuje ako se tip poklapa (ili je podtip) i ako element zadovoljava `guard` uslov lokalnog pravila i svih pravila koje ono proširuje (`extends`).
 3. *Izvršavanje POST blokova*:
-   - Nakon što su sva pravila izvršena, pokreću se `post` blokovi. Odlični su za završne proračune ili čuvanje grafa praćenja iz `System.context.transformationTrace`.
+  - Nakon što su sva pravila izvršena, pokreću se `post` blokovi. Odlični su za završne proračune ili čuvanje grafa praćenja iz `System.context.transformationTrace`.
 
 == Epsilon (EOL) Tipovi podataka i Izrazi
 
@@ -264,10 +267,10 @@ pre { "Zapoceto mapiranje modela...".println(); }
 rule Class2Table
     transform c : UML!Class
     to t : DB!Table {
-    
+
     -- Uslov unutar pravila (Guard)
     guard : not c.isAbstract
-    
+
     -- Imperativno telo pravila uz koriscenje ::= operatora
     t.name = c.getCleanName();
     t.columns ::= c.attributes.select(a | a.name.isDefined() and a.name <> "");
@@ -289,17 +292,29 @@ operation UML!Class getCleanName() : String {
 == Direktno poređenje: ATL vs. ETL
 
 #table(
-columns: (1.2fr, 2fr, 2fr),
-inset: 8pt,
-align: horizon,
-stroke: 0.5pt + luma(120),
-[Kriterijum], [ATL (Eclipse)], [ETL (Epsilon)],
-[Upitni jezik], [Strogi OCL (čisto funkcionalni)], [EOL (OCL proširen imperativom)],
-[Sintaksa dodele], [Deklarativne strelice ($arrow.l$)], [Imperativno (`=`) i ekvivalentno (`::=`)],
-[Životni ciklus], [Nema pre/post faze], [Eksplicitni pre i post blokovi],
-[Modularnost], [Helperi i fiksne biblioteke], [Nasleđivanje modula, pravila i redefinisanje],
-[Interaktivnost], [Nemoguća (striktno batch režim)], [Podržana (korisnički unos tokom izvršavanja)],
-[Heterogenost], [Primarno EMF (Ecore)], [EMF, XML, CSV, Relacione baze],
+  columns: (1.2fr, 2fr, 2fr),
+  inset: 8pt,
+  align: horizon,
+  stroke: 0.5pt + luma(120),
+  [Kriterijum], [ATL (Eclipse)], [ETL (Epsilon)],
+  [Upitni jezik],
+  [Strogi OCL (čisto funkcionalni)],
+  [EOL (OCL proširen imperativom)],
+
+  [Sintaksa dodele],
+  [Deklarativne strelice ($arrow.l$)],
+  [Imperativno (`=`) i ekvivalentno (`::=`)],
+
+  [Životni ciklus], [Nema pre/post faze], [Eksplicitni pre i post blokovi],
+  [Modularnost],
+  [Helperi i fiksne biblioteke],
+  [Nasleđivanje modula, pravila i redefinisanje],
+
+  [Interaktivnost],
+  [Nemoguća (striktno batch režim)],
+  [Podržana (korisnički unos tokom izvršavanja)],
+
+  [Heterogenost], [Primarno EMF (Ecore)], [EMF, XML, CSV, Relacione baze],
 )
 
 == Izvršavanje: Traceability i Modifikacija modela
