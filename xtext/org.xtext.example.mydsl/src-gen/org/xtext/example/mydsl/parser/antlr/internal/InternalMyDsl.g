@@ -423,9 +423,76 @@ ruleSignal returns [EObject current=null]
 				newLeafNode(otherlv_9, grammarAccess.getSignalAccess().getRightCurlyBracketKeyword_5_4());
 			}
 		)?
-		otherlv_10=';'
+		(
+			otherlv_10='{'
+			{
+				newLeafNode(otherlv_10, grammarAccess.getSignalAccess().getLeftCurlyBracketKeyword_6_0());
+			}
+			otherlv_11='size'
+			{
+				newLeafNode(otherlv_11, grammarAccess.getSignalAccess().getSizeKeyword_6_1());
+			}
+			otherlv_12=':'
+			{
+				newLeafNode(otherlv_12, grammarAccess.getSignalAccess().getColonKeyword_6_2());
+			}
+			(
+				(
+					lv_ArraySize_13_0=RULE_INT
+					{
+						newLeafNode(lv_ArraySize_13_0, grammarAccess.getSignalAccess().getArraySizeINTTerminalRuleCall_6_3_0());
+					}
+					{
+						if ($current==null) {
+							$current = createModelElement(grammarAccess.getSignalRule());
+						}
+						setWithLastConsumed(
+							$current,
+							"ArraySize",
+							lv_ArraySize_13_0,
+							"org.eclipse.xtext.common.Terminals.INT");
+					}
+				)
+			)
+			otherlv_14=','
+			{
+				newLeafNode(otherlv_14, grammarAccess.getSignalAccess().getCommaKeyword_6_4());
+			}
+			otherlv_15='elementType'
+			{
+				newLeafNode(otherlv_15, grammarAccess.getSignalAccess().getElementTypeKeyword_6_5());
+			}
+			otherlv_16=':'
+			{
+				newLeafNode(otherlv_16, grammarAccess.getSignalAccess().getColonKeyword_6_6());
+			}
+			(
+				(
+					{
+						newCompositeNode(grammarAccess.getSignalAccess().getElementTypeESignalTypeEnumRuleCall_6_7_0());
+					}
+					lv_ElementType_17_0=ruleESignalType
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getSignalRule());
+						}
+						set(
+							$current,
+							"ElementType",
+							lv_ElementType_17_0,
+							"org.xtext.example.mydsl.MyDsl.ESignalType");
+						afterParserOrEnumRuleCall();
+					}
+				)
+			)
+			otherlv_18='}'
+			{
+				newLeafNode(otherlv_18, grammarAccess.getSignalAccess().getRightCurlyBracketKeyword_6_8());
+			}
+		)?
+		otherlv_19=';'
 		{
-			newLeafNode(otherlv_10, grammarAccess.getSignalAccess().getSemicolonKeyword_6());
+			newLeafNode(otherlv_19, grammarAccess.getSignalAccess().getSemicolonKeyword_7());
 		}
 	)
 ;

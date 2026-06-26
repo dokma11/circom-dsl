@@ -199,7 +199,14 @@ public class MyDslSemanticSequencer extends AbstractDelegatingSemanticSequencer 
 	 *     Signal returns Signal
 	 *
 	 * Constraint:
-	 *     (Visibility=EVisibility Direction=EDirection Name=ID Type=ESignalType BitWidth=INT?)
+	 *     (
+	 *         Visibility=EVisibility 
+	 *         Direction=EDirection 
+	 *         Name=ID 
+	 *         Type=ESignalType 
+	 *         BitWidth=INT? 
+	 *         (ArraySize=INT ElementType=ESignalType)?
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_Signal(ISerializationContext context, Signal semanticObject) {

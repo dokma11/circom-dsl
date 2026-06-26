@@ -22,7 +22,7 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalMyDslParser extends AbstractInternalAntlrParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_ID", "RULE_INT", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'circuit'", "'{'", "'}'", "'subcircuit'", "':'", "'bitWidth'", "';'", "'constrain'", "'let'", "'='", "'mux'", "'('", "','", "')'", "'unsafe'", "'@reason'", "'@curve'", "'@hash'", "'private'", "'public'", "'input'", "'output'", "'inter'", "'u8'", "'u16'", "'u32'", "'u64'", "'u128'", "'bool'", "'Field'", "'Bits'", "'Array'", "'=='", "'>'", "'>='", "'<'", "'<='", "'bn128'", "'bls12_381'", "'Poseidon'", "'MiMC'", "'SHA256'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_ID", "RULE_INT", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'circuit'", "'{'", "'}'", "'subcircuit'", "':'", "'bitWidth'", "'size'", "','", "'elementType'", "';'", "'constrain'", "'let'", "'='", "'mux'", "'('", "')'", "'unsafe'", "'@reason'", "'@curve'", "'@hash'", "'private'", "'public'", "'input'", "'output'", "'inter'", "'u8'", "'u16'", "'u32'", "'u64'", "'u128'", "'bool'", "'Field'", "'Bits'", "'Array'", "'=='", "'>'", "'>='", "'<'", "'<='", "'bn128'", "'bls12_381'", "'Poseidon'", "'MiMC'", "'SHA256'"
     };
     public static final int T__50=50;
     public static final int T__19=19;
@@ -36,6 +36,8 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
     public static final int T__14=14;
     public static final int T__51=51;
     public static final int T__52=52;
+    public static final int T__53=53;
+    public static final int T__54=54;
     public static final int RULE_ID=4;
     public static final int T__26=26;
     public static final int T__27=27;
@@ -184,7 +186,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                 int alt1=2;
                 int LA1_0 = input.LA(1);
 
-                if ( ((LA1_0>=27 && LA1_0<=28)) ) {
+                if ( ((LA1_0>=29 && LA1_0<=30)) ) {
                     alt1=1;
                 }
 
@@ -267,7 +269,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                 int alt2=2;
                 int LA2_0 = input.LA(1);
 
-                if ( ((LA2_0>=29 && LA2_0<=30)) ) {
+                if ( ((LA2_0>=31 && LA2_0<=32)) ) {
                     alt2=1;
                 }
 
@@ -347,7 +349,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                 int alt3=2;
                 int LA3_0 = input.LA(1);
 
-                if ( (LA3_0==14||(LA3_0>=27 && LA3_0<=28)) ) {
+                if ( (LA3_0==14||(LA3_0>=29 && LA3_0<=30)) ) {
                     alt3=1;
                 }
 
@@ -484,7 +486,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                 int alt4=2;
                 int LA4_0 = input.LA(1);
 
-                if ( ((LA4_0>=27 && LA4_0<=28)) ) {
+                if ( ((LA4_0>=29 && LA4_0<=30)) ) {
                     alt4=1;
                 }
 
@@ -567,7 +569,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                 int alt5=2;
                 int LA5_0 = input.LA(1);
 
-                if ( ((LA5_0>=29 && LA5_0<=30)) ) {
+                if ( ((LA5_0>=31 && LA5_0<=32)) ) {
                     alt5=1;
                 }
 
@@ -704,7 +706,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleSignal"
-    // InternalMyDsl.g:303:1: ruleSignal returns [EObject current=null] : ( ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? otherlv_10= ';' ) ;
+    // InternalMyDsl.g:303:1: ruleSignal returns [EObject current=null] : ( ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? (otherlv_10= '{' otherlv_11= 'size' otherlv_12= ':' ( (lv_ArraySize_13_0= RULE_INT ) ) otherlv_14= ',' otherlv_15= 'elementType' otherlv_16= ':' ( (lv_ElementType_17_0= ruleESignalType ) ) otherlv_18= '}' )? otherlv_19= ';' ) ;
     public final EObject ruleSignal() throws RecognitionException {
         EObject current = null;
 
@@ -716,22 +718,32 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         Token lv_BitWidth_8_0=null;
         Token otherlv_9=null;
         Token otherlv_10=null;
+        Token otherlv_11=null;
+        Token otherlv_12=null;
+        Token lv_ArraySize_13_0=null;
+        Token otherlv_14=null;
+        Token otherlv_15=null;
+        Token otherlv_16=null;
+        Token otherlv_18=null;
+        Token otherlv_19=null;
         Enumerator lv_Visibility_0_0 = null;
 
         Enumerator lv_Direction_1_0 = null;
 
         Enumerator lv_Type_4_0 = null;
 
+        Enumerator lv_ElementType_17_0 = null;
+
 
 
         	enterRule();
 
         try {
-            // InternalMyDsl.g:309:2: ( ( ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? otherlv_10= ';' ) )
-            // InternalMyDsl.g:310:2: ( ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? otherlv_10= ';' )
+            // InternalMyDsl.g:309:2: ( ( ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? (otherlv_10= '{' otherlv_11= 'size' otherlv_12= ':' ( (lv_ArraySize_13_0= RULE_INT ) ) otherlv_14= ',' otherlv_15= 'elementType' otherlv_16= ':' ( (lv_ElementType_17_0= ruleESignalType ) ) otherlv_18= '}' )? otherlv_19= ';' ) )
+            // InternalMyDsl.g:310:2: ( ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? (otherlv_10= '{' otherlv_11= 'size' otherlv_12= ':' ( (lv_ArraySize_13_0= RULE_INT ) ) otherlv_14= ',' otherlv_15= 'elementType' otherlv_16= ':' ( (lv_ElementType_17_0= ruleESignalType ) ) otherlv_18= '}' )? otherlv_19= ';' )
             {
-            // InternalMyDsl.g:310:2: ( ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? otherlv_10= ';' )
-            // InternalMyDsl.g:311:3: ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? otherlv_10= ';'
+            // InternalMyDsl.g:310:2: ( ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? (otherlv_10= '{' otherlv_11= 'size' otherlv_12= ':' ( (lv_ArraySize_13_0= RULE_INT ) ) otherlv_14= ',' otherlv_15= 'elementType' otherlv_16= ':' ( (lv_ElementType_17_0= ruleESignalType ) ) otherlv_18= '}' )? otherlv_19= ';' )
+            // InternalMyDsl.g:311:3: ( (lv_Visibility_0_0= ruleEVisibility ) ) ( (lv_Direction_1_0= ruleEDirection ) ) ( (lv_Name_2_0= RULE_ID ) ) otherlv_3= ':' ( (lv_Type_4_0= ruleESignalType ) ) (otherlv_5= '{' otherlv_6= 'bitWidth' otherlv_7= ':' ( (lv_BitWidth_8_0= RULE_INT ) ) otherlv_9= '}' )? (otherlv_10= '{' otherlv_11= 'size' otherlv_12= ':' ( (lv_ArraySize_13_0= RULE_INT ) ) otherlv_14= ',' otherlv_15= 'elementType' otherlv_16= ':' ( (lv_ElementType_17_0= ruleESignalType ) ) otherlv_18= '}' )? otherlv_19= ';'
             {
             // InternalMyDsl.g:311:3: ( (lv_Visibility_0_0= ruleEVisibility ) )
             // InternalMyDsl.g:312:4: (lv_Visibility_0_0= ruleEVisibility )
@@ -861,7 +873,11 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
             int LA6_0 = input.LA(1);
 
             if ( (LA6_0==12) ) {
-                alt6=1;
+                int LA6_1 = input.LA(2);
+
+                if ( (LA6_1==16) ) {
+                    alt6=1;
+                }
             }
             switch (alt6) {
                 case 1 :
@@ -905,7 +921,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    otherlv_9=(Token)match(input,13,FOLLOW_16); 
+                    otherlv_9=(Token)match(input,13,FOLLOW_13); 
 
                     				newLeafNode(otherlv_9, grammarAccess.getSignalAccess().getRightCurlyBracketKeyword_5_4());
                     			
@@ -915,9 +931,111 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_10=(Token)match(input,17,FOLLOW_2); 
+            // InternalMyDsl.g:426:3: (otherlv_10= '{' otherlv_11= 'size' otherlv_12= ':' ( (lv_ArraySize_13_0= RULE_INT ) ) otherlv_14= ',' otherlv_15= 'elementType' otherlv_16= ':' ( (lv_ElementType_17_0= ruleESignalType ) ) otherlv_18= '}' )?
+            int alt7=2;
+            int LA7_0 = input.LA(1);
 
-            			newLeafNode(otherlv_10, grammarAccess.getSignalAccess().getSemicolonKeyword_6());
+            if ( (LA7_0==12) ) {
+                alt7=1;
+            }
+            switch (alt7) {
+                case 1 :
+                    // InternalMyDsl.g:427:4: otherlv_10= '{' otherlv_11= 'size' otherlv_12= ':' ( (lv_ArraySize_13_0= RULE_INT ) ) otherlv_14= ',' otherlv_15= 'elementType' otherlv_16= ':' ( (lv_ElementType_17_0= ruleESignalType ) ) otherlv_18= '}'
+                    {
+                    otherlv_10=(Token)match(input,12,FOLLOW_16); 
+
+                    				newLeafNode(otherlv_10, grammarAccess.getSignalAccess().getLeftCurlyBracketKeyword_6_0());
+                    			
+                    otherlv_11=(Token)match(input,17,FOLLOW_11); 
+
+                    				newLeafNode(otherlv_11, grammarAccess.getSignalAccess().getSizeKeyword_6_1());
+                    			
+                    otherlv_12=(Token)match(input,15,FOLLOW_15); 
+
+                    				newLeafNode(otherlv_12, grammarAccess.getSignalAccess().getColonKeyword_6_2());
+                    			
+                    // InternalMyDsl.g:439:4: ( (lv_ArraySize_13_0= RULE_INT ) )
+                    // InternalMyDsl.g:440:5: (lv_ArraySize_13_0= RULE_INT )
+                    {
+                    // InternalMyDsl.g:440:5: (lv_ArraySize_13_0= RULE_INT )
+                    // InternalMyDsl.g:441:6: lv_ArraySize_13_0= RULE_INT
+                    {
+                    lv_ArraySize_13_0=(Token)match(input,RULE_INT,FOLLOW_17); 
+
+                    						newLeafNode(lv_ArraySize_13_0, grammarAccess.getSignalAccess().getArraySizeINTTerminalRuleCall_6_3_0());
+                    					
+
+                    						if (current==null) {
+                    							current = createModelElement(grammarAccess.getSignalRule());
+                    						}
+                    						setWithLastConsumed(
+                    							current,
+                    							"ArraySize",
+                    							lv_ArraySize_13_0,
+                    							"org.eclipse.xtext.common.Terminals.INT");
+                    					
+
+                    }
+
+
+                    }
+
+                    otherlv_14=(Token)match(input,18,FOLLOW_18); 
+
+                    				newLeafNode(otherlv_14, grammarAccess.getSignalAccess().getCommaKeyword_6_4());
+                    			
+                    otherlv_15=(Token)match(input,19,FOLLOW_11); 
+
+                    				newLeafNode(otherlv_15, grammarAccess.getSignalAccess().getElementTypeKeyword_6_5());
+                    			
+                    otherlv_16=(Token)match(input,15,FOLLOW_12); 
+
+                    				newLeafNode(otherlv_16, grammarAccess.getSignalAccess().getColonKeyword_6_6());
+                    			
+                    // InternalMyDsl.g:469:4: ( (lv_ElementType_17_0= ruleESignalType ) )
+                    // InternalMyDsl.g:470:5: (lv_ElementType_17_0= ruleESignalType )
+                    {
+                    // InternalMyDsl.g:470:5: (lv_ElementType_17_0= ruleESignalType )
+                    // InternalMyDsl.g:471:6: lv_ElementType_17_0= ruleESignalType
+                    {
+
+                    						newCompositeNode(grammarAccess.getSignalAccess().getElementTypeESignalTypeEnumRuleCall_6_7_0());
+                    					
+                    pushFollow(FOLLOW_9);
+                    lv_ElementType_17_0=ruleESignalType();
+
+                    state._fsp--;
+
+
+                    						if (current==null) {
+                    							current = createModelElementForParent(grammarAccess.getSignalRule());
+                    						}
+                    						set(
+                    							current,
+                    							"ElementType",
+                    							lv_ElementType_17_0,
+                    							"org.xtext.example.mydsl.MyDsl.ESignalType");
+                    						afterParserOrEnumRuleCall();
+                    					
+
+                    }
+
+
+                    }
+
+                    otherlv_18=(Token)match(input,13,FOLLOW_19); 
+
+                    				newLeafNode(otherlv_18, grammarAccess.getSignalAccess().getRightCurlyBracketKeyword_6_8());
+                    			
+
+                    }
+                    break;
+
+            }
+
+            otherlv_19=(Token)match(input,20,FOLLOW_2); 
+
+            			newLeafNode(otherlv_19, grammarAccess.getSignalAccess().getSemicolonKeyword_7());
             		
 
             }
@@ -942,7 +1060,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleConstraintBlock"
-    // InternalMyDsl.g:434:1: entryRuleConstraintBlock returns [EObject current=null] : iv_ruleConstraintBlock= ruleConstraintBlock EOF ;
+    // InternalMyDsl.g:501:1: entryRuleConstraintBlock returns [EObject current=null] : iv_ruleConstraintBlock= ruleConstraintBlock EOF ;
     public final EObject entryRuleConstraintBlock() throws RecognitionException {
         EObject current = null;
 
@@ -950,8 +1068,8 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalMyDsl.g:434:56: (iv_ruleConstraintBlock= ruleConstraintBlock EOF )
-            // InternalMyDsl.g:435:2: iv_ruleConstraintBlock= ruleConstraintBlock EOF
+            // InternalMyDsl.g:501:56: (iv_ruleConstraintBlock= ruleConstraintBlock EOF )
+            // InternalMyDsl.g:502:2: iv_ruleConstraintBlock= ruleConstraintBlock EOF
             {
              newCompositeNode(grammarAccess.getConstraintBlockRule()); 
             pushFollow(FOLLOW_1);
@@ -978,7 +1096,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleConstraintBlock"
-    // InternalMyDsl.g:441:1: ruleConstraintBlock returns [EObject current=null] : ( () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}' ) ;
+    // InternalMyDsl.g:508:1: ruleConstraintBlock returns [EObject current=null] : ( () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}' ) ;
     public final EObject ruleConstraintBlock() throws RecognitionException {
         EObject current = null;
 
@@ -1000,14 +1118,14 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:447:2: ( ( () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}' ) )
-            // InternalMyDsl.g:448:2: ( () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}' )
+            // InternalMyDsl.g:514:2: ( ( () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}' ) )
+            // InternalMyDsl.g:515:2: ( () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}' )
             {
-            // InternalMyDsl.g:448:2: ( () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}' )
-            // InternalMyDsl.g:449:3: () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}'
+            // InternalMyDsl.g:515:2: ( () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}' )
+            // InternalMyDsl.g:516:3: () otherlv_1= 'constrain' otherlv_2= '{' ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )* otherlv_8= '}'
             {
-            // InternalMyDsl.g:449:3: ()
-            // InternalMyDsl.g:450:4: 
+            // InternalMyDsl.g:516:3: ()
+            // InternalMyDsl.g:517:4: 
             {
 
             				current = forceCreateModelElement(
@@ -1017,65 +1135,65 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_1=(Token)match(input,18,FOLLOW_5); 
+            otherlv_1=(Token)match(input,21,FOLLOW_5); 
 
             			newLeafNode(otherlv_1, grammarAccess.getConstraintBlockAccess().getConstrainKeyword_1());
             		
-            otherlv_2=(Token)match(input,12,FOLLOW_17); 
+            otherlv_2=(Token)match(input,12,FOLLOW_20); 
 
             			newLeafNode(otherlv_2, grammarAccess.getConstraintBlockAccess().getLeftCurlyBracketKeyword_2());
             		
-            // InternalMyDsl.g:464:3: ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )*
-            loop7:
+            // InternalMyDsl.g:531:3: ( ( (lv_comparisons_3_0= ruleComparison ) ) | ( (lv_letBindings_4_0= ruleLetBinding ) ) | ( (lv_muxExpressions_5_0= ruleMuxExpression ) ) | ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) ) | ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) ) )*
+            loop8:
             do {
-                int alt7=6;
+                int alt8=6;
                 switch ( input.LA(1) ) {
                 case RULE_ID:
                     {
-                    int LA7_2 = input.LA(2);
+                    int LA8_2 = input.LA(2);
 
-                    if ( ((LA7_2>=43 && LA7_2<=47)) ) {
-                        alt7=1;
+                    if ( ((LA8_2>=45 && LA8_2<=49)) ) {
+                        alt8=1;
                     }
-                    else if ( (LA7_2==22) ) {
-                        alt7=4;
+                    else if ( (LA8_2==25) ) {
+                        alt8=4;
                     }
 
 
                     }
                     break;
-                case 19:
+                case 22:
                     {
-                    alt7=2;
+                    alt8=2;
                     }
                     break;
-                case 21:
+                case 24:
                     {
-                    alt7=3;
+                    alt8=3;
                     }
                     break;
-                case 25:
+                case 27:
                     {
-                    alt7=5;
+                    alt8=5;
                     }
                     break;
 
                 }
 
-                switch (alt7) {
+                switch (alt8) {
             	case 1 :
-            	    // InternalMyDsl.g:465:4: ( (lv_comparisons_3_0= ruleComparison ) )
+            	    // InternalMyDsl.g:532:4: ( (lv_comparisons_3_0= ruleComparison ) )
             	    {
-            	    // InternalMyDsl.g:465:4: ( (lv_comparisons_3_0= ruleComparison ) )
-            	    // InternalMyDsl.g:466:5: (lv_comparisons_3_0= ruleComparison )
+            	    // InternalMyDsl.g:532:4: ( (lv_comparisons_3_0= ruleComparison ) )
+            	    // InternalMyDsl.g:533:5: (lv_comparisons_3_0= ruleComparison )
             	    {
-            	    // InternalMyDsl.g:466:5: (lv_comparisons_3_0= ruleComparison )
-            	    // InternalMyDsl.g:467:6: lv_comparisons_3_0= ruleComparison
+            	    // InternalMyDsl.g:533:5: (lv_comparisons_3_0= ruleComparison )
+            	    // InternalMyDsl.g:534:6: lv_comparisons_3_0= ruleComparison
             	    {
 
             	    						newCompositeNode(grammarAccess.getConstraintBlockAccess().getComparisonsComparisonParserRuleCall_3_0_0());
             	    					
-            	    pushFollow(FOLLOW_17);
+            	    pushFollow(FOLLOW_20);
             	    lv_comparisons_3_0=ruleComparison();
 
             	    state._fsp--;
@@ -1101,18 +1219,18 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 2 :
-            	    // InternalMyDsl.g:485:4: ( (lv_letBindings_4_0= ruleLetBinding ) )
+            	    // InternalMyDsl.g:552:4: ( (lv_letBindings_4_0= ruleLetBinding ) )
             	    {
-            	    // InternalMyDsl.g:485:4: ( (lv_letBindings_4_0= ruleLetBinding ) )
-            	    // InternalMyDsl.g:486:5: (lv_letBindings_4_0= ruleLetBinding )
+            	    // InternalMyDsl.g:552:4: ( (lv_letBindings_4_0= ruleLetBinding ) )
+            	    // InternalMyDsl.g:553:5: (lv_letBindings_4_0= ruleLetBinding )
             	    {
-            	    // InternalMyDsl.g:486:5: (lv_letBindings_4_0= ruleLetBinding )
-            	    // InternalMyDsl.g:487:6: lv_letBindings_4_0= ruleLetBinding
+            	    // InternalMyDsl.g:553:5: (lv_letBindings_4_0= ruleLetBinding )
+            	    // InternalMyDsl.g:554:6: lv_letBindings_4_0= ruleLetBinding
             	    {
 
             	    						newCompositeNode(grammarAccess.getConstraintBlockAccess().getLetBindingsLetBindingParserRuleCall_3_1_0());
             	    					
-            	    pushFollow(FOLLOW_17);
+            	    pushFollow(FOLLOW_20);
             	    lv_letBindings_4_0=ruleLetBinding();
 
             	    state._fsp--;
@@ -1138,18 +1256,18 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 3 :
-            	    // InternalMyDsl.g:505:4: ( (lv_muxExpressions_5_0= ruleMuxExpression ) )
+            	    // InternalMyDsl.g:572:4: ( (lv_muxExpressions_5_0= ruleMuxExpression ) )
             	    {
-            	    // InternalMyDsl.g:505:4: ( (lv_muxExpressions_5_0= ruleMuxExpression ) )
-            	    // InternalMyDsl.g:506:5: (lv_muxExpressions_5_0= ruleMuxExpression )
+            	    // InternalMyDsl.g:572:4: ( (lv_muxExpressions_5_0= ruleMuxExpression ) )
+            	    // InternalMyDsl.g:573:5: (lv_muxExpressions_5_0= ruleMuxExpression )
             	    {
-            	    // InternalMyDsl.g:506:5: (lv_muxExpressions_5_0= ruleMuxExpression )
-            	    // InternalMyDsl.g:507:6: lv_muxExpressions_5_0= ruleMuxExpression
+            	    // InternalMyDsl.g:573:5: (lv_muxExpressions_5_0= ruleMuxExpression )
+            	    // InternalMyDsl.g:574:6: lv_muxExpressions_5_0= ruleMuxExpression
             	    {
 
             	    						newCompositeNode(grammarAccess.getConstraintBlockAccess().getMuxExpressionsMuxExpressionParserRuleCall_3_2_0());
             	    					
-            	    pushFollow(FOLLOW_17);
+            	    pushFollow(FOLLOW_20);
             	    lv_muxExpressions_5_0=ruleMuxExpression();
 
             	    state._fsp--;
@@ -1175,18 +1293,18 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 4 :
-            	    // InternalMyDsl.g:525:4: ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) )
+            	    // InternalMyDsl.g:592:4: ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) )
             	    {
-            	    // InternalMyDsl.g:525:4: ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) )
-            	    // InternalMyDsl.g:526:5: (lv_subCircuitCalls_6_0= ruleSubCircuitCall )
+            	    // InternalMyDsl.g:592:4: ( (lv_subCircuitCalls_6_0= ruleSubCircuitCall ) )
+            	    // InternalMyDsl.g:593:5: (lv_subCircuitCalls_6_0= ruleSubCircuitCall )
             	    {
-            	    // InternalMyDsl.g:526:5: (lv_subCircuitCalls_6_0= ruleSubCircuitCall )
-            	    // InternalMyDsl.g:527:6: lv_subCircuitCalls_6_0= ruleSubCircuitCall
+            	    // InternalMyDsl.g:593:5: (lv_subCircuitCalls_6_0= ruleSubCircuitCall )
+            	    // InternalMyDsl.g:594:6: lv_subCircuitCalls_6_0= ruleSubCircuitCall
             	    {
 
             	    						newCompositeNode(grammarAccess.getConstraintBlockAccess().getSubCircuitCallsSubCircuitCallParserRuleCall_3_3_0());
             	    					
-            	    pushFollow(FOLLOW_17);
+            	    pushFollow(FOLLOW_20);
             	    lv_subCircuitCalls_6_0=ruleSubCircuitCall();
 
             	    state._fsp--;
@@ -1212,18 +1330,18 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 5 :
-            	    // InternalMyDsl.g:545:4: ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) )
+            	    // InternalMyDsl.g:612:4: ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) )
             	    {
-            	    // InternalMyDsl.g:545:4: ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) )
-            	    // InternalMyDsl.g:546:5: (lv_unsafeBlocks_7_0= ruleUnsafeBlock )
+            	    // InternalMyDsl.g:612:4: ( (lv_unsafeBlocks_7_0= ruleUnsafeBlock ) )
+            	    // InternalMyDsl.g:613:5: (lv_unsafeBlocks_7_0= ruleUnsafeBlock )
             	    {
-            	    // InternalMyDsl.g:546:5: (lv_unsafeBlocks_7_0= ruleUnsafeBlock )
-            	    // InternalMyDsl.g:547:6: lv_unsafeBlocks_7_0= ruleUnsafeBlock
+            	    // InternalMyDsl.g:613:5: (lv_unsafeBlocks_7_0= ruleUnsafeBlock )
+            	    // InternalMyDsl.g:614:6: lv_unsafeBlocks_7_0= ruleUnsafeBlock
             	    {
 
             	    						newCompositeNode(grammarAccess.getConstraintBlockAccess().getUnsafeBlocksUnsafeBlockParserRuleCall_3_4_0());
             	    					
-            	    pushFollow(FOLLOW_17);
+            	    pushFollow(FOLLOW_20);
             	    lv_unsafeBlocks_7_0=ruleUnsafeBlock();
 
             	    state._fsp--;
@@ -1250,7 +1368,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
             	    break;
 
             	default :
-            	    break loop7;
+            	    break loop8;
                 }
             } while (true);
 
@@ -1281,7 +1399,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleComparison"
-    // InternalMyDsl.g:573:1: entryRuleComparison returns [EObject current=null] : iv_ruleComparison= ruleComparison EOF ;
+    // InternalMyDsl.g:640:1: entryRuleComparison returns [EObject current=null] : iv_ruleComparison= ruleComparison EOF ;
     public final EObject entryRuleComparison() throws RecognitionException {
         EObject current = null;
 
@@ -1289,8 +1407,8 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalMyDsl.g:573:51: (iv_ruleComparison= ruleComparison EOF )
-            // InternalMyDsl.g:574:2: iv_ruleComparison= ruleComparison EOF
+            // InternalMyDsl.g:640:51: (iv_ruleComparison= ruleComparison EOF )
+            // InternalMyDsl.g:641:2: iv_ruleComparison= ruleComparison EOF
             {
              newCompositeNode(grammarAccess.getComparisonRule()); 
             pushFollow(FOLLOW_1);
@@ -1317,7 +1435,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleComparison"
-    // InternalMyDsl.g:580:1: ruleComparison returns [EObject current=null] : ( ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';' ) ;
+    // InternalMyDsl.g:647:1: ruleComparison returns [EObject current=null] : ( ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';' ) ;
     public final EObject ruleComparison() throws RecognitionException {
         EObject current = null;
 
@@ -1332,19 +1450,19 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:586:2: ( ( ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';' ) )
-            // InternalMyDsl.g:587:2: ( ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';' )
+            // InternalMyDsl.g:653:2: ( ( ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';' ) )
+            // InternalMyDsl.g:654:2: ( ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';' )
             {
-            // InternalMyDsl.g:587:2: ( ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';' )
-            // InternalMyDsl.g:588:3: ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';'
+            // InternalMyDsl.g:654:2: ( ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';' )
+            // InternalMyDsl.g:655:3: ( (lv_Lhs_0_0= RULE_ID ) ) ( (lv_Operation_1_0= ruleEComparisonOperation ) ) ( (lv_Rhs_2_0= ruleRhsValue ) ) otherlv_3= ';'
             {
-            // InternalMyDsl.g:588:3: ( (lv_Lhs_0_0= RULE_ID ) )
-            // InternalMyDsl.g:589:4: (lv_Lhs_0_0= RULE_ID )
+            // InternalMyDsl.g:655:3: ( (lv_Lhs_0_0= RULE_ID ) )
+            // InternalMyDsl.g:656:4: (lv_Lhs_0_0= RULE_ID )
             {
-            // InternalMyDsl.g:589:4: (lv_Lhs_0_0= RULE_ID )
-            // InternalMyDsl.g:590:5: lv_Lhs_0_0= RULE_ID
+            // InternalMyDsl.g:656:4: (lv_Lhs_0_0= RULE_ID )
+            // InternalMyDsl.g:657:5: lv_Lhs_0_0= RULE_ID
             {
-            lv_Lhs_0_0=(Token)match(input,RULE_ID,FOLLOW_18); 
+            lv_Lhs_0_0=(Token)match(input,RULE_ID,FOLLOW_21); 
 
             					newLeafNode(lv_Lhs_0_0, grammarAccess.getComparisonAccess().getLhsIDTerminalRuleCall_0_0());
             				
@@ -1364,16 +1482,16 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalMyDsl.g:606:3: ( (lv_Operation_1_0= ruleEComparisonOperation ) )
-            // InternalMyDsl.g:607:4: (lv_Operation_1_0= ruleEComparisonOperation )
+            // InternalMyDsl.g:673:3: ( (lv_Operation_1_0= ruleEComparisonOperation ) )
+            // InternalMyDsl.g:674:4: (lv_Operation_1_0= ruleEComparisonOperation )
             {
-            // InternalMyDsl.g:607:4: (lv_Operation_1_0= ruleEComparisonOperation )
-            // InternalMyDsl.g:608:5: lv_Operation_1_0= ruleEComparisonOperation
+            // InternalMyDsl.g:674:4: (lv_Operation_1_0= ruleEComparisonOperation )
+            // InternalMyDsl.g:675:5: lv_Operation_1_0= ruleEComparisonOperation
             {
 
             					newCompositeNode(grammarAccess.getComparisonAccess().getOperationEComparisonOperationEnumRuleCall_1_0());
             				
-            pushFollow(FOLLOW_19);
+            pushFollow(FOLLOW_22);
             lv_Operation_1_0=ruleEComparisonOperation();
 
             state._fsp--;
@@ -1395,16 +1513,16 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalMyDsl.g:625:3: ( (lv_Rhs_2_0= ruleRhsValue ) )
-            // InternalMyDsl.g:626:4: (lv_Rhs_2_0= ruleRhsValue )
+            // InternalMyDsl.g:692:3: ( (lv_Rhs_2_0= ruleRhsValue ) )
+            // InternalMyDsl.g:693:4: (lv_Rhs_2_0= ruleRhsValue )
             {
-            // InternalMyDsl.g:626:4: (lv_Rhs_2_0= ruleRhsValue )
-            // InternalMyDsl.g:627:5: lv_Rhs_2_0= ruleRhsValue
+            // InternalMyDsl.g:693:4: (lv_Rhs_2_0= ruleRhsValue )
+            // InternalMyDsl.g:694:5: lv_Rhs_2_0= ruleRhsValue
             {
 
             					newCompositeNode(grammarAccess.getComparisonAccess().getRhsRhsValueParserRuleCall_2_0());
             				
-            pushFollow(FOLLOW_16);
+            pushFollow(FOLLOW_19);
             lv_Rhs_2_0=ruleRhsValue();
 
             state._fsp--;
@@ -1426,7 +1544,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_3=(Token)match(input,17,FOLLOW_2); 
+            otherlv_3=(Token)match(input,20,FOLLOW_2); 
 
             			newLeafNode(otherlv_3, grammarAccess.getComparisonAccess().getSemicolonKeyword_3());
             		
@@ -1453,7 +1571,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleRhsValue"
-    // InternalMyDsl.g:652:1: entryRuleRhsValue returns [String current=null] : iv_ruleRhsValue= ruleRhsValue EOF ;
+    // InternalMyDsl.g:719:1: entryRuleRhsValue returns [String current=null] : iv_ruleRhsValue= ruleRhsValue EOF ;
     public final String entryRuleRhsValue() throws RecognitionException {
         String current = null;
 
@@ -1461,8 +1579,8 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalMyDsl.g:652:48: (iv_ruleRhsValue= ruleRhsValue EOF )
-            // InternalMyDsl.g:653:2: iv_ruleRhsValue= ruleRhsValue EOF
+            // InternalMyDsl.g:719:48: (iv_ruleRhsValue= ruleRhsValue EOF )
+            // InternalMyDsl.g:720:2: iv_ruleRhsValue= ruleRhsValue EOF
             {
              newCompositeNode(grammarAccess.getRhsValueRule()); 
             pushFollow(FOLLOW_1);
@@ -1489,7 +1607,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleRhsValue"
-    // InternalMyDsl.g:659:1: ruleRhsValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_ID_0= RULE_ID | this_INT_1= RULE_INT ) ;
+    // InternalMyDsl.g:726:1: ruleRhsValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_ID_0= RULE_ID | this_INT_1= RULE_INT ) ;
     public final AntlrDatatypeRuleToken ruleRhsValue() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -1500,28 +1618,28 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:665:2: ( (this_ID_0= RULE_ID | this_INT_1= RULE_INT ) )
-            // InternalMyDsl.g:666:2: (this_ID_0= RULE_ID | this_INT_1= RULE_INT )
+            // InternalMyDsl.g:732:2: ( (this_ID_0= RULE_ID | this_INT_1= RULE_INT ) )
+            // InternalMyDsl.g:733:2: (this_ID_0= RULE_ID | this_INT_1= RULE_INT )
             {
-            // InternalMyDsl.g:666:2: (this_ID_0= RULE_ID | this_INT_1= RULE_INT )
-            int alt8=2;
-            int LA8_0 = input.LA(1);
+            // InternalMyDsl.g:733:2: (this_ID_0= RULE_ID | this_INT_1= RULE_INT )
+            int alt9=2;
+            int LA9_0 = input.LA(1);
 
-            if ( (LA8_0==RULE_ID) ) {
-                alt8=1;
+            if ( (LA9_0==RULE_ID) ) {
+                alt9=1;
             }
-            else if ( (LA8_0==RULE_INT) ) {
-                alt8=2;
+            else if ( (LA9_0==RULE_INT) ) {
+                alt9=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 8, 0, input);
+                    new NoViableAltException("", 9, 0, input);
 
                 throw nvae;
             }
-            switch (alt8) {
+            switch (alt9) {
                 case 1 :
-                    // InternalMyDsl.g:667:3: this_ID_0= RULE_ID
+                    // InternalMyDsl.g:734:3: this_ID_0= RULE_ID
                     {
                     this_ID_0=(Token)match(input,RULE_ID,FOLLOW_2); 
 
@@ -1534,7 +1652,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalMyDsl.g:675:3: this_INT_1= RULE_INT
+                    // InternalMyDsl.g:742:3: this_INT_1= RULE_INT
                     {
                     this_INT_1=(Token)match(input,RULE_INT,FOLLOW_2); 
 
@@ -1569,7 +1687,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleLetBinding"
-    // InternalMyDsl.g:686:1: entryRuleLetBinding returns [EObject current=null] : iv_ruleLetBinding= ruleLetBinding EOF ;
+    // InternalMyDsl.g:753:1: entryRuleLetBinding returns [EObject current=null] : iv_ruleLetBinding= ruleLetBinding EOF ;
     public final EObject entryRuleLetBinding() throws RecognitionException {
         EObject current = null;
 
@@ -1577,8 +1695,8 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalMyDsl.g:686:51: (iv_ruleLetBinding= ruleLetBinding EOF )
-            // InternalMyDsl.g:687:2: iv_ruleLetBinding= ruleLetBinding EOF
+            // InternalMyDsl.g:753:51: (iv_ruleLetBinding= ruleLetBinding EOF )
+            // InternalMyDsl.g:754:2: iv_ruleLetBinding= ruleLetBinding EOF
             {
              newCompositeNode(grammarAccess.getLetBindingRule()); 
             pushFollow(FOLLOW_1);
@@ -1605,7 +1723,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleLetBinding"
-    // InternalMyDsl.g:693:1: ruleLetBinding returns [EObject current=null] : (otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';' ) ;
+    // InternalMyDsl.g:760:1: ruleLetBinding returns [EObject current=null] : (otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';' ) ;
     public final EObject ruleLetBinding() throws RecognitionException {
         EObject current = null;
 
@@ -1619,23 +1737,23 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:699:2: ( (otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';' ) )
-            // InternalMyDsl.g:700:2: (otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';' )
+            // InternalMyDsl.g:766:2: ( (otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';' ) )
+            // InternalMyDsl.g:767:2: (otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';' )
             {
-            // InternalMyDsl.g:700:2: (otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';' )
-            // InternalMyDsl.g:701:3: otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';'
+            // InternalMyDsl.g:767:2: (otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';' )
+            // InternalMyDsl.g:768:3: otherlv_0= 'let' ( (lv_Name_1_0= RULE_ID ) ) otherlv_2= '=' ( (lv_Value_3_0= RULE_ID ) ) otherlv_4= ';'
             {
-            otherlv_0=(Token)match(input,19,FOLLOW_4); 
+            otherlv_0=(Token)match(input,22,FOLLOW_4); 
 
             			newLeafNode(otherlv_0, grammarAccess.getLetBindingAccess().getLetKeyword_0());
             		
-            // InternalMyDsl.g:705:3: ( (lv_Name_1_0= RULE_ID ) )
-            // InternalMyDsl.g:706:4: (lv_Name_1_0= RULE_ID )
+            // InternalMyDsl.g:772:3: ( (lv_Name_1_0= RULE_ID ) )
+            // InternalMyDsl.g:773:4: (lv_Name_1_0= RULE_ID )
             {
-            // InternalMyDsl.g:706:4: (lv_Name_1_0= RULE_ID )
-            // InternalMyDsl.g:707:5: lv_Name_1_0= RULE_ID
+            // InternalMyDsl.g:773:4: (lv_Name_1_0= RULE_ID )
+            // InternalMyDsl.g:774:5: lv_Name_1_0= RULE_ID
             {
-            lv_Name_1_0=(Token)match(input,RULE_ID,FOLLOW_20); 
+            lv_Name_1_0=(Token)match(input,RULE_ID,FOLLOW_23); 
 
             					newLeafNode(lv_Name_1_0, grammarAccess.getLetBindingAccess().getNameIDTerminalRuleCall_1_0());
             				
@@ -1655,17 +1773,17 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_2=(Token)match(input,20,FOLLOW_4); 
+            otherlv_2=(Token)match(input,23,FOLLOW_4); 
 
             			newLeafNode(otherlv_2, grammarAccess.getLetBindingAccess().getEqualsSignKeyword_2());
             		
-            // InternalMyDsl.g:727:3: ( (lv_Value_3_0= RULE_ID ) )
-            // InternalMyDsl.g:728:4: (lv_Value_3_0= RULE_ID )
+            // InternalMyDsl.g:794:3: ( (lv_Value_3_0= RULE_ID ) )
+            // InternalMyDsl.g:795:4: (lv_Value_3_0= RULE_ID )
             {
-            // InternalMyDsl.g:728:4: (lv_Value_3_0= RULE_ID )
-            // InternalMyDsl.g:729:5: lv_Value_3_0= RULE_ID
+            // InternalMyDsl.g:795:4: (lv_Value_3_0= RULE_ID )
+            // InternalMyDsl.g:796:5: lv_Value_3_0= RULE_ID
             {
-            lv_Value_3_0=(Token)match(input,RULE_ID,FOLLOW_16); 
+            lv_Value_3_0=(Token)match(input,RULE_ID,FOLLOW_19); 
 
             					newLeafNode(lv_Value_3_0, grammarAccess.getLetBindingAccess().getValueIDTerminalRuleCall_3_0());
             				
@@ -1685,7 +1803,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_4=(Token)match(input,17,FOLLOW_2); 
+            otherlv_4=(Token)match(input,20,FOLLOW_2); 
 
             			newLeafNode(otherlv_4, grammarAccess.getLetBindingAccess().getSemicolonKeyword_4());
             		
@@ -1712,7 +1830,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleMuxExpression"
-    // InternalMyDsl.g:753:1: entryRuleMuxExpression returns [EObject current=null] : iv_ruleMuxExpression= ruleMuxExpression EOF ;
+    // InternalMyDsl.g:820:1: entryRuleMuxExpression returns [EObject current=null] : iv_ruleMuxExpression= ruleMuxExpression EOF ;
     public final EObject entryRuleMuxExpression() throws RecognitionException {
         EObject current = null;
 
@@ -1720,8 +1838,8 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalMyDsl.g:753:54: (iv_ruleMuxExpression= ruleMuxExpression EOF )
-            // InternalMyDsl.g:754:2: iv_ruleMuxExpression= ruleMuxExpression EOF
+            // InternalMyDsl.g:820:54: (iv_ruleMuxExpression= ruleMuxExpression EOF )
+            // InternalMyDsl.g:821:2: iv_ruleMuxExpression= ruleMuxExpression EOF
             {
              newCompositeNode(grammarAccess.getMuxExpressionRule()); 
             pushFollow(FOLLOW_1);
@@ -1748,7 +1866,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleMuxExpression"
-    // InternalMyDsl.g:760:1: ruleMuxExpression returns [EObject current=null] : (otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';' ) ;
+    // InternalMyDsl.g:827:1: ruleMuxExpression returns [EObject current=null] : (otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';' ) ;
     public final EObject ruleMuxExpression() throws RecognitionException {
         EObject current = null;
 
@@ -1766,27 +1884,27 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:766:2: ( (otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';' ) )
-            // InternalMyDsl.g:767:2: (otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';' )
+            // InternalMyDsl.g:833:2: ( (otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';' ) )
+            // InternalMyDsl.g:834:2: (otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';' )
             {
-            // InternalMyDsl.g:767:2: (otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';' )
-            // InternalMyDsl.g:768:3: otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';'
+            // InternalMyDsl.g:834:2: (otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';' )
+            // InternalMyDsl.g:835:3: otherlv_0= 'mux' otherlv_1= '(' ( (lv_Condition_2_0= RULE_ID ) ) otherlv_3= ',' ( (lv_TrueBranch_4_0= RULE_ID ) ) otherlv_5= ',' ( (lv_FalseBranch_6_0= RULE_ID ) ) otherlv_7= ')' otherlv_8= ';'
             {
-            otherlv_0=(Token)match(input,21,FOLLOW_21); 
+            otherlv_0=(Token)match(input,24,FOLLOW_24); 
 
             			newLeafNode(otherlv_0, grammarAccess.getMuxExpressionAccess().getMuxKeyword_0());
             		
-            otherlv_1=(Token)match(input,22,FOLLOW_4); 
+            otherlv_1=(Token)match(input,25,FOLLOW_4); 
 
             			newLeafNode(otherlv_1, grammarAccess.getMuxExpressionAccess().getLeftParenthesisKeyword_1());
             		
-            // InternalMyDsl.g:776:3: ( (lv_Condition_2_0= RULE_ID ) )
-            // InternalMyDsl.g:777:4: (lv_Condition_2_0= RULE_ID )
+            // InternalMyDsl.g:843:3: ( (lv_Condition_2_0= RULE_ID ) )
+            // InternalMyDsl.g:844:4: (lv_Condition_2_0= RULE_ID )
             {
-            // InternalMyDsl.g:777:4: (lv_Condition_2_0= RULE_ID )
-            // InternalMyDsl.g:778:5: lv_Condition_2_0= RULE_ID
+            // InternalMyDsl.g:844:4: (lv_Condition_2_0= RULE_ID )
+            // InternalMyDsl.g:845:5: lv_Condition_2_0= RULE_ID
             {
-            lv_Condition_2_0=(Token)match(input,RULE_ID,FOLLOW_22); 
+            lv_Condition_2_0=(Token)match(input,RULE_ID,FOLLOW_17); 
 
             					newLeafNode(lv_Condition_2_0, grammarAccess.getMuxExpressionAccess().getConditionIDTerminalRuleCall_2_0());
             				
@@ -1806,17 +1924,17 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_3=(Token)match(input,23,FOLLOW_4); 
+            otherlv_3=(Token)match(input,18,FOLLOW_4); 
 
             			newLeafNode(otherlv_3, grammarAccess.getMuxExpressionAccess().getCommaKeyword_3());
             		
-            // InternalMyDsl.g:798:3: ( (lv_TrueBranch_4_0= RULE_ID ) )
-            // InternalMyDsl.g:799:4: (lv_TrueBranch_4_0= RULE_ID )
+            // InternalMyDsl.g:865:3: ( (lv_TrueBranch_4_0= RULE_ID ) )
+            // InternalMyDsl.g:866:4: (lv_TrueBranch_4_0= RULE_ID )
             {
-            // InternalMyDsl.g:799:4: (lv_TrueBranch_4_0= RULE_ID )
-            // InternalMyDsl.g:800:5: lv_TrueBranch_4_0= RULE_ID
+            // InternalMyDsl.g:866:4: (lv_TrueBranch_4_0= RULE_ID )
+            // InternalMyDsl.g:867:5: lv_TrueBranch_4_0= RULE_ID
             {
-            lv_TrueBranch_4_0=(Token)match(input,RULE_ID,FOLLOW_22); 
+            lv_TrueBranch_4_0=(Token)match(input,RULE_ID,FOLLOW_17); 
 
             					newLeafNode(lv_TrueBranch_4_0, grammarAccess.getMuxExpressionAccess().getTrueBranchIDTerminalRuleCall_4_0());
             				
@@ -1836,17 +1954,17 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_5=(Token)match(input,23,FOLLOW_4); 
+            otherlv_5=(Token)match(input,18,FOLLOW_4); 
 
             			newLeafNode(otherlv_5, grammarAccess.getMuxExpressionAccess().getCommaKeyword_5());
             		
-            // InternalMyDsl.g:820:3: ( (lv_FalseBranch_6_0= RULE_ID ) )
-            // InternalMyDsl.g:821:4: (lv_FalseBranch_6_0= RULE_ID )
+            // InternalMyDsl.g:887:3: ( (lv_FalseBranch_6_0= RULE_ID ) )
+            // InternalMyDsl.g:888:4: (lv_FalseBranch_6_0= RULE_ID )
             {
-            // InternalMyDsl.g:821:4: (lv_FalseBranch_6_0= RULE_ID )
-            // InternalMyDsl.g:822:5: lv_FalseBranch_6_0= RULE_ID
+            // InternalMyDsl.g:888:4: (lv_FalseBranch_6_0= RULE_ID )
+            // InternalMyDsl.g:889:5: lv_FalseBranch_6_0= RULE_ID
             {
-            lv_FalseBranch_6_0=(Token)match(input,RULE_ID,FOLLOW_23); 
+            lv_FalseBranch_6_0=(Token)match(input,RULE_ID,FOLLOW_25); 
 
             					newLeafNode(lv_FalseBranch_6_0, grammarAccess.getMuxExpressionAccess().getFalseBranchIDTerminalRuleCall_6_0());
             				
@@ -1866,11 +1984,11 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_7=(Token)match(input,24,FOLLOW_16); 
+            otherlv_7=(Token)match(input,26,FOLLOW_19); 
 
             			newLeafNode(otherlv_7, grammarAccess.getMuxExpressionAccess().getRightParenthesisKeyword_7());
             		
-            otherlv_8=(Token)match(input,17,FOLLOW_2); 
+            otherlv_8=(Token)match(input,20,FOLLOW_2); 
 
             			newLeafNode(otherlv_8, grammarAccess.getMuxExpressionAccess().getSemicolonKeyword_8());
             		
@@ -1897,7 +2015,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleSubCircuitCall"
-    // InternalMyDsl.g:850:1: entryRuleSubCircuitCall returns [EObject current=null] : iv_ruleSubCircuitCall= ruleSubCircuitCall EOF ;
+    // InternalMyDsl.g:917:1: entryRuleSubCircuitCall returns [EObject current=null] : iv_ruleSubCircuitCall= ruleSubCircuitCall EOF ;
     public final EObject entryRuleSubCircuitCall() throws RecognitionException {
         EObject current = null;
 
@@ -1905,8 +2023,8 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalMyDsl.g:850:55: (iv_ruleSubCircuitCall= ruleSubCircuitCall EOF )
-            // InternalMyDsl.g:851:2: iv_ruleSubCircuitCall= ruleSubCircuitCall EOF
+            // InternalMyDsl.g:917:55: (iv_ruleSubCircuitCall= ruleSubCircuitCall EOF )
+            // InternalMyDsl.g:918:2: iv_ruleSubCircuitCall= ruleSubCircuitCall EOF
             {
              newCompositeNode(grammarAccess.getSubCircuitCallRule()); 
             pushFollow(FOLLOW_1);
@@ -1933,7 +2051,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleSubCircuitCall"
-    // InternalMyDsl.g:857:1: ruleSubCircuitCall returns [EObject current=null] : ( ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';' ) ;
+    // InternalMyDsl.g:924:1: ruleSubCircuitCall returns [EObject current=null] : ( ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';' ) ;
     public final EObject ruleSubCircuitCall() throws RecognitionException {
         EObject current = null;
 
@@ -1946,19 +2064,19 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:863:2: ( ( ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';' ) )
-            // InternalMyDsl.g:864:2: ( ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';' )
+            // InternalMyDsl.g:930:2: ( ( ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';' ) )
+            // InternalMyDsl.g:931:2: ( ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';' )
             {
-            // InternalMyDsl.g:864:2: ( ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';' )
-            // InternalMyDsl.g:865:3: ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';'
+            // InternalMyDsl.g:931:2: ( ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';' )
+            // InternalMyDsl.g:932:3: ( (lv_TargetName_0_0= RULE_ID ) ) otherlv_1= '(' otherlv_2= ')' otherlv_3= ';'
             {
-            // InternalMyDsl.g:865:3: ( (lv_TargetName_0_0= RULE_ID ) )
-            // InternalMyDsl.g:866:4: (lv_TargetName_0_0= RULE_ID )
+            // InternalMyDsl.g:932:3: ( (lv_TargetName_0_0= RULE_ID ) )
+            // InternalMyDsl.g:933:4: (lv_TargetName_0_0= RULE_ID )
             {
-            // InternalMyDsl.g:866:4: (lv_TargetName_0_0= RULE_ID )
-            // InternalMyDsl.g:867:5: lv_TargetName_0_0= RULE_ID
+            // InternalMyDsl.g:933:4: (lv_TargetName_0_0= RULE_ID )
+            // InternalMyDsl.g:934:5: lv_TargetName_0_0= RULE_ID
             {
-            lv_TargetName_0_0=(Token)match(input,RULE_ID,FOLLOW_21); 
+            lv_TargetName_0_0=(Token)match(input,RULE_ID,FOLLOW_24); 
 
             					newLeafNode(lv_TargetName_0_0, grammarAccess.getSubCircuitCallAccess().getTargetNameIDTerminalRuleCall_0_0());
             				
@@ -1978,15 +2096,15 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_1=(Token)match(input,22,FOLLOW_23); 
+            otherlv_1=(Token)match(input,25,FOLLOW_25); 
 
             			newLeafNode(otherlv_1, grammarAccess.getSubCircuitCallAccess().getLeftParenthesisKeyword_1());
             		
-            otherlv_2=(Token)match(input,24,FOLLOW_16); 
+            otherlv_2=(Token)match(input,26,FOLLOW_19); 
 
             			newLeafNode(otherlv_2, grammarAccess.getSubCircuitCallAccess().getRightParenthesisKeyword_2());
             		
-            otherlv_3=(Token)match(input,17,FOLLOW_2); 
+            otherlv_3=(Token)match(input,20,FOLLOW_2); 
 
             			newLeafNode(otherlv_3, grammarAccess.getSubCircuitCallAccess().getSemicolonKeyword_3());
             		
@@ -2013,7 +2131,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleUnsafeBlock"
-    // InternalMyDsl.g:899:1: entryRuleUnsafeBlock returns [EObject current=null] : iv_ruleUnsafeBlock= ruleUnsafeBlock EOF ;
+    // InternalMyDsl.g:966:1: entryRuleUnsafeBlock returns [EObject current=null] : iv_ruleUnsafeBlock= ruleUnsafeBlock EOF ;
     public final EObject entryRuleUnsafeBlock() throws RecognitionException {
         EObject current = null;
 
@@ -2021,8 +2139,8 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalMyDsl.g:899:52: (iv_ruleUnsafeBlock= ruleUnsafeBlock EOF )
-            // InternalMyDsl.g:900:2: iv_ruleUnsafeBlock= ruleUnsafeBlock EOF
+            // InternalMyDsl.g:966:52: (iv_ruleUnsafeBlock= ruleUnsafeBlock EOF )
+            // InternalMyDsl.g:967:2: iv_ruleUnsafeBlock= ruleUnsafeBlock EOF
             {
              newCompositeNode(grammarAccess.getUnsafeBlockRule()); 
             pushFollow(FOLLOW_1);
@@ -2049,7 +2167,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleUnsafeBlock"
-    // InternalMyDsl.g:906:1: ruleUnsafeBlock returns [EObject current=null] : (otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}' ) ;
+    // InternalMyDsl.g:973:1: ruleUnsafeBlock returns [EObject current=null] : (otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}' ) ;
     public final EObject ruleUnsafeBlock() throws RecognitionException {
         EObject current = null;
 
@@ -2064,33 +2182,33 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:912:2: ( (otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}' ) )
-            // InternalMyDsl.g:913:2: (otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}' )
+            // InternalMyDsl.g:979:2: ( (otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}' ) )
+            // InternalMyDsl.g:980:2: (otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}' )
             {
-            // InternalMyDsl.g:913:2: (otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}' )
-            // InternalMyDsl.g:914:3: otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}'
+            // InternalMyDsl.g:980:2: (otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}' )
+            // InternalMyDsl.g:981:3: otherlv_0= 'unsafe' otherlv_1= '{' otherlv_2= '@reason' otherlv_3= ':' ( (lv_Reason_4_0= RULE_STRING ) ) otherlv_5= '}'
             {
-            otherlv_0=(Token)match(input,25,FOLLOW_5); 
+            otherlv_0=(Token)match(input,27,FOLLOW_5); 
 
             			newLeafNode(otherlv_0, grammarAccess.getUnsafeBlockAccess().getUnsafeKeyword_0());
             		
-            otherlv_1=(Token)match(input,12,FOLLOW_24); 
+            otherlv_1=(Token)match(input,12,FOLLOW_26); 
 
             			newLeafNode(otherlv_1, grammarAccess.getUnsafeBlockAccess().getLeftCurlyBracketKeyword_1());
             		
-            otherlv_2=(Token)match(input,26,FOLLOW_11); 
+            otherlv_2=(Token)match(input,28,FOLLOW_11); 
 
             			newLeafNode(otherlv_2, grammarAccess.getUnsafeBlockAccess().getReasonKeyword_2());
             		
-            otherlv_3=(Token)match(input,15,FOLLOW_25); 
+            otherlv_3=(Token)match(input,15,FOLLOW_27); 
 
             			newLeafNode(otherlv_3, grammarAccess.getUnsafeBlockAccess().getColonKeyword_3());
             		
-            // InternalMyDsl.g:930:3: ( (lv_Reason_4_0= RULE_STRING ) )
-            // InternalMyDsl.g:931:4: (lv_Reason_4_0= RULE_STRING )
+            // InternalMyDsl.g:997:3: ( (lv_Reason_4_0= RULE_STRING ) )
+            // InternalMyDsl.g:998:4: (lv_Reason_4_0= RULE_STRING )
             {
-            // InternalMyDsl.g:931:4: (lv_Reason_4_0= RULE_STRING )
-            // InternalMyDsl.g:932:5: lv_Reason_4_0= RULE_STRING
+            // InternalMyDsl.g:998:4: (lv_Reason_4_0= RULE_STRING )
+            // InternalMyDsl.g:999:5: lv_Reason_4_0= RULE_STRING
             {
             lv_Reason_4_0=(Token)match(input,RULE_STRING,FOLLOW_9); 
 
@@ -2139,7 +2257,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleCircuitAnnotation"
-    // InternalMyDsl.g:956:1: entryRuleCircuitAnnotation returns [EObject current=null] : iv_ruleCircuitAnnotation= ruleCircuitAnnotation EOF ;
+    // InternalMyDsl.g:1023:1: entryRuleCircuitAnnotation returns [EObject current=null] : iv_ruleCircuitAnnotation= ruleCircuitAnnotation EOF ;
     public final EObject entryRuleCircuitAnnotation() throws RecognitionException {
         EObject current = null;
 
@@ -2147,8 +2265,8 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalMyDsl.g:956:58: (iv_ruleCircuitAnnotation= ruleCircuitAnnotation EOF )
-            // InternalMyDsl.g:957:2: iv_ruleCircuitAnnotation= ruleCircuitAnnotation EOF
+            // InternalMyDsl.g:1023:58: (iv_ruleCircuitAnnotation= ruleCircuitAnnotation EOF )
+            // InternalMyDsl.g:1024:2: iv_ruleCircuitAnnotation= ruleCircuitAnnotation EOF
             {
              newCompositeNode(grammarAccess.getCircuitAnnotationRule()); 
             pushFollow(FOLLOW_1);
@@ -2175,7 +2293,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleCircuitAnnotation"
-    // InternalMyDsl.g:963:1: ruleCircuitAnnotation returns [EObject current=null] : ( () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) ) ) ;
+    // InternalMyDsl.g:1030:1: ruleCircuitAnnotation returns [EObject current=null] : ( () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) ) ) ;
     public final EObject ruleCircuitAnnotation() throws RecognitionException {
         EObject current = null;
 
@@ -2194,14 +2312,14 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:969:2: ( ( () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) ) ) )
-            // InternalMyDsl.g:970:2: ( () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) ) )
+            // InternalMyDsl.g:1036:2: ( ( () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) ) ) )
+            // InternalMyDsl.g:1037:2: ( () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) ) )
             {
-            // InternalMyDsl.g:970:2: ( () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) ) )
-            // InternalMyDsl.g:971:3: () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) )
+            // InternalMyDsl.g:1037:2: ( () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) ) )
+            // InternalMyDsl.g:1038:3: () ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) )
             {
-            // InternalMyDsl.g:971:3: ()
-            // InternalMyDsl.g:972:4: 
+            // InternalMyDsl.g:1038:3: ()
+            // InternalMyDsl.g:1039:4: 
             {
 
             				current = forceCreateModelElement(
@@ -2211,47 +2329,47 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalMyDsl.g:978:3: ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) )
-            int alt9=2;
-            int LA9_0 = input.LA(1);
+            // InternalMyDsl.g:1045:3: ( (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' ) | (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' ) )
+            int alt10=2;
+            int LA10_0 = input.LA(1);
 
-            if ( (LA9_0==27) ) {
-                alt9=1;
+            if ( (LA10_0==29) ) {
+                alt10=1;
             }
-            else if ( (LA9_0==28) ) {
-                alt9=2;
+            else if ( (LA10_0==30) ) {
+                alt10=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 9, 0, input);
+                    new NoViableAltException("", 10, 0, input);
 
                 throw nvae;
             }
-            switch (alt9) {
+            switch (alt10) {
                 case 1 :
-                    // InternalMyDsl.g:979:4: (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' )
+                    // InternalMyDsl.g:1046:4: (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' )
                     {
-                    // InternalMyDsl.g:979:4: (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' )
-                    // InternalMyDsl.g:980:5: otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')'
+                    // InternalMyDsl.g:1046:4: (otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')' )
+                    // InternalMyDsl.g:1047:5: otherlv_1= '@curve' otherlv_2= '(' ( (lv_Curve_3_0= ruleECurve ) ) otherlv_4= ')'
                     {
-                    otherlv_1=(Token)match(input,27,FOLLOW_21); 
+                    otherlv_1=(Token)match(input,29,FOLLOW_24); 
 
                     					newLeafNode(otherlv_1, grammarAccess.getCircuitAnnotationAccess().getCurveKeyword_1_0_0());
                     				
-                    otherlv_2=(Token)match(input,22,FOLLOW_26); 
+                    otherlv_2=(Token)match(input,25,FOLLOW_28); 
 
                     					newLeafNode(otherlv_2, grammarAccess.getCircuitAnnotationAccess().getLeftParenthesisKeyword_1_0_1());
                     				
-                    // InternalMyDsl.g:988:5: ( (lv_Curve_3_0= ruleECurve ) )
-                    // InternalMyDsl.g:989:6: (lv_Curve_3_0= ruleECurve )
+                    // InternalMyDsl.g:1055:5: ( (lv_Curve_3_0= ruleECurve ) )
+                    // InternalMyDsl.g:1056:6: (lv_Curve_3_0= ruleECurve )
                     {
-                    // InternalMyDsl.g:989:6: (lv_Curve_3_0= ruleECurve )
-                    // InternalMyDsl.g:990:7: lv_Curve_3_0= ruleECurve
+                    // InternalMyDsl.g:1056:6: (lv_Curve_3_0= ruleECurve )
+                    // InternalMyDsl.g:1057:7: lv_Curve_3_0= ruleECurve
                     {
 
                     							newCompositeNode(grammarAccess.getCircuitAnnotationAccess().getCurveECurveEnumRuleCall_1_0_2_0());
                     						
-                    pushFollow(FOLLOW_23);
+                    pushFollow(FOLLOW_25);
                     lv_Curve_3_0=ruleECurve();
 
                     state._fsp--;
@@ -2273,7 +2391,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    otherlv_4=(Token)match(input,24,FOLLOW_2); 
+                    otherlv_4=(Token)match(input,26,FOLLOW_2); 
 
                     					newLeafNode(otherlv_4, grammarAccess.getCircuitAnnotationAccess().getRightParenthesisKeyword_1_0_3());
                     				
@@ -2284,29 +2402,29 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalMyDsl.g:1013:4: (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' )
+                    // InternalMyDsl.g:1080:4: (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' )
                     {
-                    // InternalMyDsl.g:1013:4: (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' )
-                    // InternalMyDsl.g:1014:5: otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')'
+                    // InternalMyDsl.g:1080:4: (otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')' )
+                    // InternalMyDsl.g:1081:5: otherlv_5= '@hash' otherlv_6= '(' ( (lv_HashFunction_7_0= ruleEHashFunction ) ) otherlv_8= ')'
                     {
-                    otherlv_5=(Token)match(input,28,FOLLOW_21); 
+                    otherlv_5=(Token)match(input,30,FOLLOW_24); 
 
                     					newLeafNode(otherlv_5, grammarAccess.getCircuitAnnotationAccess().getHashKeyword_1_1_0());
                     				
-                    otherlv_6=(Token)match(input,22,FOLLOW_27); 
+                    otherlv_6=(Token)match(input,25,FOLLOW_29); 
 
                     					newLeafNode(otherlv_6, grammarAccess.getCircuitAnnotationAccess().getLeftParenthesisKeyword_1_1_1());
                     				
-                    // InternalMyDsl.g:1022:5: ( (lv_HashFunction_7_0= ruleEHashFunction ) )
-                    // InternalMyDsl.g:1023:6: (lv_HashFunction_7_0= ruleEHashFunction )
+                    // InternalMyDsl.g:1089:5: ( (lv_HashFunction_7_0= ruleEHashFunction ) )
+                    // InternalMyDsl.g:1090:6: (lv_HashFunction_7_0= ruleEHashFunction )
                     {
-                    // InternalMyDsl.g:1023:6: (lv_HashFunction_7_0= ruleEHashFunction )
-                    // InternalMyDsl.g:1024:7: lv_HashFunction_7_0= ruleEHashFunction
+                    // InternalMyDsl.g:1090:6: (lv_HashFunction_7_0= ruleEHashFunction )
+                    // InternalMyDsl.g:1091:7: lv_HashFunction_7_0= ruleEHashFunction
                     {
 
                     							newCompositeNode(grammarAccess.getCircuitAnnotationAccess().getHashFunctionEHashFunctionEnumRuleCall_1_1_2_0());
                     						
-                    pushFollow(FOLLOW_23);
+                    pushFollow(FOLLOW_25);
                     lv_HashFunction_7_0=ruleEHashFunction();
 
                     state._fsp--;
@@ -2328,7 +2446,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    otherlv_8=(Token)match(input,24,FOLLOW_2); 
+                    otherlv_8=(Token)match(input,26,FOLLOW_2); 
 
                     					newLeafNode(otherlv_8, grammarAccess.getCircuitAnnotationAccess().getRightParenthesisKeyword_1_1_3());
                     				
@@ -2364,7 +2482,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEVisibility"
-    // InternalMyDsl.g:1051:1: ruleEVisibility returns [Enumerator current=null] : ( (enumLiteral_0= 'private' ) | (enumLiteral_1= 'public' ) ) ;
+    // InternalMyDsl.g:1118:1: ruleEVisibility returns [Enumerator current=null] : ( (enumLiteral_0= 'private' ) | (enumLiteral_1= 'public' ) ) ;
     public final Enumerator ruleEVisibility() throws RecognitionException {
         Enumerator current = null;
 
@@ -2375,33 +2493,33 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:1057:2: ( ( (enumLiteral_0= 'private' ) | (enumLiteral_1= 'public' ) ) )
-            // InternalMyDsl.g:1058:2: ( (enumLiteral_0= 'private' ) | (enumLiteral_1= 'public' ) )
+            // InternalMyDsl.g:1124:2: ( ( (enumLiteral_0= 'private' ) | (enumLiteral_1= 'public' ) ) )
+            // InternalMyDsl.g:1125:2: ( (enumLiteral_0= 'private' ) | (enumLiteral_1= 'public' ) )
             {
-            // InternalMyDsl.g:1058:2: ( (enumLiteral_0= 'private' ) | (enumLiteral_1= 'public' ) )
-            int alt10=2;
-            int LA10_0 = input.LA(1);
+            // InternalMyDsl.g:1125:2: ( (enumLiteral_0= 'private' ) | (enumLiteral_1= 'public' ) )
+            int alt11=2;
+            int LA11_0 = input.LA(1);
 
-            if ( (LA10_0==29) ) {
-                alt10=1;
+            if ( (LA11_0==31) ) {
+                alt11=1;
             }
-            else if ( (LA10_0==30) ) {
-                alt10=2;
+            else if ( (LA11_0==32) ) {
+                alt11=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 10, 0, input);
+                    new NoViableAltException("", 11, 0, input);
 
                 throw nvae;
             }
-            switch (alt10) {
+            switch (alt11) {
                 case 1 :
-                    // InternalMyDsl.g:1059:3: (enumLiteral_0= 'private' )
+                    // InternalMyDsl.g:1126:3: (enumLiteral_0= 'private' )
                     {
-                    // InternalMyDsl.g:1059:3: (enumLiteral_0= 'private' )
-                    // InternalMyDsl.g:1060:4: enumLiteral_0= 'private'
+                    // InternalMyDsl.g:1126:3: (enumLiteral_0= 'private' )
+                    // InternalMyDsl.g:1127:4: enumLiteral_0= 'private'
                     {
-                    enumLiteral_0=(Token)match(input,29,FOLLOW_2); 
+                    enumLiteral_0=(Token)match(input,31,FOLLOW_2); 
 
                     				current = grammarAccess.getEVisibilityAccess().getPrivateEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_0, grammarAccess.getEVisibilityAccess().getPrivateEnumLiteralDeclaration_0());
@@ -2413,12 +2531,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalMyDsl.g:1067:3: (enumLiteral_1= 'public' )
+                    // InternalMyDsl.g:1134:3: (enumLiteral_1= 'public' )
                     {
-                    // InternalMyDsl.g:1067:3: (enumLiteral_1= 'public' )
-                    // InternalMyDsl.g:1068:4: enumLiteral_1= 'public'
+                    // InternalMyDsl.g:1134:3: (enumLiteral_1= 'public' )
+                    // InternalMyDsl.g:1135:4: enumLiteral_1= 'public'
                     {
-                    enumLiteral_1=(Token)match(input,30,FOLLOW_2); 
+                    enumLiteral_1=(Token)match(input,32,FOLLOW_2); 
 
                     				current = grammarAccess.getEVisibilityAccess().getPublicEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_1, grammarAccess.getEVisibilityAccess().getPublicEnumLiteralDeclaration_1());
@@ -2452,7 +2570,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEDirection"
-    // InternalMyDsl.g:1078:1: ruleEDirection returns [Enumerator current=null] : ( (enumLiteral_0= 'input' ) | (enumLiteral_1= 'output' ) | (enumLiteral_2= 'inter' ) ) ;
+    // InternalMyDsl.g:1145:1: ruleEDirection returns [Enumerator current=null] : ( (enumLiteral_0= 'input' ) | (enumLiteral_1= 'output' ) | (enumLiteral_2= 'inter' ) ) ;
     public final Enumerator ruleEDirection() throws RecognitionException {
         Enumerator current = null;
 
@@ -2464,42 +2582,42 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:1084:2: ( ( (enumLiteral_0= 'input' ) | (enumLiteral_1= 'output' ) | (enumLiteral_2= 'inter' ) ) )
-            // InternalMyDsl.g:1085:2: ( (enumLiteral_0= 'input' ) | (enumLiteral_1= 'output' ) | (enumLiteral_2= 'inter' ) )
+            // InternalMyDsl.g:1151:2: ( ( (enumLiteral_0= 'input' ) | (enumLiteral_1= 'output' ) | (enumLiteral_2= 'inter' ) ) )
+            // InternalMyDsl.g:1152:2: ( (enumLiteral_0= 'input' ) | (enumLiteral_1= 'output' ) | (enumLiteral_2= 'inter' ) )
             {
-            // InternalMyDsl.g:1085:2: ( (enumLiteral_0= 'input' ) | (enumLiteral_1= 'output' ) | (enumLiteral_2= 'inter' ) )
-            int alt11=3;
+            // InternalMyDsl.g:1152:2: ( (enumLiteral_0= 'input' ) | (enumLiteral_1= 'output' ) | (enumLiteral_2= 'inter' ) )
+            int alt12=3;
             switch ( input.LA(1) ) {
-            case 31:
-                {
-                alt11=1;
-                }
-                break;
-            case 32:
-                {
-                alt11=2;
-                }
-                break;
             case 33:
                 {
-                alt11=3;
+                alt12=1;
+                }
+                break;
+            case 34:
+                {
+                alt12=2;
+                }
+                break;
+            case 35:
+                {
+                alt12=3;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 11, 0, input);
+                    new NoViableAltException("", 12, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt11) {
+            switch (alt12) {
                 case 1 :
-                    // InternalMyDsl.g:1086:3: (enumLiteral_0= 'input' )
+                    // InternalMyDsl.g:1153:3: (enumLiteral_0= 'input' )
                     {
-                    // InternalMyDsl.g:1086:3: (enumLiteral_0= 'input' )
-                    // InternalMyDsl.g:1087:4: enumLiteral_0= 'input'
+                    // InternalMyDsl.g:1153:3: (enumLiteral_0= 'input' )
+                    // InternalMyDsl.g:1154:4: enumLiteral_0= 'input'
                     {
-                    enumLiteral_0=(Token)match(input,31,FOLLOW_2); 
+                    enumLiteral_0=(Token)match(input,33,FOLLOW_2); 
 
                     				current = grammarAccess.getEDirectionAccess().getInputEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_0, grammarAccess.getEDirectionAccess().getInputEnumLiteralDeclaration_0());
@@ -2511,12 +2629,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalMyDsl.g:1094:3: (enumLiteral_1= 'output' )
+                    // InternalMyDsl.g:1161:3: (enumLiteral_1= 'output' )
                     {
-                    // InternalMyDsl.g:1094:3: (enumLiteral_1= 'output' )
-                    // InternalMyDsl.g:1095:4: enumLiteral_1= 'output'
+                    // InternalMyDsl.g:1161:3: (enumLiteral_1= 'output' )
+                    // InternalMyDsl.g:1162:4: enumLiteral_1= 'output'
                     {
-                    enumLiteral_1=(Token)match(input,32,FOLLOW_2); 
+                    enumLiteral_1=(Token)match(input,34,FOLLOW_2); 
 
                     				current = grammarAccess.getEDirectionAccess().getOutputEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_1, grammarAccess.getEDirectionAccess().getOutputEnumLiteralDeclaration_1());
@@ -2528,12 +2646,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalMyDsl.g:1102:3: (enumLiteral_2= 'inter' )
+                    // InternalMyDsl.g:1169:3: (enumLiteral_2= 'inter' )
                     {
-                    // InternalMyDsl.g:1102:3: (enumLiteral_2= 'inter' )
-                    // InternalMyDsl.g:1103:4: enumLiteral_2= 'inter'
+                    // InternalMyDsl.g:1169:3: (enumLiteral_2= 'inter' )
+                    // InternalMyDsl.g:1170:4: enumLiteral_2= 'inter'
                     {
-                    enumLiteral_2=(Token)match(input,33,FOLLOW_2); 
+                    enumLiteral_2=(Token)match(input,35,FOLLOW_2); 
 
                     				current = grammarAccess.getEDirectionAccess().getIntermediateEnumLiteralDeclaration_2().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_2, grammarAccess.getEDirectionAccess().getIntermediateEnumLiteralDeclaration_2());
@@ -2567,7 +2685,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleESignalType"
-    // InternalMyDsl.g:1113:1: ruleESignalType returns [Enumerator current=null] : ( (enumLiteral_0= 'u8' ) | (enumLiteral_1= 'u16' ) | (enumLiteral_2= 'u32' ) | (enumLiteral_3= 'u64' ) | (enumLiteral_4= 'u128' ) | (enumLiteral_5= 'bool' ) | (enumLiteral_6= 'Field' ) | (enumLiteral_7= 'Bits' ) | (enumLiteral_8= 'Array' ) ) ;
+    // InternalMyDsl.g:1180:1: ruleESignalType returns [Enumerator current=null] : ( (enumLiteral_0= 'u8' ) | (enumLiteral_1= 'u16' ) | (enumLiteral_2= 'u32' ) | (enumLiteral_3= 'u64' ) | (enumLiteral_4= 'u128' ) | (enumLiteral_5= 'bool' ) | (enumLiteral_6= 'Field' ) | (enumLiteral_7= 'Bits' ) | (enumLiteral_8= 'Array' ) ) ;
     public final Enumerator ruleESignalType() throws RecognitionException {
         Enumerator current = null;
 
@@ -2585,72 +2703,72 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:1119:2: ( ( (enumLiteral_0= 'u8' ) | (enumLiteral_1= 'u16' ) | (enumLiteral_2= 'u32' ) | (enumLiteral_3= 'u64' ) | (enumLiteral_4= 'u128' ) | (enumLiteral_5= 'bool' ) | (enumLiteral_6= 'Field' ) | (enumLiteral_7= 'Bits' ) | (enumLiteral_8= 'Array' ) ) )
-            // InternalMyDsl.g:1120:2: ( (enumLiteral_0= 'u8' ) | (enumLiteral_1= 'u16' ) | (enumLiteral_2= 'u32' ) | (enumLiteral_3= 'u64' ) | (enumLiteral_4= 'u128' ) | (enumLiteral_5= 'bool' ) | (enumLiteral_6= 'Field' ) | (enumLiteral_7= 'Bits' ) | (enumLiteral_8= 'Array' ) )
+            // InternalMyDsl.g:1186:2: ( ( (enumLiteral_0= 'u8' ) | (enumLiteral_1= 'u16' ) | (enumLiteral_2= 'u32' ) | (enumLiteral_3= 'u64' ) | (enumLiteral_4= 'u128' ) | (enumLiteral_5= 'bool' ) | (enumLiteral_6= 'Field' ) | (enumLiteral_7= 'Bits' ) | (enumLiteral_8= 'Array' ) ) )
+            // InternalMyDsl.g:1187:2: ( (enumLiteral_0= 'u8' ) | (enumLiteral_1= 'u16' ) | (enumLiteral_2= 'u32' ) | (enumLiteral_3= 'u64' ) | (enumLiteral_4= 'u128' ) | (enumLiteral_5= 'bool' ) | (enumLiteral_6= 'Field' ) | (enumLiteral_7= 'Bits' ) | (enumLiteral_8= 'Array' ) )
             {
-            // InternalMyDsl.g:1120:2: ( (enumLiteral_0= 'u8' ) | (enumLiteral_1= 'u16' ) | (enumLiteral_2= 'u32' ) | (enumLiteral_3= 'u64' ) | (enumLiteral_4= 'u128' ) | (enumLiteral_5= 'bool' ) | (enumLiteral_6= 'Field' ) | (enumLiteral_7= 'Bits' ) | (enumLiteral_8= 'Array' ) )
-            int alt12=9;
+            // InternalMyDsl.g:1187:2: ( (enumLiteral_0= 'u8' ) | (enumLiteral_1= 'u16' ) | (enumLiteral_2= 'u32' ) | (enumLiteral_3= 'u64' ) | (enumLiteral_4= 'u128' ) | (enumLiteral_5= 'bool' ) | (enumLiteral_6= 'Field' ) | (enumLiteral_7= 'Bits' ) | (enumLiteral_8= 'Array' ) )
+            int alt13=9;
             switch ( input.LA(1) ) {
-            case 34:
-                {
-                alt12=1;
-                }
-                break;
-            case 35:
-                {
-                alt12=2;
-                }
-                break;
             case 36:
                 {
-                alt12=3;
+                alt13=1;
                 }
                 break;
             case 37:
                 {
-                alt12=4;
+                alt13=2;
                 }
                 break;
             case 38:
                 {
-                alt12=5;
+                alt13=3;
                 }
                 break;
             case 39:
                 {
-                alt12=6;
+                alt13=4;
                 }
                 break;
             case 40:
                 {
-                alt12=7;
+                alt13=5;
                 }
                 break;
             case 41:
                 {
-                alt12=8;
+                alt13=6;
                 }
                 break;
             case 42:
                 {
-                alt12=9;
+                alt13=7;
+                }
+                break;
+            case 43:
+                {
+                alt13=8;
+                }
+                break;
+            case 44:
+                {
+                alt13=9;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 12, 0, input);
+                    new NoViableAltException("", 13, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt12) {
+            switch (alt13) {
                 case 1 :
-                    // InternalMyDsl.g:1121:3: (enumLiteral_0= 'u8' )
+                    // InternalMyDsl.g:1188:3: (enumLiteral_0= 'u8' )
                     {
-                    // InternalMyDsl.g:1121:3: (enumLiteral_0= 'u8' )
-                    // InternalMyDsl.g:1122:4: enumLiteral_0= 'u8'
+                    // InternalMyDsl.g:1188:3: (enumLiteral_0= 'u8' )
+                    // InternalMyDsl.g:1189:4: enumLiteral_0= 'u8'
                     {
-                    enumLiteral_0=(Token)match(input,34,FOLLOW_2); 
+                    enumLiteral_0=(Token)match(input,36,FOLLOW_2); 
 
                     				current = grammarAccess.getESignalTypeAccess().getU8EnumLiteralDeclaration_0().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_0, grammarAccess.getESignalTypeAccess().getU8EnumLiteralDeclaration_0());
@@ -2662,12 +2780,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalMyDsl.g:1129:3: (enumLiteral_1= 'u16' )
+                    // InternalMyDsl.g:1196:3: (enumLiteral_1= 'u16' )
                     {
-                    // InternalMyDsl.g:1129:3: (enumLiteral_1= 'u16' )
-                    // InternalMyDsl.g:1130:4: enumLiteral_1= 'u16'
+                    // InternalMyDsl.g:1196:3: (enumLiteral_1= 'u16' )
+                    // InternalMyDsl.g:1197:4: enumLiteral_1= 'u16'
                     {
-                    enumLiteral_1=(Token)match(input,35,FOLLOW_2); 
+                    enumLiteral_1=(Token)match(input,37,FOLLOW_2); 
 
                     				current = grammarAccess.getESignalTypeAccess().getU16EnumLiteralDeclaration_1().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_1, grammarAccess.getESignalTypeAccess().getU16EnumLiteralDeclaration_1());
@@ -2679,12 +2797,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalMyDsl.g:1137:3: (enumLiteral_2= 'u32' )
+                    // InternalMyDsl.g:1204:3: (enumLiteral_2= 'u32' )
                     {
-                    // InternalMyDsl.g:1137:3: (enumLiteral_2= 'u32' )
-                    // InternalMyDsl.g:1138:4: enumLiteral_2= 'u32'
+                    // InternalMyDsl.g:1204:3: (enumLiteral_2= 'u32' )
+                    // InternalMyDsl.g:1205:4: enumLiteral_2= 'u32'
                     {
-                    enumLiteral_2=(Token)match(input,36,FOLLOW_2); 
+                    enumLiteral_2=(Token)match(input,38,FOLLOW_2); 
 
                     				current = grammarAccess.getESignalTypeAccess().getU32EnumLiteralDeclaration_2().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_2, grammarAccess.getESignalTypeAccess().getU32EnumLiteralDeclaration_2());
@@ -2696,12 +2814,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalMyDsl.g:1145:3: (enumLiteral_3= 'u64' )
+                    // InternalMyDsl.g:1212:3: (enumLiteral_3= 'u64' )
                     {
-                    // InternalMyDsl.g:1145:3: (enumLiteral_3= 'u64' )
-                    // InternalMyDsl.g:1146:4: enumLiteral_3= 'u64'
+                    // InternalMyDsl.g:1212:3: (enumLiteral_3= 'u64' )
+                    // InternalMyDsl.g:1213:4: enumLiteral_3= 'u64'
                     {
-                    enumLiteral_3=(Token)match(input,37,FOLLOW_2); 
+                    enumLiteral_3=(Token)match(input,39,FOLLOW_2); 
 
                     				current = grammarAccess.getESignalTypeAccess().getU64EnumLiteralDeclaration_3().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_3, grammarAccess.getESignalTypeAccess().getU64EnumLiteralDeclaration_3());
@@ -2713,12 +2831,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalMyDsl.g:1153:3: (enumLiteral_4= 'u128' )
+                    // InternalMyDsl.g:1220:3: (enumLiteral_4= 'u128' )
                     {
-                    // InternalMyDsl.g:1153:3: (enumLiteral_4= 'u128' )
-                    // InternalMyDsl.g:1154:4: enumLiteral_4= 'u128'
+                    // InternalMyDsl.g:1220:3: (enumLiteral_4= 'u128' )
+                    // InternalMyDsl.g:1221:4: enumLiteral_4= 'u128'
                     {
-                    enumLiteral_4=(Token)match(input,38,FOLLOW_2); 
+                    enumLiteral_4=(Token)match(input,40,FOLLOW_2); 
 
                     				current = grammarAccess.getESignalTypeAccess().getU128EnumLiteralDeclaration_4().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_4, grammarAccess.getESignalTypeAccess().getU128EnumLiteralDeclaration_4());
@@ -2730,12 +2848,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 6 :
-                    // InternalMyDsl.g:1161:3: (enumLiteral_5= 'bool' )
+                    // InternalMyDsl.g:1228:3: (enumLiteral_5= 'bool' )
                     {
-                    // InternalMyDsl.g:1161:3: (enumLiteral_5= 'bool' )
-                    // InternalMyDsl.g:1162:4: enumLiteral_5= 'bool'
+                    // InternalMyDsl.g:1228:3: (enumLiteral_5= 'bool' )
+                    // InternalMyDsl.g:1229:4: enumLiteral_5= 'bool'
                     {
-                    enumLiteral_5=(Token)match(input,39,FOLLOW_2); 
+                    enumLiteral_5=(Token)match(input,41,FOLLOW_2); 
 
                     				current = grammarAccess.getESignalTypeAccess().getBooleanEnumLiteralDeclaration_5().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_5, grammarAccess.getESignalTypeAccess().getBooleanEnumLiteralDeclaration_5());
@@ -2747,12 +2865,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 7 :
-                    // InternalMyDsl.g:1169:3: (enumLiteral_6= 'Field' )
+                    // InternalMyDsl.g:1236:3: (enumLiteral_6= 'Field' )
                     {
-                    // InternalMyDsl.g:1169:3: (enumLiteral_6= 'Field' )
-                    // InternalMyDsl.g:1170:4: enumLiteral_6= 'Field'
+                    // InternalMyDsl.g:1236:3: (enumLiteral_6= 'Field' )
+                    // InternalMyDsl.g:1237:4: enumLiteral_6= 'Field'
                     {
-                    enumLiteral_6=(Token)match(input,40,FOLLOW_2); 
+                    enumLiteral_6=(Token)match(input,42,FOLLOW_2); 
 
                     				current = grammarAccess.getESignalTypeAccess().getFieldEnumLiteralDeclaration_6().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_6, grammarAccess.getESignalTypeAccess().getFieldEnumLiteralDeclaration_6());
@@ -2764,12 +2882,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 8 :
-                    // InternalMyDsl.g:1177:3: (enumLiteral_7= 'Bits' )
+                    // InternalMyDsl.g:1244:3: (enumLiteral_7= 'Bits' )
                     {
-                    // InternalMyDsl.g:1177:3: (enumLiteral_7= 'Bits' )
-                    // InternalMyDsl.g:1178:4: enumLiteral_7= 'Bits'
+                    // InternalMyDsl.g:1244:3: (enumLiteral_7= 'Bits' )
+                    // InternalMyDsl.g:1245:4: enumLiteral_7= 'Bits'
                     {
-                    enumLiteral_7=(Token)match(input,41,FOLLOW_2); 
+                    enumLiteral_7=(Token)match(input,43,FOLLOW_2); 
 
                     				current = grammarAccess.getESignalTypeAccess().getBitsEnumLiteralDeclaration_7().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_7, grammarAccess.getESignalTypeAccess().getBitsEnumLiteralDeclaration_7());
@@ -2781,12 +2899,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 9 :
-                    // InternalMyDsl.g:1185:3: (enumLiteral_8= 'Array' )
+                    // InternalMyDsl.g:1252:3: (enumLiteral_8= 'Array' )
                     {
-                    // InternalMyDsl.g:1185:3: (enumLiteral_8= 'Array' )
-                    // InternalMyDsl.g:1186:4: enumLiteral_8= 'Array'
+                    // InternalMyDsl.g:1252:3: (enumLiteral_8= 'Array' )
+                    // InternalMyDsl.g:1253:4: enumLiteral_8= 'Array'
                     {
-                    enumLiteral_8=(Token)match(input,42,FOLLOW_2); 
+                    enumLiteral_8=(Token)match(input,44,FOLLOW_2); 
 
                     				current = grammarAccess.getESignalTypeAccess().getArrayEnumLiteralDeclaration_8().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_8, grammarAccess.getESignalTypeAccess().getArrayEnumLiteralDeclaration_8());
@@ -2820,7 +2938,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEComparisonOperation"
-    // InternalMyDsl.g:1196:1: ruleEComparisonOperation returns [Enumerator current=null] : ( (enumLiteral_0= '==' ) | (enumLiteral_1= '>' ) | (enumLiteral_2= '>=' ) | (enumLiteral_3= '<' ) | (enumLiteral_4= '<=' ) ) ;
+    // InternalMyDsl.g:1263:1: ruleEComparisonOperation returns [Enumerator current=null] : ( (enumLiteral_0= '==' ) | (enumLiteral_1= '>' ) | (enumLiteral_2= '>=' ) | (enumLiteral_3= '<' ) | (enumLiteral_4= '<=' ) ) ;
     public final Enumerator ruleEComparisonOperation() throws RecognitionException {
         Enumerator current = null;
 
@@ -2834,52 +2952,52 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:1202:2: ( ( (enumLiteral_0= '==' ) | (enumLiteral_1= '>' ) | (enumLiteral_2= '>=' ) | (enumLiteral_3= '<' ) | (enumLiteral_4= '<=' ) ) )
-            // InternalMyDsl.g:1203:2: ( (enumLiteral_0= '==' ) | (enumLiteral_1= '>' ) | (enumLiteral_2= '>=' ) | (enumLiteral_3= '<' ) | (enumLiteral_4= '<=' ) )
+            // InternalMyDsl.g:1269:2: ( ( (enumLiteral_0= '==' ) | (enumLiteral_1= '>' ) | (enumLiteral_2= '>=' ) | (enumLiteral_3= '<' ) | (enumLiteral_4= '<=' ) ) )
+            // InternalMyDsl.g:1270:2: ( (enumLiteral_0= '==' ) | (enumLiteral_1= '>' ) | (enumLiteral_2= '>=' ) | (enumLiteral_3= '<' ) | (enumLiteral_4= '<=' ) )
             {
-            // InternalMyDsl.g:1203:2: ( (enumLiteral_0= '==' ) | (enumLiteral_1= '>' ) | (enumLiteral_2= '>=' ) | (enumLiteral_3= '<' ) | (enumLiteral_4= '<=' ) )
-            int alt13=5;
+            // InternalMyDsl.g:1270:2: ( (enumLiteral_0= '==' ) | (enumLiteral_1= '>' ) | (enumLiteral_2= '>=' ) | (enumLiteral_3= '<' ) | (enumLiteral_4= '<=' ) )
+            int alt14=5;
             switch ( input.LA(1) ) {
-            case 43:
-                {
-                alt13=1;
-                }
-                break;
-            case 44:
-                {
-                alt13=2;
-                }
-                break;
             case 45:
                 {
-                alt13=3;
+                alt14=1;
                 }
                 break;
             case 46:
                 {
-                alt13=4;
+                alt14=2;
                 }
                 break;
             case 47:
                 {
-                alt13=5;
+                alt14=3;
+                }
+                break;
+            case 48:
+                {
+                alt14=4;
+                }
+                break;
+            case 49:
+                {
+                alt14=5;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 13, 0, input);
+                    new NoViableAltException("", 14, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt13) {
+            switch (alt14) {
                 case 1 :
-                    // InternalMyDsl.g:1204:3: (enumLiteral_0= '==' )
+                    // InternalMyDsl.g:1271:3: (enumLiteral_0= '==' )
                     {
-                    // InternalMyDsl.g:1204:3: (enumLiteral_0= '==' )
-                    // InternalMyDsl.g:1205:4: enumLiteral_0= '=='
+                    // InternalMyDsl.g:1271:3: (enumLiteral_0= '==' )
+                    // InternalMyDsl.g:1272:4: enumLiteral_0= '=='
                     {
-                    enumLiteral_0=(Token)match(input,43,FOLLOW_2); 
+                    enumLiteral_0=(Token)match(input,45,FOLLOW_2); 
 
                     				current = grammarAccess.getEComparisonOperationAccess().getEqEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_0, grammarAccess.getEComparisonOperationAccess().getEqEnumLiteralDeclaration_0());
@@ -2891,12 +3009,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalMyDsl.g:1212:3: (enumLiteral_1= '>' )
+                    // InternalMyDsl.g:1279:3: (enumLiteral_1= '>' )
                     {
-                    // InternalMyDsl.g:1212:3: (enumLiteral_1= '>' )
-                    // InternalMyDsl.g:1213:4: enumLiteral_1= '>'
+                    // InternalMyDsl.g:1279:3: (enumLiteral_1= '>' )
+                    // InternalMyDsl.g:1280:4: enumLiteral_1= '>'
                     {
-                    enumLiteral_1=(Token)match(input,44,FOLLOW_2); 
+                    enumLiteral_1=(Token)match(input,46,FOLLOW_2); 
 
                     				current = grammarAccess.getEComparisonOperationAccess().getGtEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_1, grammarAccess.getEComparisonOperationAccess().getGtEnumLiteralDeclaration_1());
@@ -2908,12 +3026,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalMyDsl.g:1220:3: (enumLiteral_2= '>=' )
+                    // InternalMyDsl.g:1287:3: (enumLiteral_2= '>=' )
                     {
-                    // InternalMyDsl.g:1220:3: (enumLiteral_2= '>=' )
-                    // InternalMyDsl.g:1221:4: enumLiteral_2= '>='
+                    // InternalMyDsl.g:1287:3: (enumLiteral_2= '>=' )
+                    // InternalMyDsl.g:1288:4: enumLiteral_2= '>='
                     {
-                    enumLiteral_2=(Token)match(input,45,FOLLOW_2); 
+                    enumLiteral_2=(Token)match(input,47,FOLLOW_2); 
 
                     				current = grammarAccess.getEComparisonOperationAccess().getGteEnumLiteralDeclaration_2().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_2, grammarAccess.getEComparisonOperationAccess().getGteEnumLiteralDeclaration_2());
@@ -2925,12 +3043,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalMyDsl.g:1228:3: (enumLiteral_3= '<' )
+                    // InternalMyDsl.g:1295:3: (enumLiteral_3= '<' )
                     {
-                    // InternalMyDsl.g:1228:3: (enumLiteral_3= '<' )
-                    // InternalMyDsl.g:1229:4: enumLiteral_3= '<'
+                    // InternalMyDsl.g:1295:3: (enumLiteral_3= '<' )
+                    // InternalMyDsl.g:1296:4: enumLiteral_3= '<'
                     {
-                    enumLiteral_3=(Token)match(input,46,FOLLOW_2); 
+                    enumLiteral_3=(Token)match(input,48,FOLLOW_2); 
 
                     				current = grammarAccess.getEComparisonOperationAccess().getLtEnumLiteralDeclaration_3().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_3, grammarAccess.getEComparisonOperationAccess().getLtEnumLiteralDeclaration_3());
@@ -2942,12 +3060,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalMyDsl.g:1236:3: (enumLiteral_4= '<=' )
+                    // InternalMyDsl.g:1303:3: (enumLiteral_4= '<=' )
                     {
-                    // InternalMyDsl.g:1236:3: (enumLiteral_4= '<=' )
-                    // InternalMyDsl.g:1237:4: enumLiteral_4= '<='
+                    // InternalMyDsl.g:1303:3: (enumLiteral_4= '<=' )
+                    // InternalMyDsl.g:1304:4: enumLiteral_4= '<='
                     {
-                    enumLiteral_4=(Token)match(input,47,FOLLOW_2); 
+                    enumLiteral_4=(Token)match(input,49,FOLLOW_2); 
 
                     				current = grammarAccess.getEComparisonOperationAccess().getLteEnumLiteralDeclaration_4().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_4, grammarAccess.getEComparisonOperationAccess().getLteEnumLiteralDeclaration_4());
@@ -2981,7 +3099,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleECurve"
-    // InternalMyDsl.g:1247:1: ruleECurve returns [Enumerator current=null] : ( (enumLiteral_0= 'bn128' ) | (enumLiteral_1= 'bls12_381' ) ) ;
+    // InternalMyDsl.g:1314:1: ruleECurve returns [Enumerator current=null] : ( (enumLiteral_0= 'bn128' ) | (enumLiteral_1= 'bls12_381' ) ) ;
     public final Enumerator ruleECurve() throws RecognitionException {
         Enumerator current = null;
 
@@ -2992,33 +3110,33 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:1253:2: ( ( (enumLiteral_0= 'bn128' ) | (enumLiteral_1= 'bls12_381' ) ) )
-            // InternalMyDsl.g:1254:2: ( (enumLiteral_0= 'bn128' ) | (enumLiteral_1= 'bls12_381' ) )
+            // InternalMyDsl.g:1320:2: ( ( (enumLiteral_0= 'bn128' ) | (enumLiteral_1= 'bls12_381' ) ) )
+            // InternalMyDsl.g:1321:2: ( (enumLiteral_0= 'bn128' ) | (enumLiteral_1= 'bls12_381' ) )
             {
-            // InternalMyDsl.g:1254:2: ( (enumLiteral_0= 'bn128' ) | (enumLiteral_1= 'bls12_381' ) )
-            int alt14=2;
-            int LA14_0 = input.LA(1);
+            // InternalMyDsl.g:1321:2: ( (enumLiteral_0= 'bn128' ) | (enumLiteral_1= 'bls12_381' ) )
+            int alt15=2;
+            int LA15_0 = input.LA(1);
 
-            if ( (LA14_0==48) ) {
-                alt14=1;
+            if ( (LA15_0==50) ) {
+                alt15=1;
             }
-            else if ( (LA14_0==49) ) {
-                alt14=2;
+            else if ( (LA15_0==51) ) {
+                alt15=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 14, 0, input);
+                    new NoViableAltException("", 15, 0, input);
 
                 throw nvae;
             }
-            switch (alt14) {
+            switch (alt15) {
                 case 1 :
-                    // InternalMyDsl.g:1255:3: (enumLiteral_0= 'bn128' )
+                    // InternalMyDsl.g:1322:3: (enumLiteral_0= 'bn128' )
                     {
-                    // InternalMyDsl.g:1255:3: (enumLiteral_0= 'bn128' )
-                    // InternalMyDsl.g:1256:4: enumLiteral_0= 'bn128'
+                    // InternalMyDsl.g:1322:3: (enumLiteral_0= 'bn128' )
+                    // InternalMyDsl.g:1323:4: enumLiteral_0= 'bn128'
                     {
-                    enumLiteral_0=(Token)match(input,48,FOLLOW_2); 
+                    enumLiteral_0=(Token)match(input,50,FOLLOW_2); 
 
                     				current = grammarAccess.getECurveAccess().getBn128EnumLiteralDeclaration_0().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_0, grammarAccess.getECurveAccess().getBn128EnumLiteralDeclaration_0());
@@ -3030,12 +3148,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalMyDsl.g:1263:3: (enumLiteral_1= 'bls12_381' )
+                    // InternalMyDsl.g:1330:3: (enumLiteral_1= 'bls12_381' )
                     {
-                    // InternalMyDsl.g:1263:3: (enumLiteral_1= 'bls12_381' )
-                    // InternalMyDsl.g:1264:4: enumLiteral_1= 'bls12_381'
+                    // InternalMyDsl.g:1330:3: (enumLiteral_1= 'bls12_381' )
+                    // InternalMyDsl.g:1331:4: enumLiteral_1= 'bls12_381'
                     {
-                    enumLiteral_1=(Token)match(input,49,FOLLOW_2); 
+                    enumLiteral_1=(Token)match(input,51,FOLLOW_2); 
 
                     				current = grammarAccess.getECurveAccess().getBls12_381EnumLiteralDeclaration_1().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_1, grammarAccess.getECurveAccess().getBls12_381EnumLiteralDeclaration_1());
@@ -3069,7 +3187,7 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEHashFunction"
-    // InternalMyDsl.g:1274:1: ruleEHashFunction returns [Enumerator current=null] : ( (enumLiteral_0= 'Poseidon' ) | (enumLiteral_1= 'MiMC' ) | (enumLiteral_2= 'SHA256' ) ) ;
+    // InternalMyDsl.g:1341:1: ruleEHashFunction returns [Enumerator current=null] : ( (enumLiteral_0= 'Poseidon' ) | (enumLiteral_1= 'MiMC' ) | (enumLiteral_2= 'SHA256' ) ) ;
     public final Enumerator ruleEHashFunction() throws RecognitionException {
         Enumerator current = null;
 
@@ -3081,42 +3199,42 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalMyDsl.g:1280:2: ( ( (enumLiteral_0= 'Poseidon' ) | (enumLiteral_1= 'MiMC' ) | (enumLiteral_2= 'SHA256' ) ) )
-            // InternalMyDsl.g:1281:2: ( (enumLiteral_0= 'Poseidon' ) | (enumLiteral_1= 'MiMC' ) | (enumLiteral_2= 'SHA256' ) )
+            // InternalMyDsl.g:1347:2: ( ( (enumLiteral_0= 'Poseidon' ) | (enumLiteral_1= 'MiMC' ) | (enumLiteral_2= 'SHA256' ) ) )
+            // InternalMyDsl.g:1348:2: ( (enumLiteral_0= 'Poseidon' ) | (enumLiteral_1= 'MiMC' ) | (enumLiteral_2= 'SHA256' ) )
             {
-            // InternalMyDsl.g:1281:2: ( (enumLiteral_0= 'Poseidon' ) | (enumLiteral_1= 'MiMC' ) | (enumLiteral_2= 'SHA256' ) )
-            int alt15=3;
+            // InternalMyDsl.g:1348:2: ( (enumLiteral_0= 'Poseidon' ) | (enumLiteral_1= 'MiMC' ) | (enumLiteral_2= 'SHA256' ) )
+            int alt16=3;
             switch ( input.LA(1) ) {
-            case 50:
-                {
-                alt15=1;
-                }
-                break;
-            case 51:
-                {
-                alt15=2;
-                }
-                break;
             case 52:
                 {
-                alt15=3;
+                alt16=1;
+                }
+                break;
+            case 53:
+                {
+                alt16=2;
+                }
+                break;
+            case 54:
+                {
+                alt16=3;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 15, 0, input);
+                    new NoViableAltException("", 16, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt15) {
+            switch (alt16) {
                 case 1 :
-                    // InternalMyDsl.g:1282:3: (enumLiteral_0= 'Poseidon' )
+                    // InternalMyDsl.g:1349:3: (enumLiteral_0= 'Poseidon' )
                     {
-                    // InternalMyDsl.g:1282:3: (enumLiteral_0= 'Poseidon' )
-                    // InternalMyDsl.g:1283:4: enumLiteral_0= 'Poseidon'
+                    // InternalMyDsl.g:1349:3: (enumLiteral_0= 'Poseidon' )
+                    // InternalMyDsl.g:1350:4: enumLiteral_0= 'Poseidon'
                     {
-                    enumLiteral_0=(Token)match(input,50,FOLLOW_2); 
+                    enumLiteral_0=(Token)match(input,52,FOLLOW_2); 
 
                     				current = grammarAccess.getEHashFunctionAccess().getPoseidonEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_0, grammarAccess.getEHashFunctionAccess().getPoseidonEnumLiteralDeclaration_0());
@@ -3128,12 +3246,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalMyDsl.g:1290:3: (enumLiteral_1= 'MiMC' )
+                    // InternalMyDsl.g:1357:3: (enumLiteral_1= 'MiMC' )
                     {
-                    // InternalMyDsl.g:1290:3: (enumLiteral_1= 'MiMC' )
-                    // InternalMyDsl.g:1291:4: enumLiteral_1= 'MiMC'
+                    // InternalMyDsl.g:1357:3: (enumLiteral_1= 'MiMC' )
+                    // InternalMyDsl.g:1358:4: enumLiteral_1= 'MiMC'
                     {
-                    enumLiteral_1=(Token)match(input,51,FOLLOW_2); 
+                    enumLiteral_1=(Token)match(input,53,FOLLOW_2); 
 
                     				current = grammarAccess.getEHashFunctionAccess().getMiMCEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_1, grammarAccess.getEHashFunctionAccess().getMiMCEnumLiteralDeclaration_1());
@@ -3145,12 +3263,12 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalMyDsl.g:1298:3: (enumLiteral_2= 'SHA256' )
+                    // InternalMyDsl.g:1365:3: (enumLiteral_2= 'SHA256' )
                     {
-                    // InternalMyDsl.g:1298:3: (enumLiteral_2= 'SHA256' )
-                    // InternalMyDsl.g:1299:4: enumLiteral_2= 'SHA256'
+                    // InternalMyDsl.g:1365:3: (enumLiteral_2= 'SHA256' )
+                    // InternalMyDsl.g:1366:4: enumLiteral_2= 'SHA256'
                     {
-                    enumLiteral_2=(Token)match(input,52,FOLLOW_2); 
+                    enumLiteral_2=(Token)match(input,54,FOLLOW_2); 
 
                     				current = grammarAccess.getEHashFunctionAccess().getSHA256EnumLiteralDeclaration_2().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_2, grammarAccess.getEHashFunctionAccess().getSHA256EnumLiteralDeclaration_2());
@@ -3189,30 +3307,32 @@ public class InternalMyDslParser extends AbstractInternalAntlrParser {
 
     public static final BitSet FOLLOW_1 = new BitSet(new long[]{0x0000000000000000L});
     public static final BitSet FOLLOW_2 = new BitSet(new long[]{0x0000000000000002L});
-    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x0000000018000800L});
+    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x0000000060000800L});
     public static final BitSet FOLLOW_4 = new BitSet(new long[]{0x0000000000000010L});
     public static final BitSet FOLLOW_5 = new BitSet(new long[]{0x0000000000001000L});
-    public static final BitSet FOLLOW_6 = new BitSet(new long[]{0x0000000060040000L});
-    public static final BitSet FOLLOW_7 = new BitSet(new long[]{0x0000000018006800L});
-    public static final BitSet FOLLOW_8 = new BitSet(new long[]{0x0000000018004800L});
+    public static final BitSet FOLLOW_6 = new BitSet(new long[]{0x0000000180200000L});
+    public static final BitSet FOLLOW_7 = new BitSet(new long[]{0x0000000060006800L});
+    public static final BitSet FOLLOW_8 = new BitSet(new long[]{0x0000000060004800L});
     public static final BitSet FOLLOW_9 = new BitSet(new long[]{0x0000000000002000L});
-    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x0000000380000000L});
+    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x0000000E00000000L});
     public static final BitSet FOLLOW_11 = new BitSet(new long[]{0x0000000000008000L});
-    public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x000007FC00000000L});
-    public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000000000021000L});
+    public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x00001FF000000000L});
+    public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000000000101000L});
     public static final BitSet FOLLOW_14 = new BitSet(new long[]{0x0000000000010000L});
     public static final BitSet FOLLOW_15 = new BitSet(new long[]{0x0000000000000020L});
     public static final BitSet FOLLOW_16 = new BitSet(new long[]{0x0000000000020000L});
-    public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x0000000002282010L});
-    public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000F80000000000L});
-    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000000000000030L});
-    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0000000000100000L});
-    public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x0000000000400000L});
-    public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x0000000000800000L});
-    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000001000000L});
-    public static final BitSet FOLLOW_24 = new BitSet(new long[]{0x0000000004000000L});
-    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000000000000040L});
-    public static final BitSet FOLLOW_26 = new BitSet(new long[]{0x0003000000000000L});
-    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x001C000000000000L});
+    public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x0000000000040000L});
+    public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000000000080000L});
+    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000000000100000L});
+    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0000000009402010L});
+    public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x0003E00000000000L});
+    public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x0000000000000030L});
+    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000000800000L});
+    public static final BitSet FOLLOW_24 = new BitSet(new long[]{0x0000000002000000L});
+    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000000004000000L});
+    public static final BitSet FOLLOW_26 = new BitSet(new long[]{0x0000000010000000L});
+    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x0000000000000040L});
+    public static final BitSet FOLLOW_28 = new BitSet(new long[]{0x000C000000000000L});
+    public static final BitSet FOLLOW_29 = new BitSet(new long[]{0x0070000000000000L});
 
 }

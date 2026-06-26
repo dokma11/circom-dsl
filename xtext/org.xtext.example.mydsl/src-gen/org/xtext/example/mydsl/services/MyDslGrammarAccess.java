@@ -180,16 +180,30 @@ public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarEle
 		private final Assignment cBitWidthAssignment_5_3 = (Assignment)cGroup_5.eContents().get(3);
 		private final RuleCall cBitWidthINTTerminalRuleCall_5_3_0 = (RuleCall)cBitWidthAssignment_5_3.eContents().get(0);
 		private final Keyword cRightCurlyBracketKeyword_5_4 = (Keyword)cGroup_5.eContents().get(4);
-		private final Keyword cSemicolonKeyword_6 = (Keyword)cGroup.eContents().get(6);
+		private final Group cGroup_6 = (Group)cGroup.eContents().get(6);
+		private final Keyword cLeftCurlyBracketKeyword_6_0 = (Keyword)cGroup_6.eContents().get(0);
+		private final Keyword cSizeKeyword_6_1 = (Keyword)cGroup_6.eContents().get(1);
+		private final Keyword cColonKeyword_6_2 = (Keyword)cGroup_6.eContents().get(2);
+		private final Assignment cArraySizeAssignment_6_3 = (Assignment)cGroup_6.eContents().get(3);
+		private final RuleCall cArraySizeINTTerminalRuleCall_6_3_0 = (RuleCall)cArraySizeAssignment_6_3.eContents().get(0);
+		private final Keyword cCommaKeyword_6_4 = (Keyword)cGroup_6.eContents().get(4);
+		private final Keyword cElementTypeKeyword_6_5 = (Keyword)cGroup_6.eContents().get(5);
+		private final Keyword cColonKeyword_6_6 = (Keyword)cGroup_6.eContents().get(6);
+		private final Assignment cElementTypeAssignment_6_7 = (Assignment)cGroup_6.eContents().get(7);
+		private final RuleCall cElementTypeESignalTypeEnumRuleCall_6_7_0 = (RuleCall)cElementTypeAssignment_6_7.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_6_8 = (Keyword)cGroup_6.eContents().get(8);
+		private final Keyword cSemicolonKeyword_7 = (Keyword)cGroup.eContents().get(7);
 		
 		//Signal returns Signal:
 		//    Visibility=EVisibility Direction=EDirection Name=ID ':' Type=ESignalType
 		//    ('{' 'bitWidth' ':' BitWidth=INT '}')?
+		//    ('{' 'size' ':' ArraySize=INT ',' 'elementType' ':' ElementType=ESignalType '}')?
 		//    ';';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//Visibility=EVisibility Direction=EDirection Name=ID ':' Type=ESignalType
 		//('{' 'bitWidth' ':' BitWidth=INT '}')?
+		//('{' 'size' ':' ArraySize=INT ',' 'elementType' ':' ElementType=ESignalType '}')?
 		//';'
 		public Group getGroup() { return cGroup; }
 		
@@ -241,8 +255,44 @@ public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarEle
 		//'}'
 		public Keyword getRightCurlyBracketKeyword_5_4() { return cRightCurlyBracketKeyword_5_4; }
 		
+		//('{' 'size' ':' ArraySize=INT ',' 'elementType' ':' ElementType=ESignalType '}')?
+		public Group getGroup_6() { return cGroup_6; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_6_0() { return cLeftCurlyBracketKeyword_6_0; }
+		
+		//'size'
+		public Keyword getSizeKeyword_6_1() { return cSizeKeyword_6_1; }
+		
+		//':'
+		public Keyword getColonKeyword_6_2() { return cColonKeyword_6_2; }
+		
+		//ArraySize=INT
+		public Assignment getArraySizeAssignment_6_3() { return cArraySizeAssignment_6_3; }
+		
+		//INT
+		public RuleCall getArraySizeINTTerminalRuleCall_6_3_0() { return cArraySizeINTTerminalRuleCall_6_3_0; }
+		
+		//','
+		public Keyword getCommaKeyword_6_4() { return cCommaKeyword_6_4; }
+		
+		//'elementType'
+		public Keyword getElementTypeKeyword_6_5() { return cElementTypeKeyword_6_5; }
+		
+		//':'
+		public Keyword getColonKeyword_6_6() { return cColonKeyword_6_6; }
+		
+		//ElementType=ESignalType
+		public Assignment getElementTypeAssignment_6_7() { return cElementTypeAssignment_6_7; }
+		
+		//ESignalType
+		public RuleCall getElementTypeESignalTypeEnumRuleCall_6_7_0() { return cElementTypeESignalTypeEnumRuleCall_6_7_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_6_8() { return cRightCurlyBracketKeyword_6_8; }
+		
 		//';'
-		public Keyword getSemicolonKeyword_6() { return cSemicolonKeyword_6; }
+		public Keyword getSemicolonKeyword_7() { return cSemicolonKeyword_7; }
 	}
 	public class ConstraintBlockElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.xtext.example.mydsl.MyDsl.ConstraintBlock");
@@ -1008,6 +1058,7 @@ public class MyDslGrammarAccess extends AbstractElementFinder.AbstractGrammarEle
 	//Signal returns Signal:
 	//    Visibility=EVisibility Direction=EDirection Name=ID ':' Type=ESignalType
 	//    ('{' 'bitWidth' ':' BitWidth=INT '}')?
+	//    ('{' 'size' ':' ArraySize=INT ',' 'elementType' ':' ElementType=ESignalType '}')?
 	//    ';';
 	public SignalElements getSignalAccess() {
 		return pSignal;
