@@ -3,19 +3,662 @@
  */
 package org.xtext.example.mydsl.generator;
 
+import java.lang.reflect.Method;
+import java.util.Objects;
+import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.xtend2.lib.StringConcatenation;
 import org.eclipse.xtext.generator.AbstractGenerator;
 import org.eclipse.xtext.generator.IFileSystemAccess2;
 import org.eclipse.xtext.generator.IGeneratorContext;
+import org.eclipse.xtext.xbase.lib.Exceptions;
+import org.eclipse.xtext.xbase.lib.Functions.Function1;
+import org.eclipse.xtext.xbase.lib.IterableExtensions;
+import org.eclipse.xtext.xbase.lib.IteratorExtensions;
 
-/**
- * Generates code from your model files on save.
- * 
- * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#code-generation
- */
 @SuppressWarnings("all")
 public class MyDslGenerator extends AbstractGenerator {
   @Override
   public void doGenerate(final Resource resource, final IFileSystemAccess2 fsa, final IGeneratorContext context) {
+    try {
+      final Function1<EObject, Boolean> _function = (EObject it) -> {
+        return Boolean.valueOf(it.getClass().getSimpleName().startsWith("CircuitImpl"));
+      };
+      final EObject mainCircuit = IteratorExtensions.<EObject>findFirst(resource.getAllContents(), _function);
+      if ((mainCircuit != null)) {
+        final Method nameMethod = mainCircuit.getClass().getMethod("getName");
+        Object _invoke = nameMethod.invoke(mainCircuit);
+        final String circuitName = ((String) _invoke);
+        fsa.generateFile((circuitName + ".circom"), this.compileCircuit(mainCircuit));
+      }
+    } catch (Throwable _e) {
+      throw Exceptions.sneakyThrow(_e);
+    }
+  }
+
+  public CharSequence compileCircuit(final EObject c) {
+    try {
+      CharSequence _xblockexpression = null;
+      {
+        Object _invoke = c.getClass().getMethod("getName").invoke(c);
+        final String name = ((String) _invoke);
+        Object _invoke_1 = c.getClass().getMethod("getSignals").invoke(c);
+        final Iterable<? extends EObject> signals = ((Iterable<? extends EObject>) _invoke_1);
+        Object _invoke_2 = c.getClass().getMethod("getSubCircuits").invoke(c);
+        final Iterable<? extends EObject> subCircuits = ((Iterable<? extends EObject>) _invoke_2);
+        Object _invoke_3 = c.getClass().getMethod("getConstraintBlock").invoke(c);
+        final EObject constraintBlock = ((EObject) _invoke_3);
+        Object _invoke_4 = c.getClass().getMethod("getAnnotations").invoke(c);
+        final Iterable<? extends EObject> annotations = ((Iterable<? extends EObject>) _invoke_4);
+        final EObject firstAnnotation = IterableExtensions.head(annotations);
+        StringConcatenation _builder = new StringConcatenation();
+        _builder.append("pragma circom 2.0.0;");
+        _builder.newLine();
+        _builder.newLine();
+        _builder.append("// [M2T] Cryptographic Metadata Maps");
+        _builder.newLine();
+        {
+          if ((firstAnnotation != null)) {
+            CharSequence _compileAnnotation = this.compileAnnotation(firstAnnotation);
+            _builder.append(_compileAnnotation);
+            _builder.newLineIfNotEmpty();
+          }
+        }
+        _builder.newLine();
+        _builder.append("// 1. Sub-Circuit Templates Generation");
+        _builder.newLine();
+        {
+          for(final EObject sub : subCircuits) {
+            CharSequence _compileSubCircuit = this.compileSubCircuit(sub);
+            _builder.append(_compileSubCircuit);
+            _builder.newLineIfNotEmpty();
+          }
+        }
+        _builder.newLine();
+        _builder.append("// 2. Main Circuit Template");
+        _builder.newLine();
+        _builder.append("template ");
+        _builder.append(name);
+        _builder.append("() {");
+        _builder.newLineIfNotEmpty();
+        _builder.append("\t");
+        _builder.append("// Signal Declarations");
+        _builder.newLine();
+        {
+          for(final EObject sig : signals) {
+            _builder.append("\t");
+            CharSequence _compileSignal = this.compileSignal(sig);
+            _builder.append(_compileSignal, "\t");
+            _builder.newLineIfNotEmpty();
+          }
+        }
+        _builder.newLine();
+        _builder.append("\t");
+        _builder.append("// Constraint Block Execution");
+        _builder.newLine();
+        _builder.append("\t");
+        CharSequence _compileConstraintBlockContent = this.compileConstraintBlockContent(constraintBlock);
+        _builder.append(_compileConstraintBlockContent, "\t");
+        _builder.newLineIfNotEmpty();
+        _builder.append("\t");
+        _builder.newLine();
+        _builder.append("\t");
+        _builder.append("// Sub-component Instantiations & Signal Inputs Wiring");
+        _builder.newLine();
+        _builder.append("\t");
+        Object _invoke_5 = constraintBlock.getClass().getMethod("getSubCircuitCalls").invoke(constraintBlock);
+        final Iterable<? extends EObject> subCircuitCalls = ((Iterable<? extends EObject>) _invoke_5);
+        _builder.newLineIfNotEmpty();
+        {
+          for(final EObject call : subCircuitCalls) {
+            _builder.append("\t");
+            Object _invoke_6 = call.getClass().getMethod("getTargetName").invoke(call);
+            final String targetName = ((String) _invoke_6);
+            _builder.newLineIfNotEmpty();
+            _builder.append("\t");
+            String _lowerCase = targetName.toLowerCase();
+            final String instanceName = (_lowerCase + "Call");
+            _builder.newLineIfNotEmpty();
+            _builder.append("\t");
+            _builder.append("component ");
+            _builder.append(instanceName, "\t");
+            _builder.append(" = ");
+            _builder.append(targetName, "\t");
+            _builder.append("();");
+            _builder.newLineIfNotEmpty();
+            _builder.append("\t");
+            final Function1<EObject, Boolean> _function = (EObject it) -> {
+              try {
+                Object _invoke_7 = it.getClass().getMethod("getName").invoke(it);
+                return Boolean.valueOf(Objects.equals(((String) _invoke_7), targetName));
+              } catch (Throwable _e) {
+                throw Exceptions.sneakyThrow(_e);
+              }
+            };
+            final EObject targetSub = IterableExtensions.findFirst(subCircuits, _function);
+            _builder.newLineIfNotEmpty();
+            {
+              if ((targetSub != null)) {
+                _builder.append("\t");
+                Object _invoke_7 = targetSub.getClass().getMethod("getSignals").invoke(targetSub);
+                final Iterable<? extends EObject> subSignals = ((Iterable<? extends EObject>) _invoke_7);
+                _builder.newLineIfNotEmpty();
+                {
+                  for(final EObject subSig : subSignals) {
+                    _builder.append("\t");
+                    Object _invoke_8 = subSig.getClass().getMethod("getName").invoke(subSig);
+                    final String subSigName = ((String) _invoke_8);
+                    _builder.newLineIfNotEmpty();
+                    _builder.append("\t");
+                    _builder.append(instanceName, "\t");
+                    _builder.append(".");
+                    _builder.append(subSigName, "\t");
+                    _builder.append(" <== ");
+                    _builder.append(subSigName, "\t");
+                    _builder.append(";");
+                    _builder.newLineIfNotEmpty();
+                  }
+                }
+              }
+            }
+          }
+        }
+        _builder.append("}");
+        _builder.newLine();
+        _builder.newLine();
+        _builder.append("// Main component instantiation (Required by Circom compiler)");
+        _builder.newLine();
+        _builder.append("component main = ");
+        _builder.append(name);
+        _builder.append("();");
+        _builder.newLineIfNotEmpty();
+        _xblockexpression = _builder;
+      }
+      return _xblockexpression;
+    } catch (Throwable _e) {
+      throw Exceptions.sneakyThrow(_e);
+    }
+  }
+
+  public CharSequence compileSubCircuit(final EObject sub) {
+    try {
+      CharSequence _xblockexpression = null;
+      {
+        Object _invoke = sub.getClass().getMethod("getName").invoke(sub);
+        final String name = ((String) _invoke);
+        Object _invoke_1 = sub.getClass().getMethod("getSignals").invoke(sub);
+        final Iterable<? extends EObject> signals = ((Iterable<? extends EObject>) _invoke_1);
+        Object _invoke_2 = sub.getClass().getMethod("getConstraintBlock").invoke(sub);
+        final EObject constraintBlock = ((EObject) _invoke_2);
+        StringConcatenation _builder = new StringConcatenation();
+        _builder.append("template ");
+        _builder.append(name);
+        _builder.append("() {");
+        _builder.newLineIfNotEmpty();
+        _builder.append("\t");
+        _builder.append("// Signal Declarations");
+        _builder.newLine();
+        {
+          for(final EObject sig : signals) {
+            _builder.append("\t");
+            CharSequence _compileSignal = this.compileSignal(sig);
+            _builder.append(_compileSignal, "\t");
+            _builder.newLineIfNotEmpty();
+          }
+        }
+        _builder.newLine();
+        _builder.append("\t");
+        _builder.append("// Constraint Block Execution");
+        _builder.newLine();
+        _builder.append("\t");
+        CharSequence _compileConstraintBlockContent = this.compileConstraintBlockContent(constraintBlock);
+        _builder.append(_compileConstraintBlockContent, "\t");
+        _builder.newLineIfNotEmpty();
+        _builder.append("}");
+        _builder.newLine();
+        _xblockexpression = _builder;
+      }
+      return _xblockexpression;
+    } catch (Throwable _e) {
+      throw Exceptions.sneakyThrow(_e);
+    }
+  }
+
+  public CharSequence compileConstraintBlockContent(final EObject block) {
+    try {
+      CharSequence _xblockexpression = null;
+      {
+        Object _invoke = block.getClass().getMethod("getComparisons").invoke(block);
+        final Iterable<? extends EObject> comparisons = ((Iterable<? extends EObject>) _invoke);
+        Object _invoke_1 = block.getClass().getMethod("getLetBindings").invoke(block);
+        final Iterable<? extends EObject> letBindings = ((Iterable<? extends EObject>) _invoke_1);
+        Object _invoke_2 = block.getClass().getMethod("getMuxExpressions").invoke(block);
+        final Iterable<? extends EObject> muxExpressions = ((Iterable<? extends EObject>) _invoke_2);
+        Object _invoke_3 = block.getClass().getMethod("getUnsafeBlocks").invoke(block);
+        final Iterable<? extends EObject> unsafeBlocks = ((Iterable<? extends EObject>) _invoke_3);
+        Object _invoke_4 = block.getClass().getMethod("getCircuit").invoke(block);
+        final EObject circuit = ((EObject) _invoke_4);
+        Object _invoke_5 = circuit.getClass().getMethod("getSignals").invoke(circuit);
+        final Iterable<? extends EObject> signals = ((Iterable<? extends EObject>) _invoke_5);
+        boolean needsLoopVar = false;
+        for (final EObject comp : comparisons) {
+          {
+            Object _invoke_6 = comp.getClass().getMethod("getLhs").invoke(comp);
+            final String lhs = ((String) _invoke_6);
+            final Function1<EObject, Boolean> _function = (EObject it) -> {
+              try {
+                Object _invoke_7 = it.getClass().getMethod("getName").invoke(it);
+                return Boolean.valueOf(Objects.equals(((String) _invoke_7), lhs));
+              } catch (Throwable _e) {
+                throw Exceptions.sneakyThrow(_e);
+              }
+            };
+            final EObject leftSignal = IterableExtensions.findFirst(signals, _function);
+            if ((leftSignal != null)) {
+              final String typeStr = leftSignal.getClass().getMethod("getType").invoke(leftSignal).toString();
+              if ((Objects.equals(typeStr, "Bits") || Objects.equals(typeStr, "Array"))) {
+                needsLoopVar = true;
+              }
+            }
+          }
+        }
+        StringConcatenation _builder = new StringConcatenation();
+        {
+          if (needsLoopVar) {
+            _builder.append("// Global iterator variable required by Circom compiler for unrolling loops");
+            _builder.newLine();
+            _builder.append("var i;");
+            _builder.newLine();
+            _builder.newLine();
+          }
+        }
+        {
+          boolean _isEmpty = IterableExtensions.isEmpty(letBindings);
+          boolean _not = (!_isEmpty);
+          if (_not) {
+            _builder.append("// Let Bindings (Local Variables)");
+            _builder.newLine();
+            {
+              for(final EObject letB : letBindings) {
+                Object _invoke_6 = letB.getClass().getMethod("getName").invoke(letB);
+                final String lName = ((String) _invoke_6);
+                _builder.newLineIfNotEmpty();
+                Object _invoke_7 = letB.getClass().getMethod("getValue").invoke(letB);
+                final String lValue = ((String) _invoke_7);
+                _builder.newLineIfNotEmpty();
+                _builder.append("var ");
+                _builder.append(lName);
+                _builder.append(" = ");
+                _builder.append(lValue);
+                _builder.append(";");
+                _builder.newLineIfNotEmpty();
+              }
+            }
+            _builder.newLine();
+          }
+        }
+        {
+          boolean _isEmpty_1 = IterableExtensions.isEmpty(muxExpressions);
+          boolean _not_1 = (!_isEmpty_1);
+          if (_not_1) {
+            _builder.append("// Mux Expressions (Conditional Data Routing)");
+            _builder.newLine();
+            {
+              for(final EObject mux : muxExpressions) {
+                Object _invoke_8 = mux.getClass().getMethod("getCondition").invoke(mux);
+                final String cond = ((String) _invoke_8);
+                _builder.newLineIfNotEmpty();
+                Object _invoke_9 = mux.getClass().getMethod("getTrueBranch").invoke(mux);
+                final String tBranch = ((String) _invoke_9);
+                _builder.newLineIfNotEmpty();
+                Object _invoke_10 = mux.getClass().getMethod("getFalseBranch").invoke(mux);
+                final String fBranch = ((String) _invoke_10);
+                _builder.newLineIfNotEmpty();
+                _builder.append("// Logical routing for condition: ");
+                _builder.append(cond);
+                _builder.newLineIfNotEmpty();
+                _builder.append("signal mux_");
+                _builder.append(cond);
+                _builder.append("_output;");
+                _builder.newLineIfNotEmpty();
+                _builder.append("mux_");
+                _builder.append(cond);
+                _builder.append("_output <== ");
+                _builder.append(tBranch);
+                _builder.append(" * ");
+                _builder.append(cond);
+                _builder.append(" + ");
+                _builder.append(fBranch);
+                _builder.append(" * (1 - ");
+                _builder.append(cond);
+                _builder.append(");");
+                _builder.newLineIfNotEmpty();
+              }
+            }
+            _builder.newLine();
+          }
+        }
+        {
+          boolean _isEmpty_2 = IterableExtensions.isEmpty(comparisons);
+          boolean _not_2 = (!_isEmpty_2);
+          if (_not_2) {
+            _builder.append("// R1CS Constraints & Equations (Intelligent Array & Range Mapping)");
+            _builder.newLine();
+            {
+              for(final EObject comp_1 : comparisons) {
+                CharSequence _compileSmartComparison = this.compileSmartComparison(comp_1, signals);
+                _builder.append(_compileSmartComparison);
+                _builder.newLineIfNotEmpty();
+              }
+            }
+            _builder.newLine();
+          }
+        }
+        {
+          boolean _isEmpty_3 = IterableExtensions.isEmpty(unsafeBlocks);
+          boolean _not_3 = (!_isEmpty_3);
+          if (_not_3) {
+            _builder.append("// Unsafe Audit Sections");
+            _builder.newLine();
+            {
+              for(final EObject unsafe : unsafeBlocks) {
+                Object _invoke_11 = unsafe.getClass().getMethod("getReason").invoke(unsafe);
+                final String reason = ((String) _invoke_11);
+                _builder.newLineIfNotEmpty();
+                _builder.append("// [UNSAFE AUDIT LOG] Reason: ");
+                _builder.append(reason);
+                _builder.newLineIfNotEmpty();
+              }
+            }
+          }
+        }
+        _xblockexpression = _builder;
+      }
+      return _xblockexpression;
+    } catch (Throwable _e) {
+      throw Exceptions.sneakyThrow(_e);
+    }
+  }
+
+  public CharSequence compileSmartComparison(final EObject comp, final Iterable<? extends EObject> signals) {
+    try {
+      Object _invoke = comp.getClass().getMethod("getLhs").invoke(comp);
+      final String lhs = ((String) _invoke);
+      Object _invoke_1 = comp.getClass().getMethod("getRhs").invoke(comp);
+      final String rhs = ((String) _invoke_1);
+      final Object opObj = comp.getClass().getMethod("getOperation").invoke(comp);
+      String _xifexpression = null;
+      if ((opObj != null)) {
+        _xifexpression = opObj.toString();
+      } else {
+        _xifexpression = "eq";
+      }
+      final String opStr = _xifexpression;
+      final Function1<EObject, Boolean> _function = (EObject it) -> {
+        try {
+          Object _invoke_2 = it.getClass().getMethod("getName").invoke(it);
+          return Boolean.valueOf(Objects.equals(((String) _invoke_2), lhs));
+        } catch (Throwable _e) {
+          throw Exceptions.sneakyThrow(_e);
+        }
+      };
+      final EObject leftSignal = IterableExtensions.findFirst(signals, _function);
+      boolean isArray = false;
+      int size = 0;
+      if ((leftSignal != null)) {
+        final String typeStr = leftSignal.getClass().getMethod("getType").invoke(leftSignal).toString();
+        boolean _equals = Objects.equals(typeStr, "Bits");
+        if (_equals) {
+          isArray = true;
+          Object _invoke_2 = leftSignal.getClass().getMethod("getBitWidth").invoke(leftSignal);
+          size = (((Integer) _invoke_2)).intValue();
+        } else {
+          boolean _equals_1 = Objects.equals(typeStr, "Array");
+          if (_equals_1) {
+            isArray = true;
+            Object _invoke_3 = leftSignal.getClass().getMethod("getArraySize").invoke(leftSignal);
+            size = (((Integer) _invoke_3)).intValue();
+          }
+        }
+      }
+      if (((isArray && (size > 0)) && Objects.equals(opStr, "eq"))) {
+        StringConcatenation _builder = new StringConcatenation();
+        _builder.append("// Automated array unrolling for ");
+        _builder.append(lhs);
+        _builder.append(" === ");
+        _builder.append(rhs);
+        _builder.newLineIfNotEmpty();
+        _builder.append("for (i = 0; i < ");
+        _builder.append(size);
+        _builder.append("; i++) {");
+        _builder.newLineIfNotEmpty();
+        _builder.append("\t");
+        _builder.append(lhs, "\t");
+        _builder.append("[i] === ");
+        _builder.append(rhs, "\t");
+        _builder.append("[i];");
+        _builder.newLineIfNotEmpty();
+        _builder.append("}");
+        return _builder;
+      }
+      boolean _equals_2 = Objects.equals(opStr, "eq");
+      if (_equals_2) {
+        StringConcatenation _builder_1 = new StringConcatenation();
+        _builder_1.append(lhs);
+        _builder_1.append(" === ");
+        _builder_1.append(rhs);
+        _builder_1.append(";");
+        return _builder_1;
+      } else {
+        boolean _equals_3 = Objects.equals(opStr, "gte");
+        if (_equals_3) {
+          StringConcatenation _builder_2 = new StringConcatenation();
+          _builder_2.append("// Range Check: ");
+          _builder_2.append(lhs);
+          _builder_2.append(" >= ");
+          _builder_2.append(rhs);
+          _builder_2.newLineIfNotEmpty();
+          _builder_2.append("\t\t\t");
+          _builder_2.append("// In a production compiler, this instantiates a LessThan/GreaterThan component.");
+          _builder_2.newLine();
+          _builder_2.append("\t\t\t");
+          _builder_2.append(lhs, "\t\t\t");
+          _builder_2.append(" >= ");
+          _builder_2.append(rhs, "\t\t\t");
+          _builder_2.append(";");
+          return _builder_2;
+        } else {
+          boolean _equals_4 = Objects.equals(opStr, "lte");
+          if (_equals_4) {
+            StringConcatenation _builder_3 = new StringConcatenation();
+            _builder_3.append("// Range Check: ");
+            _builder_3.append(lhs);
+            _builder_3.append(" <= ");
+            _builder_3.append(rhs);
+            _builder_3.newLineIfNotEmpty();
+            _builder_3.append("\t\t\t");
+            _builder_3.append(lhs, "\t\t\t");
+            _builder_3.append(" <= ");
+            _builder_3.append(rhs, "\t\t\t");
+            _builder_3.append(";");
+            return _builder_3;
+          } else {
+            boolean _equals_5 = Objects.equals(opStr, "gt");
+            if (_equals_5) {
+              StringConcatenation _builder_4 = new StringConcatenation();
+              _builder_4.append("// Range Check: ");
+              _builder_4.append(lhs);
+              _builder_4.append(" > ");
+              _builder_4.append(rhs);
+              _builder_4.newLineIfNotEmpty();
+              _builder_4.append("\t\t\t");
+              _builder_4.append(lhs, "\t\t\t");
+              _builder_4.append(" > ");
+              _builder_4.append(rhs, "\t\t\t");
+              _builder_4.append(";");
+              return _builder_4;
+            } else {
+              boolean _equals_6 = Objects.equals(opStr, "lt");
+              if (_equals_6) {
+                StringConcatenation _builder_5 = new StringConcatenation();
+                _builder_5.append("// Range Check: ");
+                _builder_5.append(lhs);
+                _builder_5.append(" < ");
+                _builder_5.append(rhs);
+                _builder_5.newLineIfNotEmpty();
+                _builder_5.append("\t\t\t");
+                _builder_5.append(lhs, "\t\t\t");
+                _builder_5.append(" < ");
+                _builder_5.append(rhs, "\t\t\t");
+                _builder_5.append(";");
+                return _builder_5;
+              } else {
+                StringConcatenation _builder_6 = new StringConcatenation();
+                _builder_6.append(lhs);
+                _builder_6.append(" === ");
+                _builder_6.append(rhs);
+                _builder_6.append(";");
+                return _builder_6;
+              }
+            }
+          }
+        }
+      }
+    } catch (Throwable _e) {
+      throw Exceptions.sneakyThrow(_e);
+    }
+  }
+
+  public CharSequence compileSignal(final EObject sig) {
+    try {
+      Object _invoke = sig.getClass().getMethod("getName").invoke(sig);
+      final String name = ((String) _invoke);
+      final Object directionObj = sig.getClass().getMethod("getDirection").invoke(sig);
+      String _xifexpression = null;
+      if ((directionObj != null)) {
+        _xifexpression = directionObj.toString();
+      } else {
+        _xifexpression = "";
+      }
+      final String directionStr = _xifexpression;
+      final Object typeObj = sig.getClass().getMethod("getType").invoke(sig);
+      String _xifexpression_1 = null;
+      if ((typeObj != null)) {
+        _xifexpression_1 = typeObj.toString();
+      } else {
+        _xifexpression_1 = "";
+      }
+      final String typeStr = _xifexpression_1;
+      String _xifexpression_2 = null;
+      boolean _equals = Objects.equals(directionStr, "Input");
+      if (_equals) {
+        _xifexpression_2 = "input";
+      } else {
+        String _xifexpression_3 = null;
+        boolean _equals_1 = Objects.equals(directionStr, "Output");
+        if (_equals_1) {
+          _xifexpression_3 = "output";
+        } else {
+          _xifexpression_3 = "";
+        }
+        _xifexpression_2 = _xifexpression_3;
+      }
+      final String circomDirection = _xifexpression_2;
+      String _xifexpression_4 = null;
+      boolean _equals_2 = Objects.equals(circomDirection, "");
+      if (_equals_2) {
+        _xifexpression_4 = "";
+      } else {
+        _xifexpression_4 = " ";
+      }
+      final String spaceAfterDirection = _xifexpression_4;
+      Object _invoke_1 = sig.getClass().getMethod("getBitWidth").invoke(sig);
+      final Integer bitWidth = ((Integer) _invoke_1);
+      Object _invoke_2 = sig.getClass().getMethod("getArraySize").invoke(sig);
+      final Integer arraySize = ((Integer) _invoke_2);
+      if (((Objects.equals(typeStr, "Bits") && (bitWidth != null)) && ((bitWidth).intValue() > 0))) {
+        StringConcatenation _builder = new StringConcatenation();
+        _builder.append("signal");
+        _builder.append(spaceAfterDirection);
+        _builder.append(circomDirection);
+        _builder.append(" ");
+        _builder.append(name);
+        _builder.append("[");
+        _builder.append(bitWidth);
+        _builder.append("];");
+        return _builder;
+      } else {
+        if (((Objects.equals(typeStr, "Array") && (arraySize != null)) && ((arraySize).intValue() > 0))) {
+          StringConcatenation _builder_1 = new StringConcatenation();
+          _builder_1.append("signal");
+          _builder_1.append(spaceAfterDirection);
+          _builder_1.append(circomDirection);
+          _builder_1.append(" ");
+          _builder_1.append(name);
+          _builder_1.append("[");
+          _builder_1.append(arraySize);
+          _builder_1.append("];");
+          return _builder_1;
+        } else {
+          StringConcatenation _builder_2 = new StringConcatenation();
+          _builder_2.append("signal");
+          _builder_2.append(spaceAfterDirection);
+          _builder_2.append(circomDirection);
+          _builder_2.append(" ");
+          _builder_2.append(name);
+          _builder_2.append(";");
+          return _builder_2;
+        }
+      }
+    } catch (Throwable _e) {
+      throw Exceptions.sneakyThrow(_e);
+    }
+  }
+
+  public CharSequence compileAnnotation(final EObject ann) {
+    try {
+      CharSequence _xblockexpression = null;
+      {
+        final Object curveObj = ann.getClass().getMethod("getCurve").invoke(ann);
+        final Object hashObj = ann.getClass().getMethod("getHashFunction").invoke(ann);
+        String _xifexpression = null;
+        if ((curveObj != null)) {
+          _xifexpression = curveObj.toString();
+        } else {
+          _xifexpression = "";
+        }
+        final String curveStr = _xifexpression;
+        String _xifexpression_1 = null;
+        if ((hashObj != null)) {
+          _xifexpression_1 = hashObj.toString();
+        } else {
+          _xifexpression_1 = "";
+        }
+        final String hashStr = _xifexpression_1;
+        StringConcatenation _builder = new StringConcatenation();
+        {
+          boolean _notEquals = (!Objects.equals(curveStr, ""));
+          if (_notEquals) {
+            _builder.append("// Target cryptographic curve: ");
+            _builder.append(curveStr);
+          }
+        }
+        _builder.newLineIfNotEmpty();
+        {
+          boolean _notEquals_1 = (!Objects.equals(hashStr, ""));
+          if (_notEquals_1) {
+            _builder.append("include \"circomlib/circuits/");
+            String _lowerCase = hashStr.toLowerCase();
+            _builder.append(_lowerCase);
+            _builder.append(".circom\";");
+          }
+        }
+        _builder.newLineIfNotEmpty();
+        _xblockexpression = _builder;
+      }
+      return _xblockexpression;
+    } catch (Throwable _e) {
+      throw Exceptions.sneakyThrow(_e);
+    }
   }
 }

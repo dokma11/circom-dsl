@@ -7,19 +7,241 @@ import org.eclipse.emf.ecore.resource.Resource
 import org.eclipse.xtext.generator.AbstractGenerator
 import org.eclipse.xtext.generator.IFileSystemAccess2
 import org.eclipse.xtext.generator.IGeneratorContext
+import org.eclipse.emf.ecore.EObject
 
-/**
- * Generates code from your model files on save.
- * 
- * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#code-generation
- */
 class MyDslGenerator extends AbstractGenerator {
 
 	override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
-//		fsa.generateFile('greetings.txt', 'People to greet: ' + 
-//			resource.allContents
-//				.filter(Greeting)
-//				.map[name]
-//				.join(', '))
+		val mainCircuit = resource.allContents.findFirst[it.class.simpleName.startsWith("CircuitImpl")]
+		
+		if (mainCircuit !== null) {
+			val nameMethod = mainCircuit.class.getMethod("getName")
+			val circuitName = nameMethod.invoke(mainCircuit) as String
+			
+			fsa.generateFile(circuitName + ".circom", compileCircuit(mainCircuit))
+		}
+	}
+
+	def CharSequence compileCircuit(EObject c) {
+		val name = c.class.getMethod("getName").invoke(c) as String
+		val signals = c.class.getMethod("getSignals").invoke(c) as Iterable<? extends EObject>
+		val subCircuits = c.class.getMethod("getSubCircuits").invoke(c) as Iterable<? extends EObject>
+		val constraintBlock = c.class.getMethod("getConstraintBlock").invoke(c) as EObject
+		
+		val annotations = c.class.getMethod("getAnnotations").invoke(c) as Iterable<? extends EObject>
+		val firstAnnotation = annotations.head
+
+		'''
+		pragma circom 2.0.0;
+		
+		// [M2T] Cryptographic Metadata Maps
+		«IF firstAnnotation !== null»
+			«compileAnnotation(firstAnnotation)»
+		«ENDIF»
+		
+		// 1. Sub-Circuit Templates Generation
+		«FOR sub : subCircuits»
+			«compileSubCircuit(sub)»
+		«ENDFOR»
+
+		// 2. Main Circuit Template
+		template «name»() {
+			// Signal Declarations
+			«FOR sig : signals»
+				«compileSignal(sig)»
+			«ENDFOR»
+
+			// Constraint Block Execution
+			«compileConstraintBlockContent(constraintBlock)»
+			
+			// Sub-component Instantiations & Signal Inputs Wiring
+			«val subCircuitCalls = constraintBlock.class.getMethod("getSubCircuitCalls").invoke(constraintBlock) as Iterable<? extends EObject>»
+			«FOR call : subCircuitCalls»
+				«val targetName = call.class.getMethod("getTargetName").invoke(call) as String»
+				«val instanceName = targetName.toLowerCase + "Call"»
+				component «instanceName» = «targetName»();
+				«val targetSub = subCircuits.findFirst[it.class.getMethod("getName").invoke(it) as String == targetName]»
+				«IF targetSub !== null»
+					«val subSignals = targetSub.class.getMethod("getSignals").invoke(targetSub) as Iterable<? extends EObject>»
+					«FOR subSig : subSignals»
+						«val subSigName = subSig.class.getMethod("getName").invoke(subSig) as String»
+						«instanceName».«subSigName» <== «subSigName»;
+					«ENDFOR»
+				«ENDIF»
+			«ENDFOR»
+		}
+
+		// Main component instantiation (Required by Circom compiler)
+		component main = «name»();
+		'''
+	}
+
+	def CharSequence compileSubCircuit(EObject sub) {
+		val name = sub.class.getMethod("getName").invoke(sub) as String
+		val signals = sub.class.getMethod("getSignals").invoke(sub) as Iterable<? extends EObject>
+		val constraintBlock = sub.class.getMethod("getConstraintBlock").invoke(sub) as EObject
+
+		'''
+		template «name»() {
+			// Signal Declarations
+			«FOR sig : signals»
+				«compileSignal(sig)»
+			«ENDFOR»
+
+			// Constraint Block Execution
+			«compileConstraintBlockContent(constraintBlock)»
+		}
+		'''
+	}
+
+	def CharSequence compileConstraintBlockContent(EObject block) {
+		val comparisons = block.class.getMethod("getComparisons").invoke(block) as Iterable<? extends EObject>
+		val letBindings = block.class.getMethod("getLetBindings").invoke(block) as Iterable<? extends EObject>
+		val muxExpressions = block.class.getMethod("getMuxExpressions").invoke(block) as Iterable<? extends EObject>
+		val unsafeBlocks = block.class.getMethod("getUnsafeBlocks").invoke(block) as Iterable<? extends EObject>
+		
+		val circuit = block.class.getMethod("getCircuit").invoke(block) as EObject
+		val signals = circuit.class.getMethod("getSignals").invoke(circuit) as Iterable<? extends EObject>
+
+		var needsLoopVar = false
+		for (comp : comparisons) {
+			val lhs = comp.class.getMethod("getLhs").invoke(comp) as String
+			val leftSignal = signals.findFirst[it.class.getMethod("getName").invoke(it) as String == lhs]
+			if (leftSignal !== null) {
+				val typeStr = leftSignal.class.getMethod("getType").invoke(leftSignal).toString
+				if (typeStr == "Bits" || typeStr == "Array") {
+					needsLoopVar = true
+				}
+			}
+		}
+
+		'''
+		«IF needsLoopVar»
+			// Global iterator variable required by Circom compiler for unrolling loops
+			var i;
+
+		«ENDIF»
+		«IF !letBindings.empty»
+			// Let Bindings (Local Variables)
+			«FOR letB : letBindings»
+				«val lName = letB.class.getMethod("getName").invoke(letB) as String»
+				«val lValue = letB.class.getMethod("getValue").invoke(letB) as String»
+				var «lName» = «lValue»;
+			«ENDFOR»
+
+		«ENDIF»
+		«IF !muxExpressions.empty»
+			// Mux Expressions (Conditional Data Routing)
+			«FOR mux : muxExpressions»
+				«val cond = mux.class.getMethod("getCondition").invoke(mux) as String»
+				«val tBranch = mux.class.getMethod("getTrueBranch").invoke(mux) as String»
+				«val fBranch = mux.class.getMethod("getFalseBranch").invoke(mux) as String»
+				// Logical routing for condition: «cond»
+				signal mux_«cond»_output;
+				mux_«cond»_output <== «tBranch» * «cond» + «fBranch» * (1 - «cond»);
+			«ENDFOR»
+
+		«ENDIF»
+		«IF !comparisons.empty»
+			// R1CS Constraints & Equations (Intelligent Array & Range Mapping)
+			«FOR comp : comparisons»
+				«compileSmartComparison(comp, signals)»
+			«ENDFOR»
+
+		«ENDIF»
+		«IF !unsafeBlocks.empty»
+			// Unsafe Audit Sections
+			«FOR unsafe : unsafeBlocks»
+				«val reason = unsafe.class.getMethod("getReason").invoke(unsafe) as String»
+				// [UNSAFE AUDIT LOG] Reason: «reason»
+			«ENDFOR»
+		«ENDIF»
+		'''
+	}
+
+	def CharSequence compileSmartComparison(EObject comp, Iterable<? extends EObject> signals) {
+		val lhs = comp.class.getMethod("getLhs").invoke(comp) as String
+		val rhs = comp.class.getMethod("getRhs").invoke(comp) as String
+		val opObj = comp.class.getMethod("getOperation").invoke(comp)
+		val opStr = if(opObj !== null) opObj.toString else "eq"
+		
+		val leftSignal = signals.findFirst[it.class.getMethod("getName").invoke(it) as String == lhs]
+		
+		var isArray = false
+		var size = 0
+		
+		if (leftSignal !== null) {
+			val typeStr = leftSignal.class.getMethod("getType").invoke(leftSignal).toString
+			if (typeStr == "Bits") {
+				isArray = true
+				size = leftSignal.class.getMethod("getBitWidth").invoke(leftSignal) as Integer
+			} else if (typeStr == "Array") {
+				isArray = true
+				size = leftSignal.class.getMethod("getArraySize").invoke(leftSignal) as Integer
+			}
+		}
+
+		if (isArray && size > 0 && opStr == "eq") {
+			return '''
+			// Automated array unrolling for «lhs» === «rhs»
+			for (i = 0; i < «size»; i++) {
+				«lhs»[i] === «rhs»[i];
+			}'''
+		}
+		
+		if (opStr == "eq") {
+			return '''«lhs» === «rhs»;'''
+		} else if (opStr == "gte") {
+			return '''// Range Check: «lhs» >= «rhs»
+			// In a production compiler, this instantiates a LessThan/GreaterThan component.
+			«lhs» >= «rhs»;'''
+		} else if (opStr == "lte") {
+			return '''// Range Check: «lhs» <= «rhs»
+			«lhs» <= «rhs»;'''
+		} else if (opStr == "gt") {
+			return '''// Range Check: «lhs» > «rhs»
+			«lhs» > «rhs»;'''
+		} else if (opStr == "lt") {
+			return '''// Range Check: «lhs» < «rhs»
+			«lhs» < «rhs»;'''
+		} else {
+			return '''«lhs» === «rhs»;'''
+		}
+	}
+
+	def CharSequence compileSignal(EObject sig) {
+		val name = sig.class.getMethod("getName").invoke(sig) as String
+		val directionObj = sig.class.getMethod("getDirection").invoke(sig)
+		val directionStr = if(directionObj !== null) directionObj.toString else ""
+		
+		val typeObj = sig.class.getMethod("getType").invoke(sig)
+		val typeStr = if(typeObj !== null) typeObj.toString else ""
+
+		val circomDirection = if (directionStr == "Input") "input" else if (directionStr == "Output") "output" else ""
+		val spaceAfterDirection = if (circomDirection == "") "" else " "
+
+		val bitWidth = sig.class.getMethod("getBitWidth").invoke(sig) as Integer
+		val arraySize = sig.class.getMethod("getArraySize").invoke(sig) as Integer
+
+		if (typeStr == "Bits" && bitWidth !== null && bitWidth > 0) {
+			return '''signal«spaceAfterDirection»«circomDirection» «name»[«bitWidth»];'''
+		} else if (typeStr == "Array" && arraySize !== null && arraySize > 0) {
+			return '''signal«spaceAfterDirection»«circomDirection» «name»[«arraySize»];'''
+		} else {
+			return '''signal«spaceAfterDirection»«circomDirection» «name»;'''
+		}
+	}
+
+	def CharSequence compileAnnotation(EObject ann) {
+		val curveObj = ann.class.getMethod("getCurve").invoke(ann)
+		val hashObj = ann.class.getMethod("getHashFunction").invoke(ann)
+		
+		val curveStr = if(curveObj !== null) curveObj.toString else ""
+		val hashStr = if(hashObj !== null) hashObj.toString else ""
+		
+		'''
+		«IF curveStr != ""»// Target cryptographic curve: «curveStr»«ENDIF»
+		«IF hashStr != ""»include "circomlib/circuits/«hashStr.toLowerCase».circom";«ENDIF»
+		'''
 	}
 }

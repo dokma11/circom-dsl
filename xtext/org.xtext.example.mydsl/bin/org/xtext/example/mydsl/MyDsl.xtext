@@ -21,6 +21,7 @@ SubCircuit returns SubCircuit:
 Signal returns Signal:
     Visibility=EVisibility Direction=EDirection Name=ID ':' Type=ESignalType
     ('{' 'bitWidth' ':' BitWidth=INT '}')?
+    ('{' 'size' ':' ArraySize=INT ',' 'elementType' ':' ElementType=ESignalType '}')?
     ';';
 
 ConstraintBlock returns ConstraintBlock:
